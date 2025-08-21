@@ -1,93 +1,236 @@
-# ibank
+# Grocery App
 
+## Overview
 
+- This document will overview about estimation for [React Native Expo Practice](https://docs.google.com/document/d/1T3IKxoEhlscYWAWdNOWo9vQHzPjwsfqZ/edit). This practice will build a bank app.
 
-## Getting started
+### Design
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+- [IBank App](https://www.figma.com/design/rqf1k0khZ6jemrybgD27Ls/iBank---E-mobile-Banking?node-id=2-20347&p=f&t=URNyAnqyCPdvY9vJ-0)
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+### Editor
 
-## Add your files
+- Visual Studio Code
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+## Target
+
+- Improve performance
+- Unit test coverage should be greater than 80%
+- Apply security for practice
+- Apply accessibility
+- Storybook
+- App link (ios & android)
+- Deep link (Android only)
+
+## Features
+
+Build a Mobile application of banking app with features below:
+
+- Splash & Get started screen
+  - Show Get started screen one time in app life
+- User management
+  - Sign in
+  - Sign up
+  - Forgot password
+  - Change password
+- Home screen
+  - Transfer
+  - Card management
+  - Transaction report
+- Settings
+  - Display app information
+  - Push notification
+  - Touch ID/Face ID
+
+## Getting Started
+
+To get started with this boilerplate, follow the instructions below.
+
+### Prerequisites
+
+Ensure sure you have completed the [React Native - Environment Setup](https://docs.expo.dev/tutorial/create-your-first-app/) instructions till "Creating a new application" step, before proceeding.
+
+### Installation
+
+1. **Clone the repository:**
+
+   ```bash
+   git clone https://gitlab.asoft-python.com/kien.nguyen/ibank.git
+   ```
+
+2. **Checkout branch**
+
+   ```bash
+   git checkout feat/ibank-app
+   ```
+
+3. **Install dependencies:**
+
+   ```bash
+   yarn install
+   ```
+
+   **Additional step for iOS**
+
+   ```bash
+   npx pod-install
+   ```
+
+   - If you are having trouble with iOS, try to reinstall the dependencies by running:
+
+     1. `cd ios` to navigate to the `ios` folder.
+
+     2. `bundle install` to install **Bundler**
+     3. `bundle exec pod install` to install the iOS dependencies managed by CocoaPods.
+
+4. **Run the application:**
+
+   ```bash
+   yarn android
+   # or
+   yarn ios
+   ```
+
+## Features
+
+- **Linting & Formatting:** ESLint and Prettier for code quality.
+- **Testing:** Setup with Jest and React Native Testing Library.
+- **Storybook:** Storybook configured.
+
+## Folder Structure
 
 ```
-cd existing_repo
-git remote add origin https://gitlab.asoft-python.com/kien.nguyen/ibank.git
-git branch -M main
-git push -uf origin main
+ibank
+├── android/               # Android-specific files
+│   ├── app/
+│   ├── build/
+│   └── gradle/
+├── app/                   # Expo Router app directory
+│   ├── (auth)/           # Authentication screens group
+│   │   ├── sign-in.tsx   # Sign in screen
+│   │   ├── sign-up.tsx   # Sign up screen
+│   │   ├── forgot-password.tsx # Forgot password screen
+│   │   └── _layout.tsx   # Auth layout
+│   ├── (tabs)/           # Main tab navigation
+│   │   ├── home/         # Home tab
+│   │   │   └── index.tsx # Home screen
+│   │   ├── settings/     # Settings tab
+│   │   │   ├── index.tsx # Settings main screen
+│   │   │   ├── app-info.tsx # App information
+│   │   │   ├── notifications.tsx # Push notifications
+│   │   │   ├── biometric.tsx # Touch ID/Face ID settings
+│   │   │   └── change-password.tsx # Change password
+│   │   └── _layout.tsx   # Tabs layout
+│   ├── transfer/         # Transfer screens
+│   │   ├── index.tsx     # Transfer main screen
+│   │   ├── confirm.tsx   # Transfer confirmation
+│   │   └── success.tsx   # Transfer success
+│   ├── transactions/     # Transaction report screens
+│   │   ├── index.tsx     # Transaction report main
+│   │   ├── filter.tsx    # Transaction filters
+│   │   └── detail/[id].tsx # Transaction detail
+│   ├── accounts/         # Account and cards screens
+│   │   ├── index.tsx     # Account and cards main
+│   │   ├── account/      # Account management
+│   │   │   ├── index.tsx # Account details
+│   │   │   └── [id].tsx  # Specific account detail
+│   │   └── cards/        # Card management
+│   │       ├── index.tsx # Card list
+│   │       └── [id].tsx  # Card details
+│   ├── onboarding/       # Onboarding screens
+│   │   ├── splash.tsx    # Splash screen
+│   │   └── get-started.tsx # Get started screen
+│   ├── +not-found.tsx    # 404 screen
+│   ├── _layout.tsx       # Root layout
+│   └── index.tsx         # Initial redirect screen
+├── assets/               # Static assets
+│   ├── fonts/           # Custom fonts
+│   └── images/          # Images and icons
+├── components/          # Reusable UI components
+│   ├── common/          # Common/shared components
+│   │   ├── Button/
+│   │   ├── Tab/
+│   │   ├── Input/
+│   │   ├── Heading/
+│   │   ├── Link/
+│   │   ├── Skeleton/
+│   │   ├── LoadingIndicator/
+│   │   └── Text/
+│   ├── VirtualCard/
+│   ├── SubHeader/
+│   ├── Avatar/
+│   ├── BottomTab/
+│   ├── OtpVerificationTrigger/
+│   ├── BiometricSetting/
+│   ├── CardItem/
+│   ├── CardList/
+│   ├── TransactionItem/
+│   └── TransactionList/
+├── constants/           # App constants and configuration
+├── hooks/              # Custom React hooks
+├── interfaces/         # TypeScript interfaces and types
+├── json-server-grocery/ # Local JSON server for development
+├── mocks/              # Mock data for testing
+├── patches/            # Package patches
+├── scripts/            # Build and utility scripts
+├── services/           # API services and HTTP clients
+├── stores/             # State management (Zustand stores)
+├── themes/             # Theme configuration (colors, typography, metrics)
+├── types/              # Additional TypeScript types
+├── utils/              # Utility functions
+├── app.json            # Expo app configuration
+├── babel.config.js     # Babel configuration
+├── eslint.config.js    # ESLint configuration
+├── expo-env.d.ts       # Expo TypeScript definitions
+├── index.js            # App entry point
+├── jest-setup.ts       # Jest setup
+├── jest.config.js      # Jest configuration
+├── lint-staged.config.js # Lint-staged configuration
+├── metro.config.js     # Metro bundler configuration
+├── package.json        # Project dependencies
+├── test-utils.tsx      # Testing library utilities
+└── tsconfig.json       # TypeScript configuration
 ```
-
-## Integrate with your tools
-
-- [ ] [Set up project integrations](https://gitlab.asoft-python.com/kien.nguyen/ibank/-/settings/integrations)
-
-## Collaborate with your team
-
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
-
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
 
 ## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+### Running on Android
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+```bash
+react-native run-android
+```
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+### Running on iOS
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+```bash
+react-native run-ios
+```
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+To run on specific simulator
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+```bash
+react-native run-ios --simulator "iPhone 15 Pro"
+```
 
-## License
-For open source projects, say how it is licensed.
+### Open Storybook
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+- Open the Developer Menu: Once your app is running on the simulator or device, open the developer menu with following commands or shake on real device.
+  - iOS: Press `Cmd` + `D`
+  - Android: Press `Cmd` + `M` or `Ctrl` + `M`
+- Select `Toggle Storybook`
+
+### Environment
+
+- Create an `.env` file in the root directory with environment values.
+
+**Notes**: Run `npx pod-install` every when add/update new environment values to let iOS update the latest values.
+
+### Unit test
+
+- The project is configured with `@testing-library/react-native` for unit testing.
+- A custom render function is set up in the `test-utils.tsx` file.
+- If you add a new provider to the project, include it in the customRender function to make it available for unit tests.
+
+### Debugging
+
+- From React Native `v0.74.0` onwards, Flipper has been removed from the default React Native template. This change means that developers will need to adopt alternative tools for debugging and performance monitoring. Recommended alternatives include: [Reactotron](https://docs.infinite.red/reactotron/), [React Devtools](https://reactnative.dev/docs/react-devtools), [Native Debuggers](https://reactnative.dev/docs/native-debugging)
