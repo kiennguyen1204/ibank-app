@@ -1,0 +1,17 @@
+name: Production Deploy
+
+on:
+  push:
+    branches: ['main']
+
+jobs:
+  build_and_submit_android:
+    type: build
+    params:
+      platform: android
+      profile: production
+  build_and_submit_ios:
+    type: build
+    params:
+      platform: ios
+      profile: production

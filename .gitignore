@@ -84,3 +84,8 @@ dist/
 
 expo-env.d.ts
 
+# EAS
+@kien.nguyen__ibank*.jks
+*.jks
+!debug.keystore
+
