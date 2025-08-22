@@ -6,7 +6,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   slug: 'ibank',
   version: '1.0.0',
   orientation: 'portrait',
-  icon: './assets/icon.png',
+  icon: './assets/images/icon.png',
   scheme: 'com.ibank.app',
   userInterfaceStyle: 'automatic',
   newArchEnabled: true,
@@ -14,11 +14,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   updates: {
     url: 'https://u.expo.dev/2a4383e5-a617-46a0-b3e3-e25c1a5542c6',
   },
-  splash: {
-    image: './assets/splash-icon.png',
-    resizeMode: 'contain',
-    backgroundColor: '#ffffff',
-  },
+
   ios: {
     supportsTablet: true,
     bundleIdentifier: 'com.ibank.app',
@@ -31,8 +27,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   },
   android: {
     adaptiveIcon: {
-      foregroundImage: './assets/adaptive-icon.png',
-      backgroundColor: '#ffffff',
+      foregroundImage: './assets/images/adaptive-icon.png',
+      backgroundColor: '#281C9D',
     },
     edgeToEdgeEnabled: true,
     package: 'com.ibank.app',
@@ -46,17 +42,19 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     ],
   },
   web: {
-    favicon: './assets/favicon.png',
+    bundler: 'metro',
+    output: 'static',
+    favicon: './assets/images/favicon.png',
   },
   plugins: [
     'expo-router',
     [
       'expo-splash-screen',
       {
-        image: './assets/splash-icon.png',
+        image: './assets/images/splash-icon.png',
         imageWidth: 200,
         resizeMode: 'contain',
-        backgroundColor: '#33907C',
+        backgroundColor: '#281C9D',
       },
     ],
     [
