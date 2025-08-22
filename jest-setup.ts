@@ -1,16 +1,26 @@
 // Jest setup file
 import '@testing-library/jest-native/extend-expect';
 
-// Mock console methods to reduce noise during tests
-global.console = {
-  ...console,
-  // Uncomment below if you want to suppress console logs during tests
-  // log: jest.fn(),
-  // debug: jest.fn(),
-  // info: jest.fn(),
-  // warn: jest.fn(),
-  // error: jest.fn(),
-};
+// Mock AsyncStorage
+jest.mock('@react-native-async-storage/async-storage', () => ({
+  setItem: jest.fn(),
+  getItem: jest.fn(),
+  removeItem: jest.fn(),
+  clear: jest.fn(),
+}));
 
-// Mock react-native modules that might not be available in test environment
-jest.mock('react-native/Libraries/Animated/NativeAnimatedHelper');
+jest.mock('expo-modules-core', () => ({
+  // Mock any specific methods you use from expo-modules-core
+}));
+
+jest.mock('expo-linking', () => ({
+  openSettings: jest.fn(),
+}));
+
+jest.mock('expo-device', () => ({
+  __esModule: true, // This makes it work with import *
+  isDevice: jest.fn().mockImplementation(() => true), // Default implementation
+  // Add other exports if your component uses them
+  getDeviceTypeAsync: jest.fn(),
+  getManufacturerAsync: jest.fn(),
+}));
