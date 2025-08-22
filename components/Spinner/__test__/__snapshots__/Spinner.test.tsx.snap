@@ -1,0 +1,17 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Spinner Component matches snapshot with custom size and color 1`] = `
+<ActivityIndicator
+  color="#3629B7"
+  size="large"
+  testID="spinner"
+/>
+`;
+
+exports[`Spinner Component matches snapshot with default props 1`] = `
+<ActivityIndicator
+  color="#FFFFFF"
+  size="small"
+  testID="spinner"
+/>
+`;
