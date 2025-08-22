@@ -36,7 +36,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     },
     edgeToEdgeEnabled: true,
     package: 'com.ibank.app',
-    // googleServicesFile: './google-services.json', // Comment tạm để prebuild
+
     runtimeVersion: '1.0.0',
     permissions: [
       'android.permission.CAMERA',
@@ -68,7 +68,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     ],
     'expo-secure-store',
     'expo-media-library',
-    // './plugins/react-native-ssl-pinning', // Comment tạm để test với Expo Go
+    './plugins/react-native-ssl-pinning',
   ],
   experiments: {
     typedRoutes: true,
