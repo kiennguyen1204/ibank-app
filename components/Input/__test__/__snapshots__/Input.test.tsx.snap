@@ -1,7 +1,7 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`Input Component matches snapshot with a label 1`] = `
-<View>
+[
   <Text
     style={
       {
@@ -14,7 +14,7 @@ exports[`Input Component matches snapshot with a label 1`] = `
     testID="input-label"
   >
     Username
-  </Text>
+  </Text>,
   <View
     style={
       [
@@ -58,12 +58,12 @@ exports[`Input Component matches snapshot with a label 1`] = `
         testID="text-input"
       />
     </View>
-  </View>
-</View>
+  </View>,
+]
 `;
 
 exports[`Input Component matches snapshot with an error message 1`] = `
-<View>
+[
   <View
     style={
       [
@@ -110,7 +110,7 @@ exports[`Input Component matches snapshot with an error message 1`] = `
         testID="text-input"
       />
     </View>
-  </View>
+  </View>,
   <Text
     style={
       {
@@ -122,55 +122,53 @@ exports[`Input Component matches snapshot with an error message 1`] = `
     testID="input-error"
   >
     Invalid input
-  </Text>
-</View>
+  </Text>,
+]
 `;
 
 exports[`Input Component matches snapshot with default props 1`] = `
-<View>
+<View
+  style={
+    [
+      {
+        "alignItems": "center",
+        "borderColor": "#CACACA",
+        "borderRadius": 16,
+        "borderWidth": 1,
+        "flexDirection": "row",
+        "justifyContent": "space-between",
+        "paddingRight": 14,
+      },
+      "",
+      undefined,
+    ]
+  }
+>
   <View
     style={
-      [
-        {
-          "alignItems": "center",
-          "borderColor": "#CACACA",
-          "borderRadius": 16,
-          "borderWidth": 1,
-          "flexDirection": "row",
-          "justifyContent": "space-between",
-          "paddingRight": 14,
-        },
-        "",
-        undefined,
-      ]
+      {
+        "alignItems": "center",
+        "flexDirection": "row",
+      }
     }
   >
-    <View
+    <TextInput
+      editable={true}
       style={
-        {
-          "alignItems": "center",
-          "flexDirection": "row",
-        }
+        [
+          {
+            "color": "#CACACA",
+            "flex": 1,
+            "fontSize": 14,
+            "fontWeight": 500,
+            "paddingLeft": 12,
+            "paddingVertical": 12,
+          },
+          undefined,
+        ]
       }
-    >
-      <TextInput
-        editable={true}
-        style={
-          [
-            {
-              "color": "#CACACA",
-              "flex": 1,
-              "fontSize": 14,
-              "fontWeight": 500,
-              "paddingLeft": 12,
-              "paddingVertical": 12,
-            },
-            undefined,
-          ]
-        }
-        testID="text-input"
-      />
-    </View>
+      testID="text-input"
+    />
   </View>
 </View>
 `;

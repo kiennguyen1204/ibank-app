@@ -21,6 +21,8 @@ type InputProps = Omit<TextInputProps, 'style'> & {
   isDisable?: boolean;
   containerStyle?: StyleProp<ViewStyle>;
   inputStyle?: StyleProp<TextStyle>;
+  leftIconAccessibilityLabel?: string;
+  rightIconAccessibilityLabel?: string;
   onPressIcon?: () => void;
 };
 
@@ -31,6 +33,8 @@ const Input = forwardRef<TextInput, InputProps>(
       error = '',
       isDisable = false,
       containerStyle,
+      leftIconAccessibilityLabel = '',
+      rightIconAccessibilityLabel = '',
       inputStyle,
       rightIcon,
       leftIcon,
@@ -39,7 +43,7 @@ const Input = forwardRef<TextInput, InputProps>(
     },
     ref,
   ) => (
-    <View>
+    <>
       {label && (
         <Text testID="input-label" style={styles.label}>
           {label}
@@ -52,8 +56,8 @@ const Input = forwardRef<TextInput, InputProps>(
             <TouchableOpacity
               accessible
               accessibilityRole="button"
-              accessibilityLabel="Icon"
-              accessibilityHint="Tab to Icon"
+              accessibilityLabel={leftIconAccessibilityLabel}
+              accessibilityHint={`Tab to ${leftIconAccessibilityLabel}`}
               style={styles.iconContainer}
               onPress={onPressIcon}>
               {leftIcon}
@@ -71,8 +75,8 @@ const Input = forwardRef<TextInput, InputProps>(
             <TouchableOpacity
               accessible
               accessibilityRole="button"
-              accessibilityLabel="Icon"
-              accessibilityHint="Tab to Icon"
+              accessibilityLabel={rightIconAccessibilityLabel}
+              accessibilityHint={`Tab to ${rightIconAccessibilityLabel}`}
               style={styles.iconContainer}
               onPress={onPressIcon}>
               {rightIcon}
@@ -85,7 +89,7 @@ const Input = forwardRef<TextInput, InputProps>(
           {error}
         </Text>
       )}
-    </View>
+    </>
   ),
 );
 
