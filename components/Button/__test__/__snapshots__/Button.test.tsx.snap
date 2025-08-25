@@ -2,6 +2,9 @@
 
 exports[`Button Component matches snapshot with default props 1`] = `
 <View
+  accessibilityHint="Tab to view your favorite items"
+  accessibilityLabel="Favorites"
+  accessibilityRole="button"
   accessibilityState={
     {
       "busy": undefined,

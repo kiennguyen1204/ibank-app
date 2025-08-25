@@ -40,9 +40,10 @@ const Button = ({
 
   return (
     <TouchableOpacity
-      role="button"
-      aria-label="Button"
-      accessibilityHint="Double tap to submit"
+      accessible
+      accessibilityRole="button"
+      accessibilityLabel="Favorites"
+      accessibilityHint="Tab to view your favorite items"
       activeOpacity={0.8}
       disabled={isDisabled}
       style={[
