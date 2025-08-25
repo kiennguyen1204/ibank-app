@@ -41,6 +41,8 @@ const Button = ({
   return (
     <TouchableOpacity
       role="button"
+      aria-label="Button"
+      accessibilityHint="Double tap to submit"
       activeOpacity={0.8}
       disabled={isDisabled}
       style={[
