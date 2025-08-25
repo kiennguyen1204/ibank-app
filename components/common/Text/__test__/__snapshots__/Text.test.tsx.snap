@@ -1,0 +1,13 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Text should render correctly 1`] = `
+<Text
+  style={
+    {
+      "color": "#343434",
+      "fontFamily": "Poppins-Regular",
+      "fontSize": 20,
+    }
+  }
+/>
+`;
