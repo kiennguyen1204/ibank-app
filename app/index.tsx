@@ -1,5 +1,5 @@
 import { View, StyleSheet } from 'react-native';
-import Text from '@/components/common/Text';
+import { Text } from '@/components';
 
 export default function Index() {
   return (
