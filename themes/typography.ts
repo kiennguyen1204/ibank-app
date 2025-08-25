@@ -7,9 +7,9 @@ export const fontWeights = {
 } as const;
 
 export const fontSizes = {
-  Xs: 12,
-  Sm: 14,
-  Base: 16,
+  xs: 12,
+  sm: 14,
+  base: 16,
   md: 20,
   lg: 24,
   xl: 34,

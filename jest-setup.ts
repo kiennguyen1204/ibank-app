@@ -1,14 +1,6 @@
 // Jest setup file
 import '@testing-library/jest-native/extend-expect';
 
-// Mock AsyncStorage
-jest.mock('@react-native-async-storage/async-storage', () => ({
-  setItem: jest.fn(),
-  getItem: jest.fn(),
-  removeItem: jest.fn(),
-  clear: jest.fn(),
-}));
-
 jest.mock('expo-modules-core', () => ({
   // Mock any specific methods you use from expo-modules-core
 }));
