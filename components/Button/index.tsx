@@ -15,7 +15,7 @@ import { ButtonSize, ButtonVariant } from '@/interfaces';
 import { buttonBaseStyles, buttonSizes, buttonStyles } from './styles';
 
 // Components
-import Spinner from '../../Spinner';
+import Spinner from '../Spinner';
 
 type ButtonProps = PropsWithChildren<TouchableOpacityProps> & {
   title: string;
