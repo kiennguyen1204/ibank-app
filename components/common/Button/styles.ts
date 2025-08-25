@@ -28,7 +28,7 @@ export const buttonStyles: Record<
     title: {
       color: colors.light,
       fontWeight: fontWeights.medium,
-      fontFamily: fontFamilies.primary,
+      fontFamily: fontFamilies.light,
     },
   }),
 
@@ -40,7 +40,7 @@ export const buttonStyles: Record<
 
     title: {
       color: colors.primary,
-      fontFamily: fontFamilies.primary,
+      fontFamily: fontFamilies.light,
     },
   }),
 
@@ -56,7 +56,7 @@ export const buttonStyles: Record<
     button: {},
     title: {
       color: colors.primary,
-      fontFamily: fontFamilies.primary,
+      fontFamily: fontFamilies.light,
       textDecorationLine: 'underline',
     },
   }),

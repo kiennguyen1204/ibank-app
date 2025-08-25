@@ -1,10 +1,10 @@
 import { ColorValue, Text, TextProps } from 'react-native';
 
 // Themes
-import { colors, fontsFamily, fontSizes } from '@/themes';
+import { colors, fontFamilies, fontSizes } from '@/themes';
 
 type FontSize = keyof typeof fontSizes;
-type FontFamily = keyof typeof fontsFamily;
+type FontFamily = keyof typeof fontFamilies;
 
 export interface TextCustomProps extends TextProps {
   color?: ColorValue;
@@ -23,7 +23,7 @@ const TextCustom = ({
   const textStyles = {
     color,
     fontSize: fontSizes[size] || fontSizes.md,
-    fontFamily: fontsFamily[fontFamily] || fontsFamily.regular,
+    fontFamily: fontFamilies[fontFamily] || fontFamilies.regular,
   };
 
   return (
