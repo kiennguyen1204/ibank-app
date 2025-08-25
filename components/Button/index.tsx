@@ -18,6 +18,7 @@ import { buttonBaseStyles, buttonSizes, buttonStyles } from './styles';
 import Spinner from '../Spinner';
 
 type ButtonProps = PropsWithChildren<TouchableOpacityProps> & {
+  title: string;
   variant?: ButtonVariant;
   size?: ButtonSize;
   textStyle?: StyleProp<TextStyle>;
@@ -26,6 +27,7 @@ type ButtonProps = PropsWithChildren<TouchableOpacityProps> & {
 };
 
 const Button = ({
+  title,
   variant = 'primary',
   size = 'base',
   disabled,
@@ -42,8 +44,12 @@ const Button = ({
     <TouchableOpacity
       accessible
       accessibilityRole="button"
-      accessibilityLabel="Favorites"
-      accessibilityHint="Tab to view your favorite items"
+      accessibilityLabel={title}
+      accessibilityHint={title ? `Tap to ${title.toLowerCase()}` : undefined}
+      accessibilityState={{
+        disabled: disabled || isLoading,
+        busy: isLoading,
+      }}
       activeOpacity={0.8}
       disabled={isDisabled}
       style={[
