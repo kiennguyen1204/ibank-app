@@ -1,0 +1,53 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Skeleton Component matches snapshot with default props 1`] = `
+<View
+  collapsable={false}
+  style={
+    {
+      "backgroundColor": "#ADADAD",
+      "borderRadius": 7,
+      "height": 124,
+      "opacity": 0.3,
+    }
+  }
+/>
+`;
+
+exports[`Skeleton Component matches snapshot with multiple lines 1`] = `
+[
+  <View
+    collapsable={false}
+    style={
+      {
+        "backgroundColor": "#ADADAD",
+        "borderRadius": 7,
+        "height": 124,
+        "opacity": 0.3,
+      }
+    }
+  />,
+  <View
+    collapsable={false}
+    style={
+      {
+        "backgroundColor": "#ADADAD",
+        "borderRadius": 7,
+        "height": 124,
+        "opacity": 0.3,
+      }
+    }
+  />,
+  <View
+    collapsable={false}
+    style={
+      {
+        "backgroundColor": "#ADADAD",
+        "borderRadius": 7,
+        "height": 124,
+        "opacity": 0.3,
+      }
+    }
+  />,
+]
+`;
