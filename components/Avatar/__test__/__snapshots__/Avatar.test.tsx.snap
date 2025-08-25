@@ -1,0 +1,25 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Avatar Component renders correctly with default props 1`] = `
+<img
+  data-testid="expo-image-mock"
+  placeholder={
+    {
+      "blurhash": "|rF?hV%2WCj[ayj[a|j[az_NaeWBj@ayfRayfQfQM{M|azj[azf6fQfQfQIpWXofj[ayj[j[fQayWCoeoeaya}j[ayfQa{oLj?j[WVj[ayayj[fQoff7azayj[ayj[j[ayofayayayj[fQj[ayayj[ayfjj[j[ayjuayj[",
+    }
+  }
+  src="https://example.com/avatar.jpg"
+  style={
+    [
+      {
+        "borderRadius": 50,
+      },
+      {
+        "height": 50,
+        "width": 50,
+      },
+    ]
+  }
+  testID="avatar-image"
+/>
+`;
