@@ -25,6 +25,14 @@ export const lineHeights = {
   '2xl': 28,
 };
 
+export const fontsFamily = {
+  light: 'Poppins-Light',
+  regular: 'Poppins-Regular',
+  medium: 'Poppins-Medium',
+  semiBold: 'Poppins-SemiBold',
+  bold: 'Poppins-Bold',
+} as const;
+
 export const fontFamilies = {
   primary: 'Poppins-Light',
   secondary: 'Poppins-Bold',
