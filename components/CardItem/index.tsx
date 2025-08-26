@@ -2,11 +2,12 @@ import { Image } from 'expo-image';
 
 import { View, TouchableOpacity } from 'react-native';
 
-// Components
 // Themes
 import { colors } from '@/themes';
 
 import styles from './styles';
+
+// Components
 import TextCustom from '../Text';
 
 interface CardItemProps {
