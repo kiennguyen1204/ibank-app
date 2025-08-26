@@ -1,7 +1,5 @@
-import React from 'react';
 import { render, fireEvent } from '@testing-library/react-native';
 import CardItem from '../index';
-import { View } from 'react-native';
 
 jest.mock('expo-image', () => ({
   Image: 'Image',
