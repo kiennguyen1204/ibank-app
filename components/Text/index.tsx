@@ -33,6 +33,6 @@ const TextCustom = ({
   );
 };
 
-TextCustom.displayName = 'Text';
+TextCustom.displayName = 'TextCustom';
 
 export default TextCustom;

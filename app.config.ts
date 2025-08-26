@@ -67,7 +67,24 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     'expo-secure-store',
     'expo-media-library',
     './plugins/react-native-ssl-pinning',
+    [
+      'expo-asset',
+      {
+        assets: [
+          './assets/images/wallet.png',
+          './assets/images/transfer.png',
+          './assets/images/bill.png',
+          './assets/images/credit.png',
+          './assets/images/transaction.png',
+          './assets/images/save.png',
+          './assets/images/withdraw.png',
+          './assets/images/mobile.png',
+          './assets/images/beneficiary.png',
+        ],
+      },
+    ],
   ],
+
   experiments: {
     typedRoutes: true,
     reactCompiler: true,
