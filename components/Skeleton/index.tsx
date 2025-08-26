@@ -1,4 +1,4 @@
-import { memo, ReactNode, useEffect, useRef } from 'react';
+import React, { memo, ReactNode, useEffect, useRef } from 'react';
 import { Animated, ViewProps } from 'react-native';
 
 // Styles
@@ -34,26 +34,20 @@ const Skeleton = ({ style, lines, renderItem, ...rest }: SkeletonProps) => {
 
   if (lines) {
     const skeletonRenderItem = new Array(lines).fill('skeleton');
-
     return (
       <>
-        {skeletonRenderItem.map((_, index) => {
-          if (renderItem) return renderItem(index);
-
-          return (
-            <Animated.View
-              key={index}
-              style={[
-                styles.animated,
-                {
-                  opacity,
-                },
-                style,
-              ]}
-              {...rest}
-            />
-          );
-        })}
+        {skeletonRenderItem.map((_, index) => (
+          <React.Fragment key={index}>
+            {renderItem ? (
+              renderItem(index)
+            ) : (
+              <Animated.View
+                style={[styles.animated, { opacity }, style]}
+                {...rest}
+              />
+            )}
+          </React.Fragment>
+        ))}
       </>
     );
   }
