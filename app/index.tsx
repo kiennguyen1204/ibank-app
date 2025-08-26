@@ -1,19 +1,8 @@
-import { View, StyleSheet } from 'react-native';
-import { TextCustom } from '@/components';
+import { ROUTES } from '@/constants';
+import { Redirect } from 'expo-router';
 
-export default function Index() {
-  return (
-    <View style={styles.container}>
-      <TextCustom size="lg">Welcome to iBank App!</TextCustom>
-    </View>
-  );
-}
+const Screen = () => {
+  return <Redirect href={ROUTES.ONBOARDING} />;
+};
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
+export default Screen;

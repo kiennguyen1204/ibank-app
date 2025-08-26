@@ -80,6 +80,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
           './assets/images/withdraw.png',
           './assets/images/mobile.png',
           './assets/images/beneficiary.png',
+          './assets/images/logo.png',
         ],
       },
     ],
