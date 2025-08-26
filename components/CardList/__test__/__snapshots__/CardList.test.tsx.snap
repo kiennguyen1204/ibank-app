@@ -1,0 +1,1094 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`CardList renders correctly with image and store name 1`] = `
+<RCTScrollView
+  contentContainerStyle={
+    [
+      {
+        "paddingHorizontal": 4,
+        "paddingVertical": 8,
+      },
+      undefined,
+    ]
+  }
+  data={
+    [
+      {
+        "icon": "wallet",
+        "key": "account",
+        "title": "Account and Card",
+      },
+      {
+        "icon": "transfer",
+        "key": "transfer",
+        "title": "Transfer",
+      },
+      {
+        "icon": "transaction",
+        "key": "transaction",
+        "title": "Transaction Report",
+      },
+      {
+        "icon": "credit",
+        "key": "credit",
+        "title": "Credit card",
+      },
+      {
+        "icon": "withdraw",
+        "key": "withdraw",
+        "title": "Withdraw",
+      },
+      {
+        "icon": "save",
+        "key": "save",
+        "title": "Save online",
+      },
+      {
+        "icon": "mobile",
+        "key": "mobile-pay",
+        "title": "Mobile Prepaid",
+      },
+      {
+        "icon": "beneficiary",
+        "key": "beneficiary",
+        "title": "Beneficiary",
+      },
+      {
+        "icon": "bill",
+        "key": "bill",
+        "title": "Bill",
+      },
+    ]
+  }
+  getItem={[Function]}
+  getItemCount={[Function]}
+  keyExtractor={[Function]}
+  onContentSizeChange={[Function]}
+  onLayout={[Function]}
+  onMomentumScrollBegin={[Function]}
+  onMomentumScrollEnd={[Function]}
+  onScroll={[Function]}
+  onScrollBeginDrag={[Function]}
+  onScrollEndDrag={[Function]}
+  removeClippedSubviews={false}
+  renderItem={[Function]}
+  scrollEventThrottle={0.0001}
+  showsVerticalScrollIndicator={false}
+  stickyHeaderIndices={[]}
+  viewabilityConfigCallbackPairs={[]}
+>
+  <View>
+    <View
+      onFocusCapture={[Function]}
+      onLayout={[Function]}
+      style={null}
+    >
+      <View
+        style={
+          [
+            {
+              "flexDirection": "row",
+            },
+            {
+              "flex": 1,
+              "gap": 0,
+              "justifyContent": "space-between",
+              "marginBottom": 18,
+            },
+          ]
+        }
+      >
+        <View
+          style={
+            {
+              "alignItems": "center",
+              "flex": 1,
+              "marginHorizontal": 6,
+              "maxWidth": "32%",
+            }
+          }
+        >
+          <View
+            accessibilityHint="Tap to Account and Card"
+            accessibilityLabel="Account and Card"
+            accessibilityRole="button"
+            accessibilityState={
+              {
+                "busy": undefined,
+                "checked": undefined,
+                "disabled": undefined,
+                "expanded": undefined,
+                "selected": undefined,
+              }
+            }
+            accessibilityValue={
+              {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              }
+            }
+            accessible={true}
+            collapsable={false}
+            focusable={false}
+            onClick={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              {
+                "alignItems": "center",
+                "backgroundColor": "#FFFFFF",
+                "borderRadius": 24,
+                "elevation": 2,
+                "height": 120,
+                "justifyContent": "center",
+                "marginHorizontal": 2,
+                "marginVertical": 4,
+                "opacity": 1,
+                "shadowColor": "#343434",
+                "shadowOffset": {
+                  "height": 2,
+                  "width": 0,
+                },
+                "shadowOpacity": 0.07,
+                "shadowRadius": 8,
+                "width": 120,
+              }
+            }
+          >
+            <View
+              style={
+                {
+                  "alignItems": "center",
+                  "marginBottom": 10,
+                }
+              }
+            >
+              <Image
+                contentFit="contain"
+                source="wallet"
+                style={
+                  {
+                    "height": 25,
+                    "resizeMode": "contain",
+                    "width": 25,
+                  }
+                }
+              />
+            </View>
+            <Text
+              style={
+                [
+                  {
+                    "color": "#979797",
+                    "fontFamily": "Poppins-Medium",
+                    "fontSize": 20,
+                  },
+                  {
+                    "flexWrap": "wrap",
+                    "fontSize": 12,
+                    "marginTop": 2,
+                    "textAlign": "center",
+                    "width": 90,
+                  },
+                ]
+              }
+            >
+              Account and Card
+            </Text>
+          </View>
+        </View>
+        <View
+          style={
+            {
+              "alignItems": "center",
+              "flex": 1,
+              "marginHorizontal": 6,
+              "maxWidth": "32%",
+            }
+          }
+        >
+          <View
+            accessibilityHint="Tap to Transfer"
+            accessibilityLabel="Transfer"
+            accessibilityRole="button"
+            accessibilityState={
+              {
+                "busy": undefined,
+                "checked": undefined,
+                "disabled": undefined,
+                "expanded": undefined,
+                "selected": undefined,
+              }
+            }
+            accessibilityValue={
+              {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              }
+            }
+            accessible={true}
+            collapsable={false}
+            focusable={false}
+            onClick={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              {
+                "alignItems": "center",
+                "backgroundColor": "#FFFFFF",
+                "borderRadius": 24,
+                "elevation": 2,
+                "height": 120,
+                "justifyContent": "center",
+                "marginHorizontal": 2,
+                "marginVertical": 4,
+                "opacity": 1,
+                "shadowColor": "#343434",
+                "shadowOffset": {
+                  "height": 2,
+                  "width": 0,
+                },
+                "shadowOpacity": 0.07,
+                "shadowRadius": 8,
+                "width": 120,
+              }
+            }
+          >
+            <View
+              style={
+                {
+                  "alignItems": "center",
+                  "marginBottom": 10,
+                }
+              }
+            >
+              <Image
+                contentFit="contain"
+                source="transfer"
+                style={
+                  {
+                    "height": 25,
+                    "resizeMode": "contain",
+                    "width": 25,
+                  }
+                }
+              />
+            </View>
+            <Text
+              style={
+                [
+                  {
+                    "color": "#979797",
+                    "fontFamily": "Poppins-Medium",
+                    "fontSize": 20,
+                  },
+                  {
+                    "flexWrap": "wrap",
+                    "fontSize": 12,
+                    "marginTop": 2,
+                    "textAlign": "center",
+                    "width": 90,
+                  },
+                ]
+              }
+            >
+              Transfer
+            </Text>
+          </View>
+        </View>
+        <View
+          style={
+            {
+              "alignItems": "center",
+              "flex": 1,
+              "marginHorizontal": 6,
+              "maxWidth": "32%",
+            }
+          }
+        >
+          <View
+            accessibilityHint="Tap to Transaction Report"
+            accessibilityLabel="Transaction Report"
+            accessibilityRole="button"
+            accessibilityState={
+              {
+                "busy": undefined,
+                "checked": undefined,
+                "disabled": undefined,
+                "expanded": undefined,
+                "selected": undefined,
+              }
+            }
+            accessibilityValue={
+              {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              }
+            }
+            accessible={true}
+            collapsable={false}
+            focusable={false}
+            onClick={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              {
+                "alignItems": "center",
+                "backgroundColor": "#FFFFFF",
+                "borderRadius": 24,
+                "elevation": 2,
+                "height": 120,
+                "justifyContent": "center",
+                "marginHorizontal": 2,
+                "marginVertical": 4,
+                "opacity": 1,
+                "shadowColor": "#343434",
+                "shadowOffset": {
+                  "height": 2,
+                  "width": 0,
+                },
+                "shadowOpacity": 0.07,
+                "shadowRadius": 8,
+                "width": 120,
+              }
+            }
+          >
+            <View
+              style={
+                {
+                  "alignItems": "center",
+                  "marginBottom": 10,
+                }
+              }
+            >
+              <Image
+                contentFit="contain"
+                source="transaction"
+                style={
+                  {
+                    "height": 25,
+                    "resizeMode": "contain",
+                    "width": 25,
+                  }
+                }
+              />
+            </View>
+            <Text
+              style={
+                [
+                  {
+                    "color": "#979797",
+                    "fontFamily": "Poppins-Medium",
+                    "fontSize": 20,
+                  },
+                  {
+                    "flexWrap": "wrap",
+                    "fontSize": 12,
+                    "marginTop": 2,
+                    "textAlign": "center",
+                    "width": 90,
+                  },
+                ]
+              }
+            >
+              Transaction Report
+            </Text>
+          </View>
+        </View>
+      </View>
+    </View>
+    <View
+      onFocusCapture={[Function]}
+      onLayout={[Function]}
+      style={null}
+    >
+      <View
+        style={
+          [
+            {
+              "flexDirection": "row",
+            },
+            {
+              "flex": 1,
+              "gap": 0,
+              "justifyContent": "space-between",
+              "marginBottom": 18,
+            },
+          ]
+        }
+      >
+        <View
+          style={
+            {
+              "alignItems": "center",
+              "flex": 1,
+              "marginHorizontal": 6,
+              "maxWidth": "32%",
+            }
+          }
+        >
+          <View
+            accessibilityHint="Tap to Credit card"
+            accessibilityLabel="Credit card"
+            accessibilityRole="button"
+            accessibilityState={
+              {
+                "busy": undefined,
+                "checked": undefined,
+                "disabled": undefined,
+                "expanded": undefined,
+                "selected": undefined,
+              }
+            }
+            accessibilityValue={
+              {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              }
+            }
+            accessible={true}
+            collapsable={false}
+            focusable={false}
+            onClick={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              {
+                "alignItems": "center",
+                "backgroundColor": "#FFFFFF",
+                "borderRadius": 24,
+                "elevation": 2,
+                "height": 120,
+                "justifyContent": "center",
+                "marginHorizontal": 2,
+                "marginVertical": 4,
+                "opacity": 1,
+                "shadowColor": "#343434",
+                "shadowOffset": {
+                  "height": 2,
+                  "width": 0,
+                },
+                "shadowOpacity": 0.07,
+                "shadowRadius": 8,
+                "width": 120,
+              }
+            }
+          >
+            <View
+              style={
+                {
+                  "alignItems": "center",
+                  "marginBottom": 10,
+                }
+              }
+            >
+              <Image
+                contentFit="contain"
+                source="credit"
+                style={
+                  {
+                    "height": 25,
+                    "resizeMode": "contain",
+                    "width": 25,
+                  }
+                }
+              />
+            </View>
+            <Text
+              style={
+                [
+                  {
+                    "color": "#979797",
+                    "fontFamily": "Poppins-Medium",
+                    "fontSize": 20,
+                  },
+                  {
+                    "flexWrap": "wrap",
+                    "fontSize": 12,
+                    "marginTop": 2,
+                    "textAlign": "center",
+                    "width": 90,
+                  },
+                ]
+              }
+            >
+              Credit card
+            </Text>
+          </View>
+        </View>
+        <View
+          style={
+            {
+              "alignItems": "center",
+              "flex": 1,
+              "marginHorizontal": 6,
+              "maxWidth": "32%",
+            }
+          }
+        >
+          <View
+            accessibilityHint="Tap to Withdraw"
+            accessibilityLabel="Withdraw"
+            accessibilityRole="button"
+            accessibilityState={
+              {
+                "busy": undefined,
+                "checked": undefined,
+                "disabled": undefined,
+                "expanded": undefined,
+                "selected": undefined,
+              }
+            }
+            accessibilityValue={
+              {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              }
+            }
+            accessible={true}
+            collapsable={false}
+            focusable={false}
+            onClick={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              {
+                "alignItems": "center",
+                "backgroundColor": "#FFFFFF",
+                "borderRadius": 24,
+                "elevation": 2,
+                "height": 120,
+                "justifyContent": "center",
+                "marginHorizontal": 2,
+                "marginVertical": 4,
+                "opacity": 1,
+                "shadowColor": "#343434",
+                "shadowOffset": {
+                  "height": 2,
+                  "width": 0,
+                },
+                "shadowOpacity": 0.07,
+                "shadowRadius": 8,
+                "width": 120,
+              }
+            }
+          >
+            <View
+              style={
+                {
+                  "alignItems": "center",
+                  "marginBottom": 10,
+                }
+              }
+            >
+              <Image
+                contentFit="contain"
+                source="withdraw"
+                style={
+                  {
+                    "height": 25,
+                    "resizeMode": "contain",
+                    "width": 25,
+                  }
+                }
+              />
+            </View>
+            <Text
+              style={
+                [
+                  {
+                    "color": "#979797",
+                    "fontFamily": "Poppins-Medium",
+                    "fontSize": 20,
+                  },
+                  {
+                    "flexWrap": "wrap",
+                    "fontSize": 12,
+                    "marginTop": 2,
+                    "textAlign": "center",
+                    "width": 90,
+                  },
+                ]
+              }
+            >
+              Withdraw
+            </Text>
+          </View>
+        </View>
+        <View
+          style={
+            {
+              "alignItems": "center",
+              "flex": 1,
+              "marginHorizontal": 6,
+              "maxWidth": "32%",
+            }
+          }
+        >
+          <View
+            accessibilityHint="Tap to Save online"
+            accessibilityLabel="Save online"
+            accessibilityRole="button"
+            accessibilityState={
+              {
+                "busy": undefined,
+                "checked": undefined,
+                "disabled": undefined,
+                "expanded": undefined,
+                "selected": undefined,
+              }
+            }
+            accessibilityValue={
+              {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              }
+            }
+            accessible={true}
+            collapsable={false}
+            focusable={false}
+            onClick={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              {
+                "alignItems": "center",
+                "backgroundColor": "#FFFFFF",
+                "borderRadius": 24,
+                "elevation": 2,
+                "height": 120,
+                "justifyContent": "center",
+                "marginHorizontal": 2,
+                "marginVertical": 4,
+                "opacity": 1,
+                "shadowColor": "#343434",
+                "shadowOffset": {
+                  "height": 2,
+                  "width": 0,
+                },
+                "shadowOpacity": 0.07,
+                "shadowRadius": 8,
+                "width": 120,
+              }
+            }
+          >
+            <View
+              style={
+                {
+                  "alignItems": "center",
+                  "marginBottom": 10,
+                }
+              }
+            >
+              <Image
+                contentFit="contain"
+                source="save"
+                style={
+                  {
+                    "height": 25,
+                    "resizeMode": "contain",
+                    "width": 25,
+                  }
+                }
+              />
+            </View>
+            <Text
+              style={
+                [
+                  {
+                    "color": "#979797",
+                    "fontFamily": "Poppins-Medium",
+                    "fontSize": 20,
+                  },
+                  {
+                    "flexWrap": "wrap",
+                    "fontSize": 12,
+                    "marginTop": 2,
+                    "textAlign": "center",
+                    "width": 90,
+                  },
+                ]
+              }
+            >
+              Save online
+            </Text>
+          </View>
+        </View>
+      </View>
+    </View>
+    <View
+      onFocusCapture={[Function]}
+      onLayout={[Function]}
+      style={null}
+    >
+      <View
+        style={
+          [
+            {
+              "flexDirection": "row",
+            },
+            {
+              "flex": 1,
+              "gap": 0,
+              "justifyContent": "space-between",
+              "marginBottom": 18,
+            },
+          ]
+        }
+      >
+        <View
+          style={
+            {
+              "alignItems": "center",
+              "flex": 1,
+              "marginHorizontal": 6,
+              "maxWidth": "32%",
+            }
+          }
+        >
+          <View
+            accessibilityHint="Tap to Mobile Prepaid"
+            accessibilityLabel="Mobile Prepaid"
+            accessibilityRole="button"
+            accessibilityState={
+              {
+                "busy": undefined,
+                "checked": undefined,
+                "disabled": undefined,
+                "expanded": undefined,
+                "selected": undefined,
+              }
+            }
+            accessibilityValue={
+              {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              }
+            }
+            accessible={true}
+            collapsable={false}
+            focusable={false}
+            onClick={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              {
+                "alignItems": "center",
+                "backgroundColor": "#FFFFFF",
+                "borderRadius": 24,
+                "elevation": 2,
+                "height": 120,
+                "justifyContent": "center",
+                "marginHorizontal": 2,
+                "marginVertical": 4,
+                "opacity": 1,
+                "shadowColor": "#343434",
+                "shadowOffset": {
+                  "height": 2,
+                  "width": 0,
+                },
+                "shadowOpacity": 0.07,
+                "shadowRadius": 8,
+                "width": 120,
+              }
+            }
+          >
+            <View
+              style={
+                {
+                  "alignItems": "center",
+                  "marginBottom": 10,
+                }
+              }
+            >
+              <Image
+                contentFit="contain"
+                source="mobile"
+                style={
+                  {
+                    "height": 25,
+                    "resizeMode": "contain",
+                    "width": 25,
+                  }
+                }
+              />
+            </View>
+            <Text
+              style={
+                [
+                  {
+                    "color": "#979797",
+                    "fontFamily": "Poppins-Medium",
+                    "fontSize": 20,
+                  },
+                  {
+                    "flexWrap": "wrap",
+                    "fontSize": 12,
+                    "marginTop": 2,
+                    "textAlign": "center",
+                    "width": 90,
+                  },
+                ]
+              }
+            >
+              Mobile Prepaid
+            </Text>
+          </View>
+        </View>
+        <View
+          style={
+            {
+              "alignItems": "center",
+              "flex": 1,
+              "marginHorizontal": 6,
+              "maxWidth": "32%",
+            }
+          }
+        >
+          <View
+            accessibilityHint="Tap to Beneficiary"
+            accessibilityLabel="Beneficiary"
+            accessibilityRole="button"
+            accessibilityState={
+              {
+                "busy": undefined,
+                "checked": undefined,
+                "disabled": undefined,
+                "expanded": undefined,
+                "selected": undefined,
+              }
+            }
+            accessibilityValue={
+              {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              }
+            }
+            accessible={true}
+            collapsable={false}
+            focusable={false}
+            onClick={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              {
+                "alignItems": "center",
+                "backgroundColor": "#FFFFFF",
+                "borderRadius": 24,
+                "elevation": 2,
+                "height": 120,
+                "justifyContent": "center",
+                "marginHorizontal": 2,
+                "marginVertical": 4,
+                "opacity": 1,
+                "shadowColor": "#343434",
+                "shadowOffset": {
+                  "height": 2,
+                  "width": 0,
+                },
+                "shadowOpacity": 0.07,
+                "shadowRadius": 8,
+                "width": 120,
+              }
+            }
+          >
+            <View
+              style={
+                {
+                  "alignItems": "center",
+                  "marginBottom": 10,
+                }
+              }
+            >
+              <Image
+                contentFit="contain"
+                source="beneficiary"
+                style={
+                  {
+                    "height": 25,
+                    "resizeMode": "contain",
+                    "width": 25,
+                  }
+                }
+              />
+            </View>
+            <Text
+              style={
+                [
+                  {
+                    "color": "#979797",
+                    "fontFamily": "Poppins-Medium",
+                    "fontSize": 20,
+                  },
+                  {
+                    "flexWrap": "wrap",
+                    "fontSize": 12,
+                    "marginTop": 2,
+                    "textAlign": "center",
+                    "width": 90,
+                  },
+                ]
+              }
+            >
+              Beneficiary
+            </Text>
+          </View>
+        </View>
+        <View
+          style={
+            {
+              "alignItems": "center",
+              "flex": 1,
+              "marginHorizontal": 6,
+              "maxWidth": "32%",
+            }
+          }
+        >
+          <View
+            accessibilityHint="Tap to Bill"
+            accessibilityLabel="Bill"
+            accessibilityRole="button"
+            accessibilityState={
+              {
+                "busy": undefined,
+                "checked": undefined,
+                "disabled": undefined,
+                "expanded": undefined,
+                "selected": undefined,
+              }
+            }
+            accessibilityValue={
+              {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              }
+            }
+            accessible={true}
+            collapsable={false}
+            focusable={false}
+            onClick={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              {
+                "alignItems": "center",
+                "backgroundColor": "#FFFFFF",
+                "borderRadius": 24,
+                "elevation": 2,
+                "height": 120,
+                "justifyContent": "center",
+                "marginHorizontal": 2,
+                "marginVertical": 4,
+                "opacity": 1,
+                "shadowColor": "#343434",
+                "shadowOffset": {
+                  "height": 2,
+                  "width": 0,
+                },
+                "shadowOpacity": 0.07,
+                "shadowRadius": 8,
+                "width": 120,
+              }
+            }
+          >
+            <View
+              style={
+                {
+                  "alignItems": "center",
+                  "marginBottom": 10,
+                }
+              }
+            >
+              <Image
+                contentFit="contain"
+                source="bill"
+                style={
+                  {
+                    "height": 25,
+                    "resizeMode": "contain",
+                    "width": 25,
+                  }
+                }
+              />
+            </View>
+            <Text
+              style={
+                [
+                  {
+                    "color": "#979797",
+                    "fontFamily": "Poppins-Medium",
+                    "fontSize": 20,
+                  },
+                  {
+                    "flexWrap": "wrap",
+                    "fontSize": 12,
+                    "marginTop": 2,
+                    "textAlign": "center",
+                    "width": 90,
+                  },
+                ]
+              }
+            >
+              Bill
+            </Text>
+          </View>
+        </View>
+      </View>
+    </View>
+  </View>
+</RCTScrollView>
+`;
