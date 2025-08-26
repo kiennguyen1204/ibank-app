@@ -1,0 +1,119 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`TransactionItem renders correctly with image and store name 1`] = `
+<View
+  style={
+    {
+      "alignItems": "center",
+      "backgroundColor": "#FFFFFF",
+      "borderRadius": 12,
+      "flexDirection": "row",
+      "marginVertical": 2,
+      "paddingHorizontal": 8,
+      "paddingVertical": 14,
+    }
+  }
+>
+  <View
+    style={
+      [
+        {
+          "alignItems": "center",
+          "borderRadius": 12,
+          "height": 40,
+          "justifyContent": "center",
+          "marginRight": 12,
+          "width": 40,
+        },
+        {
+          "backgroundColor": "#E0E0E0",
+        },
+      ]
+    }
+    testID="icon-container"
+  >
+    <Image
+      source={
+        {
+          "uri": "wallet",
+        }
+      }
+      style={
+        {
+          "height": 24,
+          "resizeMode": "contain",
+          "tintColor": "#FFFFFF",
+          "width": 24,
+        }
+      }
+    />
+  </View>
+  <View
+    style={
+      {
+        "flex": 1,
+      }
+    }
+  >
+    <Text
+      style={
+        [
+          {
+            "color": "#343434",
+            "fontFamily": "Poppins-SemiBold",
+            "fontSize": 16,
+          },
+          {
+            "color": "#343434",
+          },
+        ]
+      }
+    >
+      Salary
+    </Text>
+    <Text
+      style={
+        [
+          {
+            "color": "#343434",
+            "fontFamily": "Poppins-SemiBold",
+            "fontSize": 12,
+          },
+          {
+            "color": "#979797",
+            "fontWeight": "semibold",
+            "marginTop": 2,
+          },
+        ]
+      }
+    >
+      Completed
+    </Text>
+  </View>
+  <Text
+    style={
+      [
+        {
+          "color": "#343434",
+          "fontFamily": "Poppins-Regular",
+          "fontSize": 16,
+        },
+        [
+          {
+            "color": "#343434",
+            "fontWeight": "bold",
+            "marginLeft": 8,
+          },
+          {
+            "color": "#3F51B5",
+          },
+        ],
+      ]
+    }
+  >
+    +
+    $
+    5000
+  </Text>
+</View>
+`;
