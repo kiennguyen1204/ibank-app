@@ -6,3 +6,7 @@ export { default as CardList } from './CardList';
 export { default as CardItem } from './CardItem';
 export { default as Skeleton } from './Skeleton';
 export { default as Avatar } from './Avatar';
+export { default as FingerprintIcon } from './icons/FingerprintIcon';
+export { default as FaceIdIcon } from './icons/FaceIdIcon';
+export { default as Biometric } from './Biometric';
+export * from './icons';
