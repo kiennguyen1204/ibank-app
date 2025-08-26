@@ -71,7 +71,7 @@ const Button = ({
               buttonSizes[size].title,
               textStyle,
             ]}>
-            {children}
+            {children || title}
           </Text>
         </View>
       )}
