@@ -11,291 +11,174 @@ exports[`TransactionList renders all transaction items 1`] = `
     }
   }
 >
-  <View
-    style={
-      {
-        "flex": 1,
-        "overflow": "hidden",
-      }
+  <RCTScrollView
+    ItemSeparatorComponent={[Function]}
+    data={
+      [
+        {
+          "amount": 1200,
+          "color": "#FF5A5F",
+          "icon": "wallet",
+          "id": "1",
+          "status": "Successfully",
+          "title": "Income: Salary Oct",
+          "type": "income",
+        },
+        {
+          "amount": 480,
+          "color": "#2196F3",
+          "icon": "wallet",
+          "id": "2",
+          "status": "Successfully",
+          "title": "Electric Bill",
+          "type": "expense",
+        },
+        {
+          "amount": 500,
+          "color": "#FFB300",
+          "icon": "wallet",
+          "id": "3",
+          "status": "Successfully",
+          "title": "Income : Jane transfers",
+          "type": "income",
+        },
+        {
+          "amount": 100,
+          "color": "#26C6DA",
+          "icon": "wallet",
+          "id": "4",
+          "status": "Successfully",
+          "title": "Internet Bill",
+          "type": "expense",
+        },
+      ]
     }
+    estimatedItemSize={200}
+    getItem={[Function]}
+    getItemCount={[Function]}
+    keyExtractor={[Function]}
+    onContentSizeChange={[Function]}
+    onLayout={[Function]}
+    onMomentumScrollBegin={[Function]}
+    onMomentumScrollEnd={[Function]}
+    onScroll={[Function]}
+    onScrollBeginDrag={[Function]}
+    onScrollEndDrag={[Function]}
+    removeClippedSubviews={false}
+    renderItem={[Function]}
+    scrollEventThrottle={0.0001}
+    showsVerticalScrollIndicator={false}
+    stickyHeaderIndices={[]}
+    viewabilityConfigCallbackPairs={[]}
   >
-    <RCTScrollView
-      ItemSeparatorComponent={[Function]}
-      applyWindowCorrection={[Function]}
-      canChangeSize={true}
-      contentContainerStyle={
-        {
-          "backgroundColor": undefined,
-          "minHeight": 1,
-          "minWidth": 1,
-          "paddingLeft": 0,
-          "paddingRight": 0,
-        }
-      }
-      contentHeight={0}
-      contentWidth={0}
-      data={
-        [
-          {
-            "amount": 1200,
-            "color": "#FF5A5F",
-            "icon": "wallet",
-            "id": "1",
-            "status": "Successfully",
-            "title": "Income: Salary Oct",
-            "type": "income",
-          },
-          {
-            "amount": 480,
-            "color": "#2196F3",
-            "icon": "wallet",
-            "id": "2",
-            "status": "Successfully",
-            "title": "Electric Bill",
-            "type": "expense",
-          },
-          {
-            "amount": 500,
-            "color": "#FFB300",
-            "icon": "wallet",
-            "id": "3",
-            "status": "Successfully",
-            "title": "Income : Jane transfers",
-            "type": "income",
-          },
-          {
-            "amount": 100,
-            "color": "#26C6DA",
-            "icon": "wallet",
-            "id": "4",
-            "status": "Successfully",
-            "title": "Internet Bill",
-            "type": "expense",
-          },
-        ]
-      }
-      dataProvider={
-        DataProvider {
-          "_data": [
-            {
-              "amount": 1200,
-              "color": "#FF5A5F",
-              "icon": "wallet",
-              "id": "1",
-              "status": "Successfully",
-              "title": "Income: Salary Oct",
-              "type": "income",
-            },
-            {
-              "amount": 480,
-              "color": "#2196F3",
-              "icon": "wallet",
-              "id": "2",
-              "status": "Successfully",
-              "title": "Electric Bill",
-              "type": "expense",
-            },
-            {
-              "amount": 500,
-              "color": "#FFB300",
-              "icon": "wallet",
-              "id": "3",
-              "status": "Successfully",
-              "title": "Income : Jane transfers",
-              "type": "income",
-            },
-            {
-              "amount": 100,
-              "color": "#26C6DA",
-              "icon": "wallet",
-              "id": "4",
-              "status": "Successfully",
-              "title": "Internet Bill",
-              "type": "expense",
-            },
-          ],
-          "_firstIndexToProcess": 0,
-          "_hasStableIds": true,
-          "_requiresDataChangeHandling": false,
-          "_size": 4,
-          "getStableId": [Function],
-          "rowHasChanged": [Function],
-        }
-      }
-      disableRecycling={false}
-      estimatedItemSize={200}
-      extendedState={{}}
-      externalScrollView={[Function]}
-      finalRenderAheadOffset={250}
-      forceNonDeterministicRendering={true}
-      horizontal={false}
-      initialOffset={0}
-      initialRenderIndex={0}
-      isHorizontal={false}
-      keyExtractor={[Function]}
-      layoutProvider={
-        GridLayoutProviderWithProps {
-          "_acceptableRelayoutDelta": 1,
-          "_getHeightOrWidth": [Function],
-          "_getLayoutTypeForIndex": [Function],
-          "_getSpan": [Function],
-          "_hasExpired": false,
-          "_maxSpan": 1,
-          "_setLayoutForType": [Function],
-          "_tempDim": {
-            "height": 0,
-            "width": 0,
-          },
-          "averageWindow": AverageWindow {
-            "currentAverage": 200,
-            "currentCount": 1,
-            "inputValues": [
-              200,
-            ],
-            "nextIndex": 1,
-          },
-          "defaultEstimatedItemSize": 100,
-          "layoutObject": {
-            "size": undefined,
-            "span": undefined,
-          },
-          "props": {
-            "ItemSeparatorComponent": [Function],
-            "data": [
-              {
-                "amount": 1200,
-                "color": "#FF5A5F",
-                "icon": "wallet",
-                "id": "1",
-                "status": "Successfully",
-                "title": "Income: Salary Oct",
-                "type": "income",
-              },
-              {
-                "amount": 480,
-                "color": "#2196F3",
-                "icon": "wallet",
-                "id": "2",
-                "status": "Successfully",
-                "title": "Electric Bill",
-                "type": "expense",
-              },
-              {
-                "amount": 500,
-                "color": "#FFB300",
-                "icon": "wallet",
-                "id": "3",
-                "status": "Successfully",
-                "title": "Income : Jane transfers",
-                "type": "income",
-              },
-              {
-                "amount": 100,
-                "color": "#26C6DA",
-                "icon": "wallet",
-                "id": "4",
-                "status": "Successfully",
-                "title": "Internet Bill",
-                "type": "expense",
-              },
-            ],
-            "estimatedItemSize": 200,
-            "keyExtractor": [Function],
-            "numColumns": 1,
-            "renderItem": [Function],
-            "showsVerticalScrollIndicator": false,
-          },
-          "renderWindowInsets": {
-            "height": 0,
-            "width": 0,
-          },
-          "shouldRefreshWithAnchoring": true,
-        }
-      }
-      maxRenderAhead={750}
-      numColumns={1}
-      onEndReached={[Function]}
-      onEndReachedThreshold={0}
-      onEndReachedThresholdRelative={0}
-      onItemLayout={[Function]}
-      onLayout={[Function]}
-      onScroll={[Function]}
-      onScrollBeginDrag={[Function]}
-      onSizeChanged={[Function]}
-      onVisibleIndicesChanged={[Function]}
-      removeClippedSubviews={false}
-      renderAheadOffset={0}
-      renderAheadStep={250}
-      renderContentContainer={[Function]}
-      renderItem={[Function]}
-      renderItemContainer={[Function]}
-      rowRenderer={[Function]}
-      scrollEventThrottle={16}
-      scrollThrottle={16}
-      scrollViewProps={
-        {
-          "contentContainerStyle": {
-            "backgroundColor": undefined,
-            "minHeight": 1,
-            "minWidth": 1,
-            "paddingLeft": 0,
-            "paddingRight": 0,
-          },
-          "onLayout": [Function],
-          "onScrollBeginDrag": [Function],
-          "refreshControl": undefined,
-          "style": {
-            "minHeight": 1,
-            "minWidth": 1,
-          },
-        }
-      }
-      showsVerticalScrollIndicator={false}
-      style={
-        {
-          "minHeight": 1,
-          "minWidth": 1,
-        }
-      }
-      suppressBoundedSizeException={true}
-      windowCorrectionConfig={
-        {
-          "applyToInitialOffset": true,
-          "applyToItemScroll": true,
-          "value": {
-            "endCorrection": 0,
-            "startCorrection": 0,
-            "windowShift": -0,
-          },
-        }
-      }
-    >
-      <View>
+    <View>
+      <View
+        onFocusCapture={[Function]}
+        onLayout={[Function]}
+        style={null}
+      >
+        <View
+          testID="transaction-item-1"
+        >
+          <Text>
+            Income: Salary Oct
+          </Text>
+          <Text>
+            Successfully
+          </Text>
+          <Text>
+            1200
+          </Text>
+        </View>
         <View
           style={
             {
-              "flexDirection": "column",
+              "backgroundColor": "#eee",
+              "height": 1,
+              "marginVertical": 2,
             }
           }
+          testID="transaction-separator"
+        />
+      </View>
+      <View
+        onFocusCapture={[Function]}
+        onLayout={[Function]}
+        style={null}
+      >
+        <View
+          testID="transaction-item-2"
         >
-          <AutoLayoutView
-            enableInstrumentation={false}
-            horizontal={false}
-            onBlankAreaEvent={[Function]}
-            onLayout={[Function]}
-            renderAheadOffset={0}
-            scrollOffset={0}
-            style={
-              {
-                "height": 0,
-                "width": 0,
-              }
+          <Text>
+            Electric Bill
+          </Text>
+          <Text>
+            Successfully
+          </Text>
+          <Text>
+            480
+          </Text>
+        </View>
+        <View
+          style={
+            {
+              "backgroundColor": "#eee",
+              "height": 1,
+              "marginVertical": 2,
             }
-            windowSize={0}
-          />
+          }
+          testID="transaction-separator"
+        />
+      </View>
+      <View
+        onFocusCapture={[Function]}
+        onLayout={[Function]}
+        style={null}
+      >
+        <View
+          testID="transaction-item-3"
+        >
+          <Text>
+            Income : Jane transfers
+          </Text>
+          <Text>
+            Successfully
+          </Text>
+          <Text>
+            500
+          </Text>
+        </View>
+        <View
+          style={
+            {
+              "backgroundColor": "#eee",
+              "height": 1,
+              "marginVertical": 2,
+            }
+          }
+          testID="transaction-separator"
+        />
+      </View>
+      <View
+        onFocusCapture={[Function]}
+        onLayout={[Function]}
+        style={null}
+      >
+        <View
+          testID="transaction-item-4"
+        >
+          <Text>
+            Internet Bill
+          </Text>
+          <Text>
+            Successfully
+          </Text>
+          <Text>
+            100
+          </Text>
         </View>
       </View>
-    </RCTScrollView>
-  </View>
+    </View>
+  </RCTScrollView>
 </View>
 `;
