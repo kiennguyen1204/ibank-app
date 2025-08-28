@@ -22,6 +22,7 @@ export const colors = {
     reversal: '#FFFFFF',
     welcome: '#F2F1F9',
     label: '#979797',
+    description: '#898989',
   },
 
   border: {

@@ -1,0 +1,178 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`OTPVerificationTrigger matches snapshot (stable via mocked primitives) 1`] = `
+[
+  <View
+    style={{}}
+  >
+    <View
+      style={{}}
+    >
+      <View>
+        <Text
+          style={
+            {
+              "color": "#979797",
+              "fontSize": 12,
+              "fontWeight": 600,
+              "marginBottom": 8,
+            }
+          }
+          testID="input-label"
+        >
+          Phone number
+        </Text>
+        <View
+          style={
+            [
+              {
+                "alignItems": "center",
+                "borderColor": "#CACACA",
+                "borderRadius": 16,
+                "borderWidth": 1,
+                "flexDirection": "row",
+                "justifyContent": "space-between",
+                "paddingRight": 14,
+              },
+              "",
+              undefined,
+            ]
+          }
+        >
+          <View
+            style={
+              {
+                "alignItems": "center",
+                "flexDirection": "row",
+              }
+            }
+          >
+            <TextInput
+              editable={true}
+              placeholder="Enter your phone"
+              style={
+                [
+                  {
+                    "color": "#CACACA",
+                    "flex": 1,
+                    "fontSize": 14,
+                    "fontWeight": 500,
+                    "paddingLeft": 12,
+                    "paddingVertical": 12,
+                  },
+                  undefined,
+                ]
+              }
+              testID="text-input"
+            />
+          </View>
+        </View>
+      </View>
+    </View>
+    <View
+      accessibilityHint="Tap to get otp"
+      accessibilityLabel="Get OTP"
+      accessibilityRole="button"
+      accessibilityState={
+        {
+          "busy": undefined,
+          "checked": undefined,
+          "disabled": undefined,
+          "expanded": undefined,
+          "selected": undefined,
+        }
+      }
+      accessibilityValue={
+        {
+          "max": undefined,
+          "min": undefined,
+          "now": undefined,
+          "text": undefined,
+        }
+      }
+      accessible={true}
+      collapsable={false}
+      focusable={true}
+      onClick={[Function]}
+      onResponderGrant={[Function]}
+      onResponderMove={[Function]}
+      onResponderRelease={[Function]}
+      onResponderTerminate={[Function]}
+      onResponderTerminationRequest={[Function]}
+      onStartShouldSetResponder={[Function]}
+      style={
+        {
+          "alignItems": "center",
+          "backgroundColor": "#3629B7",
+          "borderRadius": 16,
+          "justifyContent": "center",
+          "minHeight": 44,
+          "opacity": 1,
+        }
+      }
+    >
+      <View
+        style={
+          {
+            "alignItems": "center",
+            "flexDirection": "row",
+          }
+        }
+      >
+        <Text
+          style={
+            [
+              {
+                "color": "#FFFFFF",
+                "fontFamily": "Poppins-Light",
+                "fontWeight": "500",
+              },
+              {
+                "fontSize": 16,
+                "lineHeight": 24,
+              },
+              undefined,
+            ]
+          }
+        >
+          Get OTP
+        </Text>
+      </View>
+    </View>
+  </View>,
+  <Text
+    style={
+      {
+        "color": "#343434",
+        "fontFamily": "Poppins-Regular",
+        "fontSize": 20,
+      }
+    }
+  >
+    We texted you a code to verify your phone number
+     
+    <Text
+      style={
+        {
+          "color": "#343434",
+          "fontFamily": "Poppins-Regular",
+          "fontSize": 20,
+        }
+      }
+    >
+      +84 912 345 678
+    </Text>
+  </Text>,
+  <Text
+    style={
+      {
+        "color": "#343434",
+        "fontFamily": "Poppins-Regular",
+        "fontSize": 20,
+      }
+    }
+  >
+    This code will expired 10 minutes after this message. If you don't get a message.
+  </Text>,
+]
+`;

@@ -40,7 +40,6 @@ exports[`Button Component matches snapshot with default props 1`] = `
       "justifyContent": "center",
       "minHeight": 44,
       "opacity": 0.5,
-      "width": "100%",
     }
   }
 >
