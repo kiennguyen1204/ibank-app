@@ -5,7 +5,7 @@ import { View } from 'react-native';
 import { styles } from './styles';
 
 // Components
-import { Input, Button, Text } from '@/components';
+import { Input, Button, TextCustom } from '@/components';
 
 interface OTPVerificationTriggerProps {
   label: string;
@@ -37,6 +37,7 @@ const OTPVerificationTrigger = ({
         </View>
 
         <Button
+          size="xl"
           title={buttonText}
           onPress={handleSubmit}
           style={styles.button}
@@ -46,16 +47,16 @@ const OTPVerificationTrigger = ({
       {isDescription && (
         <>
           {phoneNumber && (
-            <Text style={styles.description}>
+            <TextCustom style={styles.description}>
               We texted you a code to verify your phone number{' '}
-              <Text style={styles.phoneNumber}>{phoneNumber}</Text>
-            </Text>
+              <TextCustom style={styles.phoneNumber}>{phoneNumber}</TextCustom>
+            </TextCustom>
           )}
 
-          <Text style={styles.description}>
+          <TextCustom style={styles.description}>
             This code will expired 10 minutes after this message. If you don't
             get a message.
-          </Text>
+          </TextCustom>
         </>
       )}
     </>
