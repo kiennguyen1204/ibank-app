@@ -8,7 +8,7 @@ exports[`OTPVerificationTrigger matches snapshot (stable via mocked primitives) 
     <View
       style={{}}
     >
-      <Text
+      <TextInput
         style={
           {
             "color": "#979797",
@@ -20,7 +20,7 @@ exports[`OTPVerificationTrigger matches snapshot (stable via mocked primitives) 
         testID="input-label"
       >
         Phone number
-      </Text>
+      </TextInput>
       <View
         style={
           [
@@ -49,6 +49,7 @@ exports[`OTPVerificationTrigger matches snapshot (stable via mocked primitives) 
           <TextInput
             editable={true}
             placeholder="Enter your phone"
+            placeholderTextColor="#CACACA"
             style={
               [
                 {

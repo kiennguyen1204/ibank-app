@@ -2,7 +2,7 @@
 
 exports[`Input Component matches snapshot with a label 1`] = `
 [
-  <Text
+  <TextInput
     style={
       {
         "color": "#979797",
@@ -14,7 +14,7 @@ exports[`Input Component matches snapshot with a label 1`] = `
     testID="input-label"
   >
     Username
-  </Text>,
+  </TextInput>,
   <View
     style={
       [
@@ -42,6 +42,7 @@ exports[`Input Component matches snapshot with a label 1`] = `
     >
       <TextInput
         editable={true}
+        placeholderTextColor="#CACACA"
         style={
           [
             {
@@ -94,6 +95,7 @@ exports[`Input Component matches snapshot with an error message 1`] = `
     >
       <TextInput
         editable={true}
+        placeholderTextColor="#CACACA"
         style={
           [
             {
@@ -154,6 +156,7 @@ exports[`Input Component matches snapshot with default props 1`] = `
   >
     <TextInput
       editable={true}
+      placeholderTextColor="#CACACA"
       style={
         [
           {

@@ -81,6 +81,7 @@ export const buttonSizes: Record<
   base: StyleSheet.create({
     button: {
       minHeight: 44,
+      width: '100%',
     },
 
     title: {
@@ -96,6 +97,17 @@ export const buttonSizes: Record<
     title: {
       fontSize: fontSizes.xl,
       lineHeight: lineHeights.lg,
+    },
+  }),
+
+  xl: StyleSheet.create({
+    button: {
+      minHeight: 44,
+    },
+
+    title: {
+      fontSize: fontSizes.base,
+      lineHeight: lineHeights.xl,
     },
   }),
 };
