@@ -2,8 +2,8 @@ import { TCustomClass } from '@/interfaces';
 import Svg, { Path } from 'react-native-svg';
 
 const MailIcon = ({
-  width = 21,
-  height = 19,
+  width = 24,
+  height = 24,
   color = '#FFFFFF',
 }: TCustomClass) => {
   return (

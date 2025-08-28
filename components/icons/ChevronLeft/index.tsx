@@ -1,0 +1,20 @@
+import Svg, { Path } from 'react-native-svg';
+
+import { TCustomClass } from '@/interfaces';
+
+const ChevronLeft = ({
+  width = 20,
+  height = 20,
+  color = '#FFFFFF',
+}: TCustomClass) => (
+  <Svg width={width} height={height} viewBox="0 0 16 16" fill="none">
+    <Path
+      fill-rule="evenodd"
+      clip-rule="evenodd"
+      d="M3.34305 7.99725C3.34305 7.71059 3.44691 7.42397 3.65421 7.20542L10.1806 0.328115C10.5958 -0.109372 11.2689 -0.109372 11.6839 0.328115C12.0989 0.765425 12.0989 1.47459 11.6839 1.91212L5.90895 7.99725L11.6837 14.0824C12.0987 14.5199 12.0987 15.229 11.6837 15.6663C11.2687 16.104 10.5956 16.104 10.1804 15.6663L3.65401 8.78907C3.44668 8.57042 3.34305 8.2838 3.34305 7.99725Z"
+      fill={color}
+    />
+  </Svg>
+);
+
+export default ChevronLeft;

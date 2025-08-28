@@ -13,6 +13,9 @@ import {
 // Styles
 import { styles } from './styles';
 
+// Themes
+import { colors } from '@/themes/colors';
+
 type InputProps = Omit<TextInputProps, 'style'> & {
   label?: string;
   error?: string;
@@ -44,11 +47,11 @@ const Input = forwardRef<TextInput, InputProps>(
     ref,
   ) => (
     <>
-      {label && (
-        <Text testID="input-label" style={styles.label}>
+      {label ? (
+        <TextInput testID="input-label" style={styles.label}>
           {label}
-        </Text>
-      )}
+        </TextInput>
+      ) : null}
       <View
         style={[styles.container, error && styles.inputError, containerStyle]}>
         <View style={styles.inputContainer}>
@@ -68,6 +71,7 @@ const Input = forwardRef<TextInput, InputProps>(
             style={[styles.input, inputStyle]}
             editable={!isDisable}
             ref={ref}
+            placeholderTextColor={colors.text.primary}
             {...rest}
           />
 
@@ -78,17 +82,18 @@ const Input = forwardRef<TextInput, InputProps>(
               accessibilityLabel={rightIconAccessibilityLabel}
               accessibilityHint={`Tab to ${rightIconAccessibilityLabel}`}
               style={styles.iconContainer}
+              testID="right-icon"
               onPress={onPressIcon}>
               {rightIcon}
             </TouchableOpacity>
           )}
         </View>
       </View>
-      {error && (
+      {error ? (
         <Text testID="input-error" style={styles.error}>
           {error}
         </Text>
-      )}
+      ) : null}
     </>
   ),
 );
