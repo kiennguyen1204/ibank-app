@@ -1,0 +1,80 @@
+import { View, TouchableOpacity } from 'react-native';
+import { BottomTabBarProps } from '@react-navigation/bottom-tabs';
+
+// Components
+import HomeIcon from '@/components/icons/Home';
+import SearchIcon from '@/components/icons/Search';
+import MailIcon from '@/components/icons/Mail';
+import SettingIcon from '@/components/icons/Setting';
+import TextCustom from '@/components/Text';
+
+// Style
+import { styles } from './styles';
+
+// Themes
+import { colors } from '@/themes';
+
+const BottomTabCustom = ({
+  state,
+  descriptors,
+  navigation,
+}: Readonly<BottomTabBarProps>) => {
+  return (
+    <View style={styles.tabContainer}>
+      {state.routes.map((route, index) => {
+        const { options } = descriptors[route.key];
+        const label = options.tabBarLabel ?? options.title ?? route.name;
+
+        const isFocused = state.index === index;
+
+        const onPress = () => {
+          const event = navigation.emit({
+            type: 'tabPress',
+            target: route.key,
+            canPreventDefault: true,
+          });
+
+          if (!isFocused && !event.defaultPrevented) {
+            navigation.navigate(route.name);
+          }
+        };
+
+        // Get the appropriate icon
+        const getIcon = () => {
+          const color = isFocused ? colors.light : colors.iconBottomTab;
+          switch (route.name) {
+            case 'index':
+              return <HomeIcon color={color} />;
+            case 'search':
+              return <SearchIcon color={color} />;
+            case 'messages':
+              return <MailIcon color={color} />;
+            case 'setting':
+              return <SettingIcon color={color} />;
+            default:
+              return null;
+          }
+        };
+
+        return (
+          <TouchableOpacity
+            key={route.key}
+            accessibilityRole="button"
+            accessibilityState={isFocused ? { selected: true } : {}}
+            accessibilityLabel={options.tabBarAccessibilityLabel}
+            onPress={onPress}
+            style={[styles.tabItem, isFocused && styles.activeTab]}>
+            {getIcon()}
+            {isFocused && (
+              <TextCustom style={styles.tabLabel}>
+                {typeof label === 'string' ? label : route.name}
+              </TextCustom>
+            )}
+          </TouchableOpacity>
+        );
+      })}
+    </View>
+  );
+};
+
+export default BottomTabCustom;

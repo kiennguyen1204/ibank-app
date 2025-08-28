@@ -9,4 +9,5 @@ export { default as Avatar } from './Avatar';
 export { default as FingerprintIcon } from './icons/FingerprintIcon';
 export { default as FaceIdIcon } from './icons/FaceIdIcon';
 export { default as Biometric } from './Biometric';
+export { default as BottomTab } from './BottomTab';
 export * from './icons';
