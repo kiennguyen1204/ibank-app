@@ -81,7 +81,6 @@ export const buttonSizes: Record<
   base: StyleSheet.create({
     button: {
       minHeight: 44,
-      width: '100%',
     },
 
     title: {

@@ -27,7 +27,7 @@ module.exports = {
     'services/**/*.{ts,tsx}',
     'utils/**/*.{ts,tsx}',
     '!**/*.stories.{ts,tsx}',
-    '!components/icons/*.{ts,tsx}',
+    '!components/icons/**/*.{ts,tsx}',
     '!components/*.ts',
     '!components/**/*.ts',
     '!services/index.ts',

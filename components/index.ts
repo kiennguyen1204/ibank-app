@@ -1,6 +1,6 @@
 export { default as Button } from './Button';
 export { default as Spinner } from './Spinner';
-export { default as TextCustom } from './Text';
+export { default as Text } from './Text';
 export { default as Input } from './Input';
 export { default as CardList } from './CardList';
 export { default as CardItem } from './CardItem';
@@ -9,5 +9,6 @@ export { default as Avatar } from './Avatar';
 export { default as FingerprintIcon } from './icons/FingerprintIcon';
 export { default as FaceIdIcon } from './icons/FaceIdIcon';
 export { default as Biometric } from './Biometric';
+export { default as OTPVerificationTrigger } from './OTPVerificationTrigger';
 export { default as BottomTab } from './BottomTab';
 export * from './icons';
