@@ -51,28 +51,11 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     color: colors.text.label,
   },
-  inputError: {
-    borderColor: 'red',
-  },
-  errorText: {
-    color: 'red',
-    fontSize: 12,
-    marginBottom: 16,
-    marginLeft: 18,
-  },
+
   passwordContainer: {
     marginTop: 10,
   },
-  eyeBtn: {
-    position: 'absolute',
-    right: 18,
-    top: 18,
-    padding: 4,
-  },
-  eyeText: {
-    fontSize: 20,
-    color: '#C4C4C4',
-  },
+
   forgotBtn: {
     alignSelf: 'flex-end',
     marginBottom: 24,
@@ -85,7 +68,7 @@ export const styles = StyleSheet.create({
     marginBottom: 30,
   },
   signInBtn: {
-    backgroundColor: '#B4A7E5',
+    backgroundColor: colors.primary,
     borderRadius: 20,
     paddingVertical: 18,
     alignItems: 'center',
@@ -107,10 +90,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     marginBottom: 20,
   },
-  signupText: {
-    color: '#666',
-    fontSize: 16,
-  },
+
   signupLink: {
     color: colors.primary,
     fontFamily: fontFamilies.semiBold,
