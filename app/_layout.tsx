@@ -47,6 +47,10 @@ export default function RootLayout() {
     onLayoutRootView();
   }, [appIsReady, onLayoutRootView]);
 
+  if (!appIsReady) {
+    return null;
+  }
+
   if (showStorybook && storybookEnabled && __DEV__) {
     return <StorybookUIRoot />;
   }
