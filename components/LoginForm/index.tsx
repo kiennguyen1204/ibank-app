@@ -8,7 +8,11 @@ import { colors } from '@/themes';
 
 // Components
 import FingerprintIcon from '@/components/icons/FingerprintIcon';
-import { Button, Hidden, Input, Show, SubHeader } from '@/components';
+import Button from '@/components/Button';
+import Hidden from '@/components/icons/Hide';
+import Input from '@/components/Input';
+import Show from '@/components/icons/Show';
+import SubHeader from '@/components/SubHeader';
 import TextCustom from '../Text';
 
 // Constants

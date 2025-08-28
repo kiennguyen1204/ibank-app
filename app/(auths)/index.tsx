@@ -85,7 +85,7 @@ const styles = StyleSheet.create({
     marginBottom: 48,
     fontFamily: 'Poppins-Regular',
     paddingHorizontal: 24,
-    maxWidth: 320,
+    maxWidth: 350,
   },
   buttonContainer: {
     width: '100%',
