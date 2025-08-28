@@ -1,7 +1,8 @@
 import { View, StyleSheet, Image } from 'react-native';
 
 // Components
-import { TextCustom, Button } from '@/components';
+import { Button } from '@/components';
+import TextCustom from '@/components/Text';
 
 // Themes
 import { colors } from '@/themes';

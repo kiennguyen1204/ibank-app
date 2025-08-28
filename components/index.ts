@@ -11,4 +11,6 @@ export { default as FaceIdIcon } from './icons/FaceIdIcon';
 export { default as Biometric } from './Biometric';
 export { default as OTPVerificationTrigger } from './OTPVerificationTrigger';
 export { default as BottomTab } from './BottomTab';
+export { default as LoginForm } from './LoginForm';
+export { default as SubHeader } from './SubHeader';
 export * from './icons';

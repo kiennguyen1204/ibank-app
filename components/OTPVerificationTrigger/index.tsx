@@ -5,7 +5,8 @@ import { View } from 'react-native';
 import { styles } from './styles';
 
 // Components
-import { Input, Button, TextCustom } from '@/components';
+import { Input, Button } from '@/components';
+import TextCustom from '../Text';
 
 interface OTPVerificationTriggerProps {
   label: string;
