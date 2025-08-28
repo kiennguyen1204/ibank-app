@@ -5,10 +5,12 @@ import { TextCustom, Button } from '@/components';
 
 // Themes
 import { colors } from '@/themes';
+import { router } from 'expo-router';
+import { ROUTES } from '@/constants/routes';
 
 const GetStartedScreen = () => {
   const handleGetStarted = () => {
-    // Navigate to the onboarding screen
+    router.replace(ROUTES.LOGIN);
   };
 
   return (
@@ -24,7 +26,11 @@ const GetStartedScreen = () => {
         <TextCustom style={styles.title} size="xl" color={colors.secondary}>
           Welcome to iBank
         </TextCustom>
-        <TextCustom style={styles.subtitle} size="sm" color={colors.secondary}>
+        <TextCustom
+          style={styles.subtitle}
+          size="sm"
+          color={colors.secondary}
+          allowFontScaling>
           Your Money, Your Way.
         </TextCustom>
       </View>
@@ -77,6 +83,8 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     marginBottom: 48,
     fontFamily: 'Poppins-Regular',
+    paddingHorizontal: 24,
+    maxWidth: 320,
   },
   buttonContainer: {
     width: '100%',
