@@ -54,14 +54,14 @@ describe('RegisterForm', () => {
   it('should call onSubmit with correct data when form is valid', async () => {
     render(<RegisterForm onSubmit={mockOnSubmit} />);
 
-    const usernameInput = screen.getByPlaceholderText('Username');
+    const emailInput = screen.getByPlaceholderText('Email');
     const nameInput = screen.getByPlaceholderText('Your name');
     const phoneInput = screen.getByPlaceholderText('Phone number');
     const passwordInput = screen.getByPlaceholderText('Password');
     const signUpButton = screen.getByLabelText('Sign up');
 
-    fireEvent.changeText(usernameInput, 'testuser');
-    fireEvent(usernameInput, 'blur');
+    fireEvent.changeText(emailInput, 'testuser@example.com');
+    fireEvent(emailInput, 'blur');
     fireEvent.changeText(nameInput, 'Test Name');
     fireEvent(nameInput, 'blur');
     fireEvent.changeText(phoneInput, '+1234567890');
@@ -78,7 +78,7 @@ describe('RegisterForm', () => {
     });
 
     await waitFor(() => expect(mockOnSubmit).toHaveBeenCalled());
-    expect(usernameInput.props.value).toBe('testuser');
+    expect(emailInput.props.value).toBe('testuser@example.com');
     expect(nameInput.props.value).toBe('Test Name');
     expect(phoneInput.props.value).toBe('+1234567890');
     expect(passwordInput.props.value).toBe('Password123!');
@@ -106,13 +106,13 @@ describe('RegisterForm', () => {
   it('should not call onSubmit when form is invalid', async () => {
     render(<RegisterForm onSubmit={mockOnSubmit} />);
 
-    const usernameInput = screen.getByPlaceholderText('Username');
+    const emailInput = screen.getByPlaceholderText('Email');
     const passwordInput = screen.getByPlaceholderText('Password');
     const signUpButton = screen.getByLabelText('Sign up');
 
     await act(async () => {
-      fireEvent.changeText(usernameInput, '!!invalid');
-      fireEvent(usernameInput, 'blur');
+      fireEvent.changeText(emailInput, '!!invalid');
+      fireEvent(emailInput, 'blur');
       fireEvent.changeText(passwordInput, 'short');
       fireEvent(passwordInput, 'blur');
       fireEvent.press(signUpButton);

@@ -1,18 +1,50 @@
+import { router } from 'expo-router';
+import Toast from 'react-native-toast-message';
+
 // Components
-import RegisterForm from '@/components/RegisterForm';
-import LayoutScreen from '@/components/LayoutScreen';
+import { RegisterForm, LayoutScreen } from '@/components';
 
 // Interfaces
-import { SignUpPayload } from '@/interfaces';
+import { ISignUpFormData, SignUpPayload } from '@/interfaces';
+
+// Services
+import { useAuthSignUp } from '@/services';
+
+// Constants
+import { SUCCESS_MESSAGES, ROUTES, ERROR_MESSAGES } from '@/constants';
 
 const RegisterScreen = () => {
-  const handleSubmit = (data: SignUpPayload) => {
-    // Handle registration logic
+  const { mutateAsync: signUp, isPending } = useAuthSignUp();
+
+  const handleSubmit = (values: ISignUpFormData) => {
+    const payload: SignUpPayload = {
+      email: values.email,
+      password: values.password,
+      name: values.name,
+      phone: values.phone,
+    };
+
+    signUp(payload, {
+      onSuccess: () => {
+        Toast.show({
+          type: 'success',
+          text1: SUCCESS_MESSAGES.REGISTER_SUCCESS,
+        });
+        router.replace(ROUTES.HOME);
+      },
+      onError: (error: Error) => {
+        const errorMessage = error.message || ERROR_MESSAGES.SIGNUP_FAILED;
+        Toast.show({
+          type: 'error',
+          text1: errorMessage,
+        });
+      },
+    });
   };
 
   return (
     <LayoutScreen accessibilityLabel="Register screen">
-      <RegisterForm onSubmit={handleSubmit} />
+      <RegisterForm onSubmit={handleSubmit} isLoading={isPending} />
     </LayoutScreen>
   );
 };

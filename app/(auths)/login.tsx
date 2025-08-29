@@ -1,18 +1,41 @@
-// Components
-import LoginForm from '@/components/LoginForm';
-import LayoutScreen from '@/components/LayoutScreen';
+import { router } from 'expo-router';
+import Toast from 'react-native-toast-message';
 
-// Interface@/components/LayoutScreen
-import { SignInPayload } from '@/interfaces/user';
+// Interfaces
+import { SignInPayload } from '@/interfaces';
+
+// Services
+import { useAuthSignIn } from '@/services';
+import { ERROR_MESSAGES, ROUTES, SUCCESS_MESSAGES } from '@/constants';
+
+// Components
+import { LoginForm, LayoutScreen } from '@/components';
 
 const SignInScreen = () => {
-  const handleSubmit = (data: SignInPayload) => {
-    // Handle sign-in logic
+  const { mutate: login, isPending } = useAuthSignIn();
+
+  const handleSubmit = (values: SignInPayload) => {
+    login(values, {
+      onSuccess: () => {
+        Toast.show({
+          type: 'success',
+          text1: SUCCESS_MESSAGES.LOGIN_SUCCESS,
+        });
+        router.replace(ROUTES.HOME);
+      },
+      onError: (error: Error) => {
+        const errorMessage = error.message || ERROR_MESSAGES.LOGIN_FAILED;
+        Toast.show({
+          type: 'error',
+          text1: errorMessage,
+        });
+      },
+    });
   };
 
   return (
     <LayoutScreen accessibilityLabel="Login screen">
-      <LoginForm onSubmit={handleSubmit} />
+      <LoginForm onSubmit={handleSubmit} isLoading={isPending} />
     </LayoutScreen>
   );
 };

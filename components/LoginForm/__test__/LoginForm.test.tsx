@@ -56,13 +56,11 @@ describe('LoginForm', () => {
   it('should call onSubmit with correct data when form is valid', async () => {
     render(<LoginForm onSubmit={mockOnSubmit} />);
 
-    const usernameInput = screen.getByPlaceholderText(
-      'Phone Number / Username',
-    );
+    const usernameInput = screen.getByPlaceholderText('Phone Number / Email');
     const passwordInput = screen.getByPlaceholderText('Password');
     const loginButton = screen.getByLabelText('Sign in');
 
-    fireEvent.changeText(usernameInput, 'testuser');
+    fireEvent.changeText(usernameInput, 'admin@gmail.com');
     fireEvent(usernameInput, 'blur');
     fireEvent.changeText(passwordInput, 'Password123!');
     fireEvent(passwordInput, 'blur');
@@ -73,7 +71,7 @@ describe('LoginForm', () => {
 
     await waitFor(() => expect(mockOnSubmit).toHaveBeenCalled());
     // assert inputs contain expected values
-    expect(usernameInput.props.value).toBe('testuser');
+    expect(usernameInput.props.value).toBe('admin@gmail.com');
     expect(passwordInput.props.value).toBe('Password123!');
   });
 
@@ -86,9 +84,7 @@ describe('LoginForm', () => {
 
   it('should show email validation error for invalid email', async () => {
     render(<LoginForm onSubmit={mockOnSubmit} />);
-    const usernameInput = screen.getByPlaceholderText(
-      'Phone Number / Username',
-    );
+    const usernameInput = screen.getByPlaceholderText('Phone Number / Email');
 
     await act(async () => {
       fireEvent.changeText(usernameInput, '!!invalid');
@@ -96,7 +92,7 @@ describe('LoginForm', () => {
     });
 
     // validation message appears asynchronously
-    await screen.findByText(/invalid format of username\./i);
+    await screen.findByText(/invalid format of email\./i);
   });
 
   // Password visibility toggle is UI-specific (icon has no testID/accessibility label)
@@ -105,9 +101,7 @@ describe('LoginForm', () => {
   it('should not call onSubmit when form is invalid', async () => {
     render(<LoginForm onSubmit={mockOnSubmit} />);
 
-    const usernameInput = screen.getByPlaceholderText(
-      'Phone Number / Username',
-    );
+    const usernameInput = screen.getByPlaceholderText('Phone Number / Email');
     const passwordInput = screen.getByPlaceholderText('Password');
     const loginButton = screen.getByLabelText('Sign in');
 

@@ -7,12 +7,15 @@ import { useForm, Controller } from 'react-hook-form';
 import { colors } from '@/themes';
 
 // Components
-import FingerprintIcon from '@/components/icons/FingerprintIcon';
-import Button from '@/components/Button';
-import Hidden from '@/components/icons/Hide';
-import Input from '@/components/Input';
-import Show from '@/components/icons/Show';
-import SubHeader from '@/components/SubHeader';
+import {
+  Button,
+  Biometric,
+  Hidden,
+  Input,
+  Show,
+  SubHeader,
+} from '@/components';
+
 import TextCustom from '../Text';
 
 // Constants
@@ -22,7 +25,7 @@ import { ERROR_MESSAGES, REGEX, ROUTES } from '@/constants';
 import { styles } from './styles';
 
 interface SignInPayload {
-  username: string;
+  email: string;
   password: string;
 }
 
@@ -31,14 +34,14 @@ interface LoginFormProps {
   isLoading?: boolean;
 }
 
-const REQUIRE_FIELDS = ['username', 'password'];
+const REQUIRE_FIELDS = ['email', 'password'];
 
 const SIGN_IN_VALIDATION_RULES = {
-  username: {
-    required: ERROR_MESSAGES.FIELD_REQUIRED('Username'),
+  email: {
+    required: ERROR_MESSAGES.FIELD_REQUIRED('Email'),
     pattern: {
-      value: REGEX.USERNAME,
-      message: ERROR_MESSAGES.FIELD_INVALID('Username'),
+      value: REGEX.EMAIL,
+      message: ERROR_MESSAGES.FIELD_INVALID('Email'),
     },
   },
   password: {
@@ -63,7 +66,7 @@ const LoginForm = ({ onSubmit, isLoading }: LoginFormProps) => {
     mode: 'onBlur',
     reValidateMode: 'onBlur',
     defaultValues: {
-      username: '',
+      email: '',
       password: '',
     },
   });
@@ -113,9 +116,9 @@ const LoginForm = ({ onSubmit, isLoading }: LoginFormProps) => {
 
         <View style={styles.inputContainer}>
           <Controller
-            name="username"
+            name="email"
             control={control}
-            rules={SIGN_IN_VALIDATION_RULES.username}
+            rules={SIGN_IN_VALIDATION_RULES.email}
             render={({
               field: { onChange, value, ...rest },
               fieldState: { error },
@@ -123,11 +126,11 @@ const LoginForm = ({ onSubmit, isLoading }: LoginFormProps) => {
               <Input
                 {...rest}
                 onChangeText={(value: string) => {
-                  handleOnChange('username');
+                  handleOnChange('email');
                   onChange(value);
                 }}
-                placeholder="Phone Number / Username"
-                aria-label="Username"
+                placeholder="Phone Number / Email"
+                aria-label="Email"
                 value={value}
                 ref={emailInputRef}
                 autoCapitalize="none"
@@ -190,7 +193,7 @@ const LoginForm = ({ onSubmit, isLoading }: LoginFormProps) => {
         />
 
         <View style={styles.fingerprintContainer}>
-          <FingerprintIcon style={{ width: 64, height: 64 }} />
+          <Biometric />
         </View>
 
         <View style={styles.signupContainer}>

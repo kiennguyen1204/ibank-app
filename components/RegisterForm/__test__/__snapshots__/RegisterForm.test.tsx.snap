@@ -238,7 +238,7 @@ exports[`RegisterForm should match snapshot when loading 1`] = `
           }
           testID="input-label"
         >
-          Username
+          Email
         </TextInput>
         <View
           style={
@@ -266,14 +266,14 @@ exports[`RegisterForm should match snapshot when loading 1`] = `
             }
           >
             <TextInput
-              aria-label="Username"
+              aria-label="Email"
               autoCapitalize="none"
               editable={true}
               focusable={true}
-              name="username"
+              name="email"
               onBlur={[Function]}
               onChangeText={[Function]}
-              placeholder="Username"
+              placeholder="Email"
               placeholderTextColor="#CACACA"
               style={
                 [
@@ -1058,7 +1058,7 @@ exports[`RegisterForm should match snapshot with default props 1`] = `
           }
           testID="input-label"
         >
-          Username
+          Email
         </TextInput>
         <View
           style={
@@ -1086,14 +1086,14 @@ exports[`RegisterForm should match snapshot with default props 1`] = `
             }
           >
             <TextInput
-              aria-label="Username"
+              aria-label="Email"
               autoCapitalize="none"
               editable={true}
               focusable={true}
-              name="username"
+              name="email"
               onBlur={[Function]}
               onChangeText={[Function]}
-              placeholder="Username"
+              placeholder="Email"
               placeholderTextColor="#CACACA"
               style={
                 [

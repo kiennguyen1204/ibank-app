@@ -1,13 +1,13 @@
 export type TUser = {
   id: string;
-  username: string;
+  email: string;
   name: string;
   password: string;
   avatar?: string;
   phone?: string;
 };
 
-export type SignInPayload = Pick<TUser, 'username' | 'password'>;
+export type SignInPayload = Pick<TUser, 'email' | 'password'>;
 
 export interface AuthResponse {
   accessToken: string;
@@ -19,9 +19,8 @@ export type UserPayload = Omit<TUser, 'password' | 'email ' | 'id'>;
 export type SignUpPayload = Omit<TUser, 'id'>;
 
 export interface ISignUpFormData extends Pick<TUser, 'avatar'> {
-  firstName: string;
-  lastName: string;
+  name: string;
   email: string;
   password: string;
-  confirmPassword: string;
+  phone: string;
 }

@@ -1,12 +1,15 @@
+import { DevSettings, SafeAreaView } from 'react-native';
 import { Stack } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { loadAsync } from 'expo-font';
-import { DevSettings, SafeAreaView } from 'react-native';
-import { StatusBar } from 'expo-status-bar';
+import { preventAutoHideAsync, hideAsync } from 'expo-splash-screen';
 import Toast from 'react-native-toast-message';
+import { StatusBar } from 'expo-status-bar';
 
-import { hideAsync, preventAutoHideAsync } from 'expo-splash-screen';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+
+// Constants
+import { STALE_TIME } from '@/constants';
 
 // Components
 import { NetworkStatusBanner } from '@/components';
@@ -19,7 +22,7 @@ const StorybookUIRoot = require('../.storybook').default;
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
-      staleTime: 5 * 60 * 1000, // 5 mins
+      staleTime: STALE_TIME,
     },
   },
 });
@@ -27,6 +30,7 @@ const queryClient = new QueryClient({
 export default function RootLayout() {
   const [appIsReady, setAppIsReady] = useState(false);
   const [showStorybook, setShowStorybook] = useState(false);
+  const [authReady, setAuthReady] = useState(false);
 
   useEffect(() => {
     if (__DEV__) {
@@ -46,20 +50,23 @@ export default function RootLayout() {
         'Poppins-SemiBold': require('../assets/fonts/Poppins-SemiBold.ttf'),
         'Poppins-Bold': require('../assets/fonts/Poppins-Bold.ttf'),
       });
+      setAuthReady(true);
       setAppIsReady(true);
     }
     prepare();
   }, []);
 
   const onLayoutRootView = useCallback(async () => {
-    if (appIsReady) {
+    if (appIsReady && authReady) {
       await hideAsync();
     }
-  }, [appIsReady]);
+  }, [appIsReady, authReady]);
 
   useEffect(() => {
-    onLayoutRootView();
-  }, [appIsReady, onLayoutRootView]);
+    if (appIsReady && authReady) {
+      onLayoutRootView();
+    }
+  }, [appIsReady, authReady, onLayoutRootView]);
 
   if (!appIsReady) {
     return null;
