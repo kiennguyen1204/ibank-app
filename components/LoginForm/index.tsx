@@ -87,16 +87,12 @@ const LoginForm = ({ onSubmit, isLoading }: LoginFormProps) => {
 
   const emailInputRef = useRef(null);
 
-  const handleBack = () => {
-    router.back();
-  };
-
   return (
     <View style={styles.container}>
       <View style={styles.headerSection}>
         <SubHeader
           title="Sign in"
-          onBackPress={handleBack}
+          showBackButton={false}
           style={styles.subHeader}
         />
       </View>

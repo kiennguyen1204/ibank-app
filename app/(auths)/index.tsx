@@ -1,16 +1,23 @@
 import { View, StyleSheet, Image } from 'react-native';
-
-// Components
-import { Button } from '@/components';
-import TextCustom from '@/components/Text';
+import { router } from 'expo-router';
 
 // Themes
 import { colors } from '@/themes';
-import { router } from 'expo-router';
+
+// Constants
 import { ROUTES } from '@/constants/routes';
 
+// Stores
+import { useBootstrapsStore } from '@/stores';
+
+// Components
+import { Button, TextCustom } from '@/components';
+
 const GetStartedScreen = () => {
+  const setFirstLoad = useBootstrapsStore(state => state.setIsFirstLoad);
+
   const handleGetStarted = () => {
+    setFirstLoad(false);
     router.replace(ROUTES.LOGIN);
   };
 

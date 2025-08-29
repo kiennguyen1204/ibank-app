@@ -1,8 +1,9 @@
 import { Stack } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { loadAsync } from 'expo-font';
-import { DevSettings } from 'react-native';
+import { DevSettings, SafeAreaView } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
+import Toast from 'react-native-toast-message';
 
 import { hideAsync, preventAutoHideAsync } from 'expo-splash-screen';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -70,11 +71,16 @@ export default function RootLayout() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <Stack screenOptions={{ headerShown: false }}>
-        <Stack.Screen name="index" options={{ title: 'Home' }} />
-      </Stack>
-      <StatusBar style="auto" />
-      <NetworkStatusBanner />
+      <SafeAreaView style={{ flex: 1 }}>
+        <Stack
+          screenOptions={{
+            headerShown: false,
+          }}
+        />
+        <StatusBar style="auto" />
+        <NetworkStatusBanner />
+        <Toast />
+      </SafeAreaView>
     </QueryClientProvider>
   );
 }
