@@ -8,11 +8,7 @@ import { useForm, Controller } from 'react-hook-form';
 import { colors } from '@/themes';
 
 // Components
-import Button from '@/components/Button';
-import Hidden from '@/components/icons/Hide';
-import Input from '@/components/Input';
-import Show from '@/components/icons/Show';
-import SubHeader from '@/components/SubHeader';
+import { Button, Hidden, Input, Show, SubHeader } from '@/components';
 import TextCustom from '@/components/Text';
 
 // Constants
@@ -22,7 +18,7 @@ import { ERROR_MESSAGES, REGEX, ROUTES } from '@/constants';
 import { styles } from './styles';
 
 interface RegisterPayload {
-  username: string;
+  email: string;
   name: string;
   phone: string;
   password: string;
@@ -34,14 +30,14 @@ interface RegisterFormProps {
   isLoading?: boolean;
 }
 
-const REQUIRE_FIELDS = ['username', 'name', 'phone', 'password', 'agreeTerms'];
+const REQUIRE_FIELDS = ['email', 'name', 'phone', 'password', 'agreeTerms'];
 
 const SIGN_UP_VALIDATION_RULES = {
-  username: {
-    required: ERROR_MESSAGES.FIELD_REQUIRED('Username'),
+  email: {
+    required: ERROR_MESSAGES.FIELD_REQUIRED('Email'),
     pattern: {
-      value: REGEX.USERNAME,
-      message: ERROR_MESSAGES.FIELD_INVALID('Username'),
+      value: REGEX.EMAIL,
+      message: ERROR_MESSAGES.FIELD_INVALID('Email'),
     },
   },
   name: { required: ERROR_MESSAGES.FIELD_REQUIRED('Your name') },
@@ -74,7 +70,7 @@ const RegisterForm = ({ onSubmit, isLoading }: RegisterFormProps) => {
     mode: 'onBlur',
     reValidateMode: 'onBlur',
     defaultValues: {
-      username: '',
+      email: '',
       name: '',
       phone: '',
       password: '',
@@ -130,9 +126,9 @@ const RegisterForm = ({ onSubmit, isLoading }: RegisterFormProps) => {
         <View style={styles.inputContainer}>
           <View style={styles.inputWrapper}>
             <Controller
-              name="username"
+              name="email"
               control={control}
-              rules={SIGN_UP_VALIDATION_RULES.username}
+              rules={SIGN_UP_VALIDATION_RULES.email}
               render={({
                 field: { onChange, value, ...rest },
                 fieldState: { error },
@@ -140,12 +136,12 @@ const RegisterForm = ({ onSubmit, isLoading }: RegisterFormProps) => {
                 <Input
                   {...rest}
                   onChangeText={(val: string) => {
-                    handleOnChange('username');
+                    handleOnChange('email');
                     onChange(val);
                   }}
-                  label="Username"
-                  placeholder="Username"
-                  aria-label="Username"
+                  label="Email"
+                  placeholder="Email"
+                  aria-label="Email"
                   value={value}
                   autoCapitalize="none"
                   error={error?.message}

@@ -96,5 +96,6 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     eas: {
       projectId: '2a4383e5-a617-46a0-b3e3-e25c1a5542c6',
     },
+    apiUrl: process.env.EXPO_PUBLIC_API_URL,
   },
 });

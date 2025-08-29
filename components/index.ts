@@ -14,4 +14,6 @@ export { default as BottomTab } from './BottomTab';
 export { default as LoginForm } from './LoginForm';
 export { default as SubHeader } from './SubHeader';
 export { default as NetworkStatusBanner } from './NetworkStatusBanner';
+export { default as LayoutScreen } from './LayoutScreen';
+export { default as RegisterForm } from './RegisterForm';
 export * from './icons';
