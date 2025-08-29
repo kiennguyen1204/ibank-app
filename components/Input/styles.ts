@@ -5,7 +5,6 @@ import { colors, fontSizes } from '@/themes';
 export const styles = StyleSheet.create({
   label: {
     fontSize: fontSizes.xs,
-    marginBottom: 8,
     fontWeight: 600,
     color: colors.text.label,
   },

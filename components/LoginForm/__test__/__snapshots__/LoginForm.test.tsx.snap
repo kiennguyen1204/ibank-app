@@ -512,7 +512,7 @@ exports[`LoginForm should match snapshot when loading 1`] = `
       style={
         {
           "alignItems": "center",
-          "backgroundColor": "#B4A7E5",
+          "backgroundColor": "#3629B7",
           "borderRadius": 20,
           "justifyContent": "center",
           "marginBottom": 32,
@@ -1168,7 +1168,7 @@ exports[`LoginForm should match snapshot with default props 1`] = `
       style={
         {
           "alignItems": "center",
-          "backgroundColor": "#B4A7E5",
+          "backgroundColor": "#3629B7",
           "borderRadius": 20,
           "justifyContent": "center",
           "marginBottom": 32,

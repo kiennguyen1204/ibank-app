@@ -1,10 +1,19 @@
-import { View, Text } from 'react-native';
+// Components
+import RegisterForm from '@/components/RegisterForm';
+import LayoutScreen from '@/components/LayoutScreen';
+
+// Interfaces
+import { SignUpPayload } from '@/interfaces';
 
 const RegisterScreen = () => {
+  const handleSubmit = (data: SignUpPayload) => {
+    // Handle registration logic
+  };
+
   return (
-    <View>
-      <Text>Register</Text>
-    </View>
+    <LayoutScreen accessibilityLabel="Register screen">
+      <RegisterForm onSubmit={handleSubmit} />
+    </LayoutScreen>
   );
 };
 

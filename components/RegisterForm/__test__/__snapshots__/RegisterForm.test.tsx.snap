@@ -1,0 +1,1667 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`RegisterForm should match snapshot when loading 1`] = `
+<View
+  style={
+    {
+      "backgroundColor": "#FFFFFF",
+      "flex": 1,
+    }
+  }
+>
+  <View
+    style={
+      {
+        "backgroundColor": "#3629B7",
+        "paddingBottom": 40,
+      }
+    }
+  >
+    <View
+      style={
+        [
+          {
+            "alignItems": "center",
+            "flexDirection": "row",
+          },
+          {
+            "paddingHorizontal": 24,
+            "paddingTop": 60,
+          },
+        ]
+      }
+    >
+      <View
+        accessibilityState={
+          {
+            "busy": undefined,
+            "checked": undefined,
+            "disabled": undefined,
+            "expanded": undefined,
+            "selected": undefined,
+          }
+        }
+        accessibilityValue={
+          {
+            "max": undefined,
+            "min": undefined,
+            "now": undefined,
+            "text": undefined,
+          }
+        }
+        accessible={true}
+        collapsable={false}
+        focusable={true}
+        onClick={[Function]}
+        onResponderGrant={[Function]}
+        onResponderMove={[Function]}
+        onResponderRelease={[Function]}
+        onResponderTerminate={[Function]}
+        onResponderTerminationRequest={[Function]}
+        onStartShouldSetResponder={[Function]}
+        style={
+          {
+            "opacity": 1,
+          }
+        }
+        testID="subheader-back-button"
+      >
+        <RNSVGSvgView
+          align="xMidYMid"
+          bbHeight={16}
+          bbWidth={16}
+          fill="none"
+          focusable={false}
+          height={16}
+          meetOrSlice={0}
+          minX={0}
+          minY={0}
+          style={
+            [
+              {
+                "backgroundColor": "transparent",
+                "borderWidth": 0,
+              },
+              {
+                "flex": 0,
+                "height": 16,
+                "width": 16,
+              },
+            ]
+          }
+          vbHeight={16}
+          vbWidth={16}
+          width={16}
+        >
+          <RNSVGGroup
+            fill={null}
+            propList={
+              [
+                "fill",
+              ]
+            }
+          >
+            <RNSVGPath
+              d="M3.34305 7.99725C3.34305 7.71059 3.44691 7.42397 3.65421 7.20542L10.1806 0.328115C10.5958 -0.109372 11.2689 -0.109372 11.6839 0.328115C12.0989 0.765425 12.0989 1.47459 11.6839 1.91212L5.90895 7.99725L11.6837 14.0824C12.0987 14.5199 12.0987 15.229 11.6837 15.6663C11.2687 16.104 10.5956 16.104 10.1804 15.6663L3.65401 8.78907C3.44668 8.57042 3.34305 8.2838 3.34305 7.99725Z"
+              fill={
+                {
+                  "payload": 4294967295,
+                  "type": 0,
+                }
+              }
+              propList={
+                [
+                  "fill",
+                ]
+              }
+            />
+          </RNSVGGroup>
+        </RNSVGSvgView>
+      </View>
+      <Text
+        style={
+          [
+            {
+              "color": "#343434",
+              "fontFamily": "Poppins-Regular",
+              "fontSize": 20,
+            },
+            {
+              "color": "#FFFFFF",
+              "flex": 1,
+              "fontSize": 24,
+              "fontWeight": "bold",
+              "marginLeft": 16,
+            },
+          ]
+        }
+      >
+        Sign up
+      </Text>
+    </View>
+  </View>
+  <View
+    style={
+      {
+        "backgroundColor": "#fff",
+        "borderTopLeftRadius": 24,
+        "borderTopRightRadius": 24,
+        "flex": 1,
+        "marginTop": -20,
+        "paddingHorizontal": 24,
+        "paddingTop": 32,
+      }
+    }
+  >
+    <View
+      style={
+        {
+          "alignItems": "flex-start",
+          "marginBottom": 24,
+        }
+      }
+    >
+      <Text
+        style={
+          [
+            {
+              "color": "#343434",
+              "fontFamily": "Poppins-SemiBold",
+              "fontSize": 24,
+            },
+            {
+              "color": "#3629B7",
+              "marginBottom": 6,
+              "textAlign": "left",
+            },
+          ]
+        }
+      >
+        Welcome to iBank,
+      </Text>
+      <Text
+        style={
+          {
+            "color": "#343434",
+            "fontFamily": "Poppins-Medium",
+            "fontSize": 14,
+          }
+        }
+      >
+        Hello there, create New account
+      </Text>
+    </View>
+    <View
+      style={
+        {
+          "alignItems": "center",
+          "justifyContent": "center",
+          "marginBottom": 40,
+        }
+      }
+    >
+      <Image
+        source={
+          {
+            "uri": "illustration_mobile",
+          }
+        }
+        style={
+          {
+            "height": 165,
+            "width": 213,
+          }
+        }
+      />
+    </View>
+    <View
+      style={
+        {
+          "marginBottom": 16,
+        }
+      }
+    >
+      <View
+        style={
+          {
+            "marginBottom": 10,
+          }
+        }
+      >
+        <TextInput
+          style={
+            {
+              "color": "#979797",
+              "fontSize": 12,
+              "fontWeight": 600,
+            }
+          }
+          testID="input-label"
+        >
+          Username
+        </TextInput>
+        <View
+          style={
+            [
+              {
+                "alignItems": "center",
+                "borderColor": "#CACACA",
+                "borderRadius": 16,
+                "borderWidth": 1,
+                "flexDirection": "row",
+                "justifyContent": "space-between",
+                "paddingRight": 14,
+              },
+              "",
+              undefined,
+            ]
+          }
+        >
+          <View
+            style={
+              {
+                "alignItems": "center",
+                "flexDirection": "row",
+              }
+            }
+          >
+            <TextInput
+              aria-label="Username"
+              autoCapitalize="none"
+              editable={true}
+              focusable={true}
+              name="username"
+              onBlur={[Function]}
+              onChangeText={[Function]}
+              placeholder="Username"
+              placeholderTextColor="#CACACA"
+              style={
+                [
+                  {
+                    "color": "#CACACA",
+                    "flex": 1,
+                    "fontSize": 14,
+                    "fontWeight": 500,
+                    "paddingLeft": 12,
+                    "paddingVertical": 12,
+                  },
+                  {
+                    "color": "#979797",
+                    "fontFamily": "Poppins-Medium",
+                  },
+                ]
+              }
+              testID="text-input"
+              value=""
+            />
+          </View>
+        </View>
+      </View>
+      <View
+        style={
+          {
+            "marginBottom": 10,
+          }
+        }
+      >
+        <TextInput
+          style={
+            {
+              "color": "#979797",
+              "fontSize": 12,
+              "fontWeight": 600,
+            }
+          }
+          testID="input-label"
+        >
+          Your name
+        </TextInput>
+        <View
+          style={
+            [
+              {
+                "alignItems": "center",
+                "borderColor": "#CACACA",
+                "borderRadius": 16,
+                "borderWidth": 1,
+                "flexDirection": "row",
+                "justifyContent": "space-between",
+                "paddingRight": 14,
+              },
+              "",
+              undefined,
+            ]
+          }
+        >
+          <View
+            style={
+              {
+                "alignItems": "center",
+                "flexDirection": "row",
+              }
+            }
+          >
+            <TextInput
+              aria-label="Your name"
+              editable={true}
+              name="name"
+              onBlur={[Function]}
+              onChangeText={[Function]}
+              placeholder="Your name"
+              placeholderTextColor="#CACACA"
+              style={
+                [
+                  {
+                    "color": "#CACACA",
+                    "flex": 1,
+                    "fontSize": 14,
+                    "fontWeight": 500,
+                    "paddingLeft": 12,
+                    "paddingVertical": 12,
+                  },
+                  {
+                    "color": "#979797",
+                    "fontFamily": "Poppins-Medium",
+                  },
+                ]
+              }
+              testID="text-input"
+              value=""
+            />
+          </View>
+        </View>
+      </View>
+      <View
+        style={
+          {
+            "marginBottom": 10,
+          }
+        }
+      >
+        <TextInput
+          style={
+            {
+              "color": "#979797",
+              "fontSize": 12,
+              "fontWeight": 600,
+            }
+          }
+          testID="input-label"
+        >
+          Phone number
+        </TextInput>
+        <View
+          style={
+            [
+              {
+                "alignItems": "center",
+                "borderColor": "#CACACA",
+                "borderRadius": 16,
+                "borderWidth": 1,
+                "flexDirection": "row",
+                "justifyContent": "space-between",
+                "paddingRight": 14,
+              },
+              "",
+              undefined,
+            ]
+          }
+        >
+          <View
+            style={
+              {
+                "alignItems": "center",
+                "flexDirection": "row",
+              }
+            }
+          >
+            <TextInput
+              aria-label="Phone number"
+              editable={true}
+              keyboardType="phone-pad"
+              name="phone"
+              onBlur={[Function]}
+              onChangeText={[Function]}
+              placeholder="Phone number"
+              placeholderTextColor="#CACACA"
+              style={
+                [
+                  {
+                    "color": "#CACACA",
+                    "flex": 1,
+                    "fontSize": 14,
+                    "fontWeight": 500,
+                    "paddingLeft": 12,
+                    "paddingVertical": 12,
+                  },
+                  {
+                    "color": "#979797",
+                    "fontFamily": "Poppins-Medium",
+                  },
+                ]
+              }
+              testID="text-input"
+              value=""
+            />
+          </View>
+        </View>
+      </View>
+      <View
+        style={
+          {
+            "marginBottom": 10,
+          }
+        }
+      >
+        <TextInput
+          style={
+            {
+              "color": "#979797",
+              "fontSize": 12,
+              "fontWeight": 600,
+            }
+          }
+          testID="input-label"
+        >
+          Password
+        </TextInput>
+        <View
+          style={
+            [
+              {
+                "alignItems": "center",
+                "borderColor": "#CACACA",
+                "borderRadius": 16,
+                "borderWidth": 1,
+                "flexDirection": "row",
+                "justifyContent": "space-between",
+                "paddingRight": 14,
+              },
+              "",
+              undefined,
+            ]
+          }
+        >
+          <View
+            style={
+              {
+                "alignItems": "center",
+                "flexDirection": "row",
+              }
+            }
+          >
+            <TextInput
+              aria-label="Password"
+              autoCapitalize="none"
+              editable={true}
+              name="password"
+              onBlur={[Function]}
+              onChangeText={[Function]}
+              placeholder="Password"
+              placeholderTextColor="#CACACA"
+              secureTextEntry={true}
+              style={
+                [
+                  {
+                    "color": "#CACACA",
+                    "flex": 1,
+                    "fontSize": 14,
+                    "fontWeight": 500,
+                    "paddingLeft": 12,
+                    "paddingVertical": 12,
+                  },
+                  {
+                    "color": "#979797",
+                    "fontFamily": "Poppins-Medium",
+                  },
+                ]
+              }
+              testID="text-input"
+              value=""
+            />
+            <View
+              accessibilityHint="Tab to "
+              accessibilityLabel=""
+              accessibilityRole="button"
+              accessibilityState={
+                {
+                  "busy": undefined,
+                  "checked": undefined,
+                  "disabled": undefined,
+                  "expanded": undefined,
+                  "selected": undefined,
+                }
+              }
+              accessibilityValue={
+                {
+                  "max": undefined,
+                  "min": undefined,
+                  "now": undefined,
+                  "text": undefined,
+                }
+              }
+              accessible={true}
+              collapsable={false}
+              focusable={true}
+              onClick={[Function]}
+              onResponderGrant={[Function]}
+              onResponderMove={[Function]}
+              onResponderRelease={[Function]}
+              onResponderTerminate={[Function]}
+              onResponderTerminationRequest={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                {
+                  "marginLeft": 15,
+                  "opacity": 1,
+                }
+              }
+              testID="right-icon"
+            >
+              <RNSVGSvgView
+                align="xMidYMid"
+                bbHeight={20}
+                bbWidth={20}
+                fill="none"
+                focusable={false}
+                height={20}
+                meetOrSlice={0}
+                minX={0}
+                minY={0}
+                style={
+                  [
+                    {
+                      "backgroundColor": "transparent",
+                      "borderWidth": 0,
+                    },
+                    {
+                      "flex": 0,
+                      "height": 20,
+                      "width": 20,
+                    },
+                  ]
+                }
+                testID="show-icon"
+                vbHeight={20}
+                vbWidth={20}
+                width={20}
+              >
+                <RNSVGGroup
+                  fill={null}
+                  propList={
+                    [
+                      "fill",
+                    ]
+                  }
+                >
+                  <RNSVGPath
+                    d="M2 9.5C2 9.5 4.90909 4 10 4C15.0909 4 18 9.5 18 9.5C18 9.5 15.0909 15 10 15C4.90909 15 2 9.5 2 9.5Z"
+                    fill={
+                      {
+                        "payload": 4278190080,
+                        "type": 0,
+                      }
+                    }
+                    propList={
+                      [
+                        "stroke",
+                        "strokeWidth",
+                        "strokeLinecap",
+                        "strokeLinejoin",
+                      ]
+                    }
+                    stroke={
+                      {
+                        "payload": 4291545803,
+                        "type": 0,
+                      }
+                    }
+                    strokeLinecap={1}
+                    strokeLinejoin={1}
+                    strokeWidth="1.5"
+                  />
+                  <RNSVGPath
+                    d="M10 12C11.1046 12 12 10.8807 12 9.5C12 8.11929 11.1046 7 10 7C8.89543 7 8 8.11929 8 9.5C8 10.8807 8.89543 12 10 12Z"
+                    fill={
+                      {
+                        "payload": 4278190080,
+                        "type": 0,
+                      }
+                    }
+                    propList={
+                      [
+                        "stroke",
+                        "strokeWidth",
+                        "strokeLinecap",
+                        "strokeLinejoin",
+                      ]
+                    }
+                    stroke={
+                      {
+                        "payload": 4291545803,
+                        "type": 0,
+                      }
+                    }
+                    strokeLinecap={1}
+                    strokeLinejoin={1}
+                    strokeWidth="1.5"
+                  />
+                </RNSVGGroup>
+              </RNSVGSvgView>
+            </View>
+          </View>
+        </View>
+      </View>
+    </View>
+    <View
+      style={
+        {
+          "flexDirection": "row",
+          "flexWrap": "wrap",
+          "marginVertical": 12,
+        }
+      }
+    >
+      <View
+        accessibilityRole="checkbox"
+        accessibilityState={
+          {
+            "busy": undefined,
+            "checked": false,
+            "disabled": undefined,
+            "expanded": undefined,
+            "selected": undefined,
+          }
+        }
+        accessibilityValue={
+          {
+            "max": undefined,
+            "min": undefined,
+            "now": undefined,
+            "text": undefined,
+          }
+        }
+        accessible={true}
+        collapsable={false}
+        focusable={true}
+        onBlur={[Function]}
+        onClick={[Function]}
+        onFocus={[Function]}
+        onResponderGrant={[Function]}
+        onResponderMove={[Function]}
+        onResponderRelease={[Function]}
+        onResponderTerminate={[Function]}
+        onResponderTerminationRequest={[Function]}
+        onStartShouldSetResponder={[Function]}
+        style={
+          [
+            {
+              "borderColor": "#657786",
+              "borderRadius": 2,
+              "borderWidth": 2,
+              "height": 20,
+              "width": 20,
+            },
+            {
+              "marginTop": 4,
+            },
+            false,
+            {
+              "backgroundColor": undefined,
+              "borderColor": "#CACACA",
+            },
+            undefined,
+            false,
+          ]
+        }
+      />
+      <View
+        style={
+          {
+            "marginLeft": 12,
+          }
+        }
+      >
+        <Text
+          style={
+            [
+              {
+                "color": "#343434",
+                "fontFamily": "Poppins-Regular",
+                "fontSize": 14,
+              },
+              {
+                "color": "#CACACA",
+              },
+            ]
+          }
+        >
+          By creating an account your aggree to our
+           
+        </Text>
+        Term and Conditions
+      </View>
+    </View>
+    <View
+      accessibilityHint="Tap to sign up"
+      accessibilityLabel="Sign up"
+      accessibilityRole="button"
+      accessibilityState={
+        {
+          "busy": true,
+          "checked": undefined,
+          "disabled": true,
+          "expanded": undefined,
+          "selected": undefined,
+        }
+      }
+      accessibilityValue={
+        {
+          "max": undefined,
+          "min": undefined,
+          "now": undefined,
+          "text": undefined,
+        }
+      }
+      accessible={true}
+      collapsable={false}
+      focusable={false}
+      onClick={[Function]}
+      onResponderGrant={[Function]}
+      onResponderMove={[Function]}
+      onResponderRelease={[Function]}
+      onResponderTerminate={[Function]}
+      onResponderTerminationRequest={[Function]}
+      onStartShouldSetResponder={[Function]}
+      style={
+        {
+          "alignItems": "center",
+          "backgroundColor": "#3629B7",
+          "borderRadius": 20,
+          "justifyContent": "center",
+          "marginBottom": 32,
+          "minHeight": 44,
+          "opacity": 0.5,
+          "paddingVertical": 18,
+          "width": "100%",
+        }
+      }
+    >
+      <ActivityIndicator
+        color="#FFFFFF"
+        size="small"
+        testID="spinner"
+      />
+    </View>
+    <View
+      style={
+        {
+          "alignItems": "center",
+          "flexDirection": "row",
+          "justifyContent": "center",
+          "marginBottom": 20,
+        }
+      }
+    >
+      <Text
+        style={
+          {
+            "color": "#343434",
+            "fontFamily": "Poppins-Medium",
+            "fontSize": 14,
+          }
+        }
+      >
+        Have an account?
+      </Text>
+      Sign In
+    </View>
+  </View>
+</View>
+`;
+
+exports[`RegisterForm should match snapshot with default props 1`] = `
+<View
+  style={
+    {
+      "backgroundColor": "#FFFFFF",
+      "flex": 1,
+    }
+  }
+>
+  <View
+    style={
+      {
+        "backgroundColor": "#3629B7",
+        "paddingBottom": 40,
+      }
+    }
+  >
+    <View
+      style={
+        [
+          {
+            "alignItems": "center",
+            "flexDirection": "row",
+          },
+          {
+            "paddingHorizontal": 24,
+            "paddingTop": 60,
+          },
+        ]
+      }
+    >
+      <View
+        accessibilityState={
+          {
+            "busy": undefined,
+            "checked": undefined,
+            "disabled": undefined,
+            "expanded": undefined,
+            "selected": undefined,
+          }
+        }
+        accessibilityValue={
+          {
+            "max": undefined,
+            "min": undefined,
+            "now": undefined,
+            "text": undefined,
+          }
+        }
+        accessible={true}
+        collapsable={false}
+        focusable={true}
+        onClick={[Function]}
+        onResponderGrant={[Function]}
+        onResponderMove={[Function]}
+        onResponderRelease={[Function]}
+        onResponderTerminate={[Function]}
+        onResponderTerminationRequest={[Function]}
+        onStartShouldSetResponder={[Function]}
+        style={
+          {
+            "opacity": 1,
+          }
+        }
+        testID="subheader-back-button"
+      >
+        <RNSVGSvgView
+          align="xMidYMid"
+          bbHeight={16}
+          bbWidth={16}
+          fill="none"
+          focusable={false}
+          height={16}
+          meetOrSlice={0}
+          minX={0}
+          minY={0}
+          style={
+            [
+              {
+                "backgroundColor": "transparent",
+                "borderWidth": 0,
+              },
+              {
+                "flex": 0,
+                "height": 16,
+                "width": 16,
+              },
+            ]
+          }
+          vbHeight={16}
+          vbWidth={16}
+          width={16}
+        >
+          <RNSVGGroup
+            fill={null}
+            propList={
+              [
+                "fill",
+              ]
+            }
+          >
+            <RNSVGPath
+              d="M3.34305 7.99725C3.34305 7.71059 3.44691 7.42397 3.65421 7.20542L10.1806 0.328115C10.5958 -0.109372 11.2689 -0.109372 11.6839 0.328115C12.0989 0.765425 12.0989 1.47459 11.6839 1.91212L5.90895 7.99725L11.6837 14.0824C12.0987 14.5199 12.0987 15.229 11.6837 15.6663C11.2687 16.104 10.5956 16.104 10.1804 15.6663L3.65401 8.78907C3.44668 8.57042 3.34305 8.2838 3.34305 7.99725Z"
+              fill={
+                {
+                  "payload": 4294967295,
+                  "type": 0,
+                }
+              }
+              propList={
+                [
+                  "fill",
+                ]
+              }
+            />
+          </RNSVGGroup>
+        </RNSVGSvgView>
+      </View>
+      <Text
+        style={
+          [
+            {
+              "color": "#343434",
+              "fontFamily": "Poppins-Regular",
+              "fontSize": 20,
+            },
+            {
+              "color": "#FFFFFF",
+              "flex": 1,
+              "fontSize": 24,
+              "fontWeight": "bold",
+              "marginLeft": 16,
+            },
+          ]
+        }
+      >
+        Sign up
+      </Text>
+    </View>
+  </View>
+  <View
+    style={
+      {
+        "backgroundColor": "#fff",
+        "borderTopLeftRadius": 24,
+        "borderTopRightRadius": 24,
+        "flex": 1,
+        "marginTop": -20,
+        "paddingHorizontal": 24,
+        "paddingTop": 32,
+      }
+    }
+  >
+    <View
+      style={
+        {
+          "alignItems": "flex-start",
+          "marginBottom": 24,
+        }
+      }
+    >
+      <Text
+        style={
+          [
+            {
+              "color": "#343434",
+              "fontFamily": "Poppins-SemiBold",
+              "fontSize": 24,
+            },
+            {
+              "color": "#3629B7",
+              "marginBottom": 6,
+              "textAlign": "left",
+            },
+          ]
+        }
+      >
+        Welcome to iBank,
+      </Text>
+      <Text
+        style={
+          {
+            "color": "#343434",
+            "fontFamily": "Poppins-Medium",
+            "fontSize": 14,
+          }
+        }
+      >
+        Hello there, create New account
+      </Text>
+    </View>
+    <View
+      style={
+        {
+          "alignItems": "center",
+          "justifyContent": "center",
+          "marginBottom": 40,
+        }
+      }
+    >
+      <Image
+        source={
+          {
+            "uri": "illustration_mobile",
+          }
+        }
+        style={
+          {
+            "height": 165,
+            "width": 213,
+          }
+        }
+      />
+    </View>
+    <View
+      style={
+        {
+          "marginBottom": 16,
+        }
+      }
+    >
+      <View
+        style={
+          {
+            "marginBottom": 10,
+          }
+        }
+      >
+        <TextInput
+          style={
+            {
+              "color": "#979797",
+              "fontSize": 12,
+              "fontWeight": 600,
+            }
+          }
+          testID="input-label"
+        >
+          Username
+        </TextInput>
+        <View
+          style={
+            [
+              {
+                "alignItems": "center",
+                "borderColor": "#CACACA",
+                "borderRadius": 16,
+                "borderWidth": 1,
+                "flexDirection": "row",
+                "justifyContent": "space-between",
+                "paddingRight": 14,
+              },
+              "",
+              undefined,
+            ]
+          }
+        >
+          <View
+            style={
+              {
+                "alignItems": "center",
+                "flexDirection": "row",
+              }
+            }
+          >
+            <TextInput
+              aria-label="Username"
+              autoCapitalize="none"
+              editable={true}
+              focusable={true}
+              name="username"
+              onBlur={[Function]}
+              onChangeText={[Function]}
+              placeholder="Username"
+              placeholderTextColor="#CACACA"
+              style={
+                [
+                  {
+                    "color": "#CACACA",
+                    "flex": 1,
+                    "fontSize": 14,
+                    "fontWeight": 500,
+                    "paddingLeft": 12,
+                    "paddingVertical": 12,
+                  },
+                  {
+                    "color": "#979797",
+                    "fontFamily": "Poppins-Medium",
+                  },
+                ]
+              }
+              testID="text-input"
+              value=""
+            />
+          </View>
+        </View>
+      </View>
+      <View
+        style={
+          {
+            "marginBottom": 10,
+          }
+        }
+      >
+        <TextInput
+          style={
+            {
+              "color": "#979797",
+              "fontSize": 12,
+              "fontWeight": 600,
+            }
+          }
+          testID="input-label"
+        >
+          Your name
+        </TextInput>
+        <View
+          style={
+            [
+              {
+                "alignItems": "center",
+                "borderColor": "#CACACA",
+                "borderRadius": 16,
+                "borderWidth": 1,
+                "flexDirection": "row",
+                "justifyContent": "space-between",
+                "paddingRight": 14,
+              },
+              "",
+              undefined,
+            ]
+          }
+        >
+          <View
+            style={
+              {
+                "alignItems": "center",
+                "flexDirection": "row",
+              }
+            }
+          >
+            <TextInput
+              aria-label="Your name"
+              editable={true}
+              name="name"
+              onBlur={[Function]}
+              onChangeText={[Function]}
+              placeholder="Your name"
+              placeholderTextColor="#CACACA"
+              style={
+                [
+                  {
+                    "color": "#CACACA",
+                    "flex": 1,
+                    "fontSize": 14,
+                    "fontWeight": 500,
+                    "paddingLeft": 12,
+                    "paddingVertical": 12,
+                  },
+                  {
+                    "color": "#979797",
+                    "fontFamily": "Poppins-Medium",
+                  },
+                ]
+              }
+              testID="text-input"
+              value=""
+            />
+          </View>
+        </View>
+      </View>
+      <View
+        style={
+          {
+            "marginBottom": 10,
+          }
+        }
+      >
+        <TextInput
+          style={
+            {
+              "color": "#979797",
+              "fontSize": 12,
+              "fontWeight": 600,
+            }
+          }
+          testID="input-label"
+        >
+          Phone number
+        </TextInput>
+        <View
+          style={
+            [
+              {
+                "alignItems": "center",
+                "borderColor": "#CACACA",
+                "borderRadius": 16,
+                "borderWidth": 1,
+                "flexDirection": "row",
+                "justifyContent": "space-between",
+                "paddingRight": 14,
+              },
+              "",
+              undefined,
+            ]
+          }
+        >
+          <View
+            style={
+              {
+                "alignItems": "center",
+                "flexDirection": "row",
+              }
+            }
+          >
+            <TextInput
+              aria-label="Phone number"
+              editable={true}
+              keyboardType="phone-pad"
+              name="phone"
+              onBlur={[Function]}
+              onChangeText={[Function]}
+              placeholder="Phone number"
+              placeholderTextColor="#CACACA"
+              style={
+                [
+                  {
+                    "color": "#CACACA",
+                    "flex": 1,
+                    "fontSize": 14,
+                    "fontWeight": 500,
+                    "paddingLeft": 12,
+                    "paddingVertical": 12,
+                  },
+                  {
+                    "color": "#979797",
+                    "fontFamily": "Poppins-Medium",
+                  },
+                ]
+              }
+              testID="text-input"
+              value=""
+            />
+          </View>
+        </View>
+      </View>
+      <View
+        style={
+          {
+            "marginBottom": 10,
+          }
+        }
+      >
+        <TextInput
+          style={
+            {
+              "color": "#979797",
+              "fontSize": 12,
+              "fontWeight": 600,
+            }
+          }
+          testID="input-label"
+        >
+          Password
+        </TextInput>
+        <View
+          style={
+            [
+              {
+                "alignItems": "center",
+                "borderColor": "#CACACA",
+                "borderRadius": 16,
+                "borderWidth": 1,
+                "flexDirection": "row",
+                "justifyContent": "space-between",
+                "paddingRight": 14,
+              },
+              "",
+              undefined,
+            ]
+          }
+        >
+          <View
+            style={
+              {
+                "alignItems": "center",
+                "flexDirection": "row",
+              }
+            }
+          >
+            <TextInput
+              aria-label="Password"
+              autoCapitalize="none"
+              editable={true}
+              name="password"
+              onBlur={[Function]}
+              onChangeText={[Function]}
+              placeholder="Password"
+              placeholderTextColor="#CACACA"
+              secureTextEntry={true}
+              style={
+                [
+                  {
+                    "color": "#CACACA",
+                    "flex": 1,
+                    "fontSize": 14,
+                    "fontWeight": 500,
+                    "paddingLeft": 12,
+                    "paddingVertical": 12,
+                  },
+                  {
+                    "color": "#979797",
+                    "fontFamily": "Poppins-Medium",
+                  },
+                ]
+              }
+              testID="text-input"
+              value=""
+            />
+            <View
+              accessibilityHint="Tab to "
+              accessibilityLabel=""
+              accessibilityRole="button"
+              accessibilityState={
+                {
+                  "busy": undefined,
+                  "checked": undefined,
+                  "disabled": undefined,
+                  "expanded": undefined,
+                  "selected": undefined,
+                }
+              }
+              accessibilityValue={
+                {
+                  "max": undefined,
+                  "min": undefined,
+                  "now": undefined,
+                  "text": undefined,
+                }
+              }
+              accessible={true}
+              collapsable={false}
+              focusable={true}
+              onClick={[Function]}
+              onResponderGrant={[Function]}
+              onResponderMove={[Function]}
+              onResponderRelease={[Function]}
+              onResponderTerminate={[Function]}
+              onResponderTerminationRequest={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                {
+                  "marginLeft": 15,
+                  "opacity": 1,
+                }
+              }
+              testID="right-icon"
+            >
+              <RNSVGSvgView
+                align="xMidYMid"
+                bbHeight={20}
+                bbWidth={20}
+                fill="none"
+                focusable={false}
+                height={20}
+                meetOrSlice={0}
+                minX={0}
+                minY={0}
+                style={
+                  [
+                    {
+                      "backgroundColor": "transparent",
+                      "borderWidth": 0,
+                    },
+                    {
+                      "flex": 0,
+                      "height": 20,
+                      "width": 20,
+                    },
+                  ]
+                }
+                testID="show-icon"
+                vbHeight={20}
+                vbWidth={20}
+                width={20}
+              >
+                <RNSVGGroup
+                  fill={null}
+                  propList={
+                    [
+                      "fill",
+                    ]
+                  }
+                >
+                  <RNSVGPath
+                    d="M2 9.5C2 9.5 4.90909 4 10 4C15.0909 4 18 9.5 18 9.5C18 9.5 15.0909 15 10 15C4.90909 15 2 9.5 2 9.5Z"
+                    fill={
+                      {
+                        "payload": 4278190080,
+                        "type": 0,
+                      }
+                    }
+                    propList={
+                      [
+                        "stroke",
+                        "strokeWidth",
+                        "strokeLinecap",
+                        "strokeLinejoin",
+                      ]
+                    }
+                    stroke={
+                      {
+                        "payload": 4291545803,
+                        "type": 0,
+                      }
+                    }
+                    strokeLinecap={1}
+                    strokeLinejoin={1}
+                    strokeWidth="1.5"
+                  />
+                  <RNSVGPath
+                    d="M10 12C11.1046 12 12 10.8807 12 9.5C12 8.11929 11.1046 7 10 7C8.89543 7 8 8.11929 8 9.5C8 10.8807 8.89543 12 10 12Z"
+                    fill={
+                      {
+                        "payload": 4278190080,
+                        "type": 0,
+                      }
+                    }
+                    propList={
+                      [
+                        "stroke",
+                        "strokeWidth",
+                        "strokeLinecap",
+                        "strokeLinejoin",
+                      ]
+                    }
+                    stroke={
+                      {
+                        "payload": 4291545803,
+                        "type": 0,
+                      }
+                    }
+                    strokeLinecap={1}
+                    strokeLinejoin={1}
+                    strokeWidth="1.5"
+                  />
+                </RNSVGGroup>
+              </RNSVGSvgView>
+            </View>
+          </View>
+        </View>
+      </View>
+    </View>
+    <View
+      style={
+        {
+          "flexDirection": "row",
+          "flexWrap": "wrap",
+          "marginVertical": 12,
+        }
+      }
+    >
+      <View
+        accessibilityRole="checkbox"
+        accessibilityState={
+          {
+            "busy": undefined,
+            "checked": false,
+            "disabled": undefined,
+            "expanded": undefined,
+            "selected": undefined,
+          }
+        }
+        accessibilityValue={
+          {
+            "max": undefined,
+            "min": undefined,
+            "now": undefined,
+            "text": undefined,
+          }
+        }
+        accessible={true}
+        collapsable={false}
+        focusable={true}
+        onBlur={[Function]}
+        onClick={[Function]}
+        onFocus={[Function]}
+        onResponderGrant={[Function]}
+        onResponderMove={[Function]}
+        onResponderRelease={[Function]}
+        onResponderTerminate={[Function]}
+        onResponderTerminationRequest={[Function]}
+        onStartShouldSetResponder={[Function]}
+        style={
+          [
+            {
+              "borderColor": "#657786",
+              "borderRadius": 2,
+              "borderWidth": 2,
+              "height": 20,
+              "width": 20,
+            },
+            {
+              "marginTop": 4,
+            },
+            false,
+            {
+              "backgroundColor": undefined,
+              "borderColor": "#CACACA",
+            },
+            undefined,
+            false,
+          ]
+        }
+      />
+      <View
+        style={
+          {
+            "marginLeft": 12,
+          }
+        }
+      >
+        <Text
+          style={
+            [
+              {
+                "color": "#343434",
+                "fontFamily": "Poppins-Regular",
+                "fontSize": 14,
+              },
+              {
+                "color": "#CACACA",
+              },
+            ]
+          }
+        >
+          By creating an account your aggree to our
+           
+        </Text>
+        Term and Conditions
+      </View>
+    </View>
+    <View
+      accessibilityHint="Tap to sign up"
+      accessibilityLabel="Sign up"
+      accessibilityRole="button"
+      accessibilityState={
+        {
+          "busy": undefined,
+          "checked": undefined,
+          "disabled": true,
+          "expanded": undefined,
+          "selected": undefined,
+        }
+      }
+      accessibilityValue={
+        {
+          "max": undefined,
+          "min": undefined,
+          "now": undefined,
+          "text": undefined,
+        }
+      }
+      accessible={true}
+      collapsable={false}
+      focusable={false}
+      onClick={[Function]}
+      onResponderGrant={[Function]}
+      onResponderMove={[Function]}
+      onResponderRelease={[Function]}
+      onResponderTerminate={[Function]}
+      onResponderTerminationRequest={[Function]}
+      onStartShouldSetResponder={[Function]}
+      style={
+        {
+          "alignItems": "center",
+          "backgroundColor": "#3629B7",
+          "borderRadius": 20,
+          "justifyContent": "center",
+          "marginBottom": 32,
+          "minHeight": 44,
+          "opacity": 0.5,
+          "paddingVertical": 18,
+          "width": "100%",
+        }
+      }
+    >
+      <View
+        style={
+          {
+            "alignItems": "center",
+            "flexDirection": "row",
+          }
+        }
+      >
+        <Text
+          style={
+            [
+              {
+                "color": "#FFFFFF",
+                "fontFamily": "Poppins-Light",
+                "fontWeight": "500",
+              },
+              {
+                "fontSize": 16,
+                "lineHeight": 24,
+              },
+              {
+                "color": "#FFFFFF",
+                "fontFamily": "Poppins-Medium",
+                "fontSize": 16,
+              },
+            ]
+          }
+        >
+          Sign up
+        </Text>
+      </View>
+    </View>
+    <View
+      style={
+        {
+          "alignItems": "center",
+          "flexDirection": "row",
+          "justifyContent": "center",
+          "marginBottom": 20,
+        }
+      }
+    >
+      <Text
+        style={
+          {
+            "color": "#343434",
+            "fontFamily": "Poppins-Medium",
+            "fontSize": 14,
+          }
+        }
+      >
+        Have an account?
+      </Text>
+      Sign In
+    </View>
+  </View>
+</View>
+`;
