@@ -2,13 +2,26 @@ import { Stack } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { loadAsync } from 'expo-font';
 import { DevSettings } from 'react-native';
+import { StatusBar } from 'expo-status-bar';
 
 import { hideAsync, preventAutoHideAsync } from 'expo-splash-screen';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+
+// Components
+import { NetworkStatusBanner } from '@/components';
 
 preventAutoHideAsync();
 
 const storybookEnabled = process.env.EXPO_PUBLIC_STORYBOOK_ENABLED === 'true';
 const StorybookUIRoot = require('../.storybook').default;
+
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: 5 * 60 * 1000, // 5 mins
+    },
+  },
+});
 
 export default function RootLayout() {
   const [appIsReady, setAppIsReady] = useState(false);
@@ -56,8 +69,12 @@ export default function RootLayout() {
   }
 
   return (
-    <Stack screenOptions={{ headerShown: false }}>
-      <Stack.Screen name="index" options={{ title: 'Home' }} />
-    </Stack>
+    <QueryClientProvider client={queryClient}>
+      <Stack screenOptions={{ headerShown: false }}>
+        <Stack.Screen name="index" options={{ title: 'Home' }} />
+      </Stack>
+      <StatusBar style="auto" />
+      <NetworkStatusBanner />
+    </QueryClientProvider>
   );
 }
