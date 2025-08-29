@@ -14,7 +14,6 @@ exports[`OTPVerificationTrigger matches snapshot (stable via mocked primitives) 
             "color": "#979797",
             "fontSize": 12,
             "fontWeight": 600,
-            "marginBottom": 8,
           }
         }
         testID="input-label"

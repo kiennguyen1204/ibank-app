@@ -8,7 +8,6 @@ exports[`Input Component matches snapshot with a label 1`] = `
         "color": "#979797",
         "fontSize": 12,
         "fontWeight": 600,
-        "marginBottom": 8,
       }
     }
     testID="input-label"
