@@ -6,28 +6,23 @@ import TextCustom from '../Text';
 
 // Styles
 import { styles } from './style';
+import { colors } from '@/themes';
 
 interface SubHeaderProps {
   title: string;
   onBackPress?: () => void;
-  showBackButton?: boolean;
   style?: ViewStyle;
 }
 
-const SubHeader = ({
-  title,
-  onBackPress,
-  showBackButton = true,
-  style,
-}: SubHeaderProps) => {
+const SubHeader = ({ title, onBackPress, style }: SubHeaderProps) => {
   return (
     <View style={[styles.container, style]}>
-      {showBackButton && (
+      {onBackPress && (
         <TouchableOpacity
           onPress={onBackPress}
           activeOpacity={0.7}
           testID="subheader-back-button">
-          <ChevronLeftIcon width={16} height={16} />
+          <ChevronLeftIcon width={16} height={16} color={colors.dark} />
         </TouchableOpacity>
       )}
 

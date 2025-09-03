@@ -1,4 +1,4 @@
-import { Link, router } from 'expo-router';
+import { Link } from 'expo-router';
 import { useRef, useState } from 'react';
 import { View, Image } from 'react-native';
 import { useForm, Controller } from 'react-hook-form';
@@ -7,12 +7,7 @@ import { useForm, Controller } from 'react-hook-form';
 import { colors } from '@/themes';
 
 // Components
-import Button from '@/components/Button';
-import Biometric from '@/components/Biometric';
-import Hidden from '@/components/icons/Hide';
-import Input from '@/components/Input';
-import SubHeader from '@/components/SubHeader';
-import Show from '@/components/icons/Show';
+import { Button, Biometric, Hidden, Input, Show } from '@/components';
 
 import TextCustom from '../Text';
 
@@ -91,11 +86,7 @@ const LoginForm = ({ onSubmit, isLoading }: LoginFormProps) => {
   return (
     <View style={styles.container}>
       <View style={styles.headerSection}>
-        <SubHeader
-          title="Sign in"
-          showBackButton={false}
-          style={styles.subHeader}
-        />
+        <TextCustom style={styles.subHeader}>Sign in</TextCustom>
       </View>
 
       <View style={styles.card}>
