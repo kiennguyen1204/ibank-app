@@ -7,7 +7,11 @@ import { useForm, Controller } from 'react-hook-form';
 import { colors } from '@/themes';
 
 // Components
-import { Button, Biometric, Hidden, Input, Show } from '@/components';
+import Button from '@/components/Button';
+import Biometric from '@/components/Biometric';
+import Hidden from '@/components/icons/Hide';
+import Input from '@/components/Input';
+import Show from '@/components/icons/Show';
 
 import TextCustom from '../Text';
 
