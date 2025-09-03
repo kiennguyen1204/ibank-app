@@ -2,13 +2,13 @@ import { act } from '@testing-library/react-native';
 import { renderHook } from 'test-utils';
 
 // Services
-import { useAuthSignIn, useAuthSignUp } from '@/services/auth';
 import { post } from '@/services/http-request';
 
 // Constants
 import { SERVER_ERROR_MESSAGES } from '@/constants';
 import { AuthResponse } from '@/interfaces';
 import { useAuthStore } from '@/stores';
+import { useAuthSignIn, useAuthSignUp } from '@/hooks/useAuth';
 
 // Hooks
 

@@ -7,14 +7,14 @@ import { RegisterForm, LayoutScreen } from '@/components';
 // Interfaces
 import { ISignUpFormData, SignUpPayload } from '@/interfaces';
 
-// Services
-import { useAuthSignUp } from '@/services';
-
 // Constants
 import { SUCCESS_MESSAGES, ROUTES, ERROR_MESSAGES } from '@/constants';
 
 // Utils
 import { generateCardNumber } from '@/utils';
+
+// Hooks
+import { useAuthSignUp } from '@/hooks/useAuth';
 
 const RegisterScreen = () => {
   const { mutateAsync: signUp, isPending } = useAuthSignUp();
