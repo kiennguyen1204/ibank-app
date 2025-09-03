@@ -50,17 +50,14 @@ exports[`OTPVerificationTrigger matches snapshot (stable via mocked primitives) 
             placeholder="Enter your phone"
             placeholderTextColor="#CACACA"
             style={
-              [
-                {
-                  "color": "#CACACA",
-                  "flex": 1,
-                  "fontSize": 14,
-                  "fontWeight": 500,
-                  "paddingLeft": 12,
-                  "paddingVertical": 12,
-                },
-                undefined,
-              ]
+              {
+                "alignItems": "center",
+                "color": "#343434",
+                "flex": 1,
+                "fontSize": 14,
+                "fontWeight": 500,
+                "paddingLeft": 12,
+              }
             }
             testID="text-input"
           />
@@ -122,7 +119,7 @@ exports[`OTPVerificationTrigger matches snapshot (stable via mocked primitives) 
             [
               {
                 "color": "#FFFFFF",
-                "fontFamily": "Poppins-Light",
+                "fontFamily": "Poppins-Medium",
                 "fontWeight": "500",
               },
               {

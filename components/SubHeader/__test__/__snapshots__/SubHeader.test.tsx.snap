@@ -22,14 +22,19 @@ exports[`SubHeader Component matches snapshot with default props 1`] = `
           "fontFamily": "Poppins-Regular",
           "fontSize": 20,
         },
-        {
-          "color": "#343434",
-          "flex": 1,
-          "fontFamily": "Poppins-SemiBold",
-          "fontSize": 24,
-          "fontWeight": "600",
-          "marginLeft": 16,
-        },
+        [
+          {
+            "color": "#343434",
+            "flex": 1,
+            "fontFamily": "Poppins-SemiBold",
+            "fontSize": 24,
+            "fontWeight": "600",
+            "marginLeft": 16,
+          },
+          {
+            "color": undefined,
+          },
+        ],
       ]
     }
   >

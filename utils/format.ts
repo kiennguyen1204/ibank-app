@@ -14,3 +14,11 @@ export const formatCardNumber = (number: string) => {
   const lastFour = digits.slice(-4);
   return `${firstFour} ${middleEight} ${lastFour}`.trim();
 };
+
+export const formatVNPhoneDisplay = (raw: string) => {
+  const digits = raw
+    .replace(/^\(\+84\)\s?/, '')
+    .replace(/\D/g, '')
+    .slice(0, 10);
+  return `(+84) ${digits}`;
+};

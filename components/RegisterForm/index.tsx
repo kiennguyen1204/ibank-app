@@ -17,10 +17,13 @@ import Show from '@/components/icons/Show';
 import TextCustom from '@/components/Text';
 
 // Constants
-import { ERROR_MESSAGES, REGEX, ROUTES } from '@/constants';
+import { ERROR_MESSAGES, MAX_PHONE_NUMBER, REGEX, ROUTES } from '@/constants';
 
 // Styles
 import { styles } from './styles';
+
+// Utils
+import { formatVNPhoneDisplay } from '@/utils';
 
 interface RegisterPayload {
   email: string;
@@ -48,9 +51,10 @@ const SIGN_UP_VALIDATION_RULES = {
   name: { required: ERROR_MESSAGES.FIELD_REQUIRED('Your name') },
   phone: {
     required: ERROR_MESSAGES.FIELD_REQUIRED('Phone number'),
-    pattern: {
-      value: /^\+?\d{7,15}$/,
-      message: ERROR_MESSAGES.FIELD_INVALID('Phone number'),
+    validate: {
+      tenDigits: (v: string) =>
+        v.replace(/^\(\+84\)\s?/, '').replace(/\D/g, '').length === 10 ||
+        ERROR_MESSAGES.FIELD_INVALID('Phone number'),
     },
   },
   password: {
@@ -77,7 +81,7 @@ const RegisterForm = ({ onSubmit, isLoading }: RegisterFormProps) => {
     defaultValues: {
       email: '',
       name: '',
-      phone: '',
+      phone: formatVNPhoneDisplay(''),
       password: '',
       agreeTerms: false,
     },
@@ -108,6 +112,7 @@ const RegisterForm = ({ onSubmit, isLoading }: RegisterFormProps) => {
           title="Sign up"
           onBackPress={handleBack}
           style={styles.subHeader}
+          titleColor={colors.light}
         />
       </View>
 
@@ -196,11 +201,12 @@ const RegisterForm = ({ onSubmit, isLoading }: RegisterFormProps) => {
               }) => (
                 <Input
                   {...rest}
-                  onChangeText={(val: string) => {
+                  onChangeText={(v: string) => {
                     handleOnChange('phone');
-                    onChange(val);
+                    onChange(formatVNPhoneDisplay(v));
                   }}
                   label="Phone number"
+                  maxLength={MAX_PHONE_NUMBER}
                   placeholder="Phone number"
                   aria-label="Phone number"
                   value={value}
