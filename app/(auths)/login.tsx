@@ -5,11 +5,13 @@ import Toast from 'react-native-toast-message';
 import { SignInPayload } from '@/interfaces';
 
 // Services
-import { useAuthSignIn } from '@/services';
 import { ERROR_MESSAGES, ROUTES, SUCCESS_MESSAGES } from '@/constants';
 
 // Components
 import { LoginForm, LayoutScreen } from '@/components';
+
+// Hooks
+import { useAuthSignIn } from '@/hooks/useAuth';
 
 const SignInScreen = () => {
   const { mutate: login, isPending } = useAuthSignIn();
