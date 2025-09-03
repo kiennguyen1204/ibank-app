@@ -12,7 +12,9 @@ export const styles = StyleSheet.create({
     paddingBottom: 40,
   },
   subHeader: {
+    color: colors.light,
     paddingTop: 60,
+    fontFamily: fontFamilies.semiBold,
     paddingHorizontal: 24,
   },
   headerContainer: {

@@ -1,0 +1,5 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`NetworkStatusBanner should match snapshot when online (renders null) 1`] = `null`;
+
+exports[`NetworkStatusBanner should match snapshot with default props 1`] = `null`;

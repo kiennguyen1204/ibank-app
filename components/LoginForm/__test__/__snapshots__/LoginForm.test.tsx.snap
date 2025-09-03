@@ -17,41 +17,25 @@ exports[`LoginForm should match snapshot when loading 1`] = `
       }
     }
   >
-    <View
+    <Text
       style={
         [
           {
-            "alignItems": "center",
-            "flexDirection": "row",
+            "color": "#343434",
+            "fontFamily": "Poppins-Regular",
+            "fontSize": 20,
           },
           {
+            "color": "#FFFFFF",
+            "fontFamily": "Poppins-SemiBold",
             "paddingHorizontal": 24,
             "paddingTop": 60,
           },
         ]
       }
     >
-      <Text
-        style={
-          [
-            {
-              "color": "#343434",
-              "fontFamily": "Poppins-Regular",
-              "fontSize": 20,
-            },
-            {
-              "color": "#FFFFFF",
-              "flex": 1,
-              "fontSize": 24,
-              "fontWeight": "bold",
-              "marginLeft": 16,
-            },
-          ]
-        }
-      >
-        Sign in
-      </Text>
-    </View>
+      Sign in
+    </Text>
   </View>
   <View
     style={
@@ -588,41 +572,25 @@ exports[`LoginForm should match snapshot with default props 1`] = `
       }
     }
   >
-    <View
+    <Text
       style={
         [
           {
-            "alignItems": "center",
-            "flexDirection": "row",
+            "color": "#343434",
+            "fontFamily": "Poppins-Regular",
+            "fontSize": 20,
           },
           {
+            "color": "#FFFFFF",
+            "fontFamily": "Poppins-SemiBold",
             "paddingHorizontal": 24,
             "paddingTop": 60,
           },
         ]
       }
     >
-      <Text
-        style={
-          [
-            {
-              "color": "#343434",
-              "fontFamily": "Poppins-Regular",
-              "fontSize": 20,
-            },
-            {
-              "color": "#FFFFFF",
-              "flex": 1,
-              "fontSize": 24,
-              "fontWeight": "bold",
-              "marginLeft": 16,
-            },
-          ]
-        }
-      >
-        Sign in
-      </Text>
-    </View>
+      Sign in
+    </Text>
   </View>
   <View
     style={

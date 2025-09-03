@@ -4,4 +4,5 @@ export const ROUTES = {
   LOGIN: '/(auths)/login',
   REGISTER: '/(auths)/register',
   FORGOT_PASSWORD: '/(auths)/forgot-password',
+  FORGOT_PASSWORD_OTP: '/(auths)/forgot-password-otp',
 } as const;

@@ -23,6 +23,8 @@ exports[`RegisterForm should match snapshot when loading 1`] = `
           {
             "alignItems": "center",
             "flexDirection": "row",
+            "paddingTop": 25,
+            "textAlign": "center",
           },
           {
             "paddingHorizontal": 24,
@@ -105,7 +107,7 @@ exports[`RegisterForm should match snapshot when loading 1`] = `
               d="M3.34305 7.99725C3.34305 7.71059 3.44691 7.42397 3.65421 7.20542L10.1806 0.328115C10.5958 -0.109372 11.2689 -0.109372 11.6839 0.328115C12.0989 0.765425 12.0989 1.47459 11.6839 1.91212L5.90895 7.99725L11.6837 14.0824C12.0987 14.5199 12.0987 15.229 11.6837 15.6663C11.2687 16.104 10.5956 16.104 10.1804 15.6663L3.65401 8.78907C3.44668 8.57042 3.34305 8.2838 3.34305 7.99725Z"
               fill={
                 {
-                  "payload": 4294967295,
+                  "payload": 4281611316,
                   "type": 0,
                 }
               }
@@ -127,10 +129,11 @@ exports[`RegisterForm should match snapshot when loading 1`] = `
               "fontSize": 20,
             },
             {
-              "color": "#FFFFFF",
+              "color": "#343434",
               "flex": 1,
+              "fontFamily": "Poppins-SemiBold",
               "fontSize": 24,
-              "fontWeight": "bold",
+              "fontWeight": "600",
               "marginLeft": 16,
             },
           ]
@@ -843,6 +846,8 @@ exports[`RegisterForm should match snapshot with default props 1`] = `
           {
             "alignItems": "center",
             "flexDirection": "row",
+            "paddingTop": 25,
+            "textAlign": "center",
           },
           {
             "paddingHorizontal": 24,
@@ -925,7 +930,7 @@ exports[`RegisterForm should match snapshot with default props 1`] = `
               d="M3.34305 7.99725C3.34305 7.71059 3.44691 7.42397 3.65421 7.20542L10.1806 0.328115C10.5958 -0.109372 11.2689 -0.109372 11.6839 0.328115C12.0989 0.765425 12.0989 1.47459 11.6839 1.91212L5.90895 7.99725L11.6837 14.0824C12.0987 14.5199 12.0987 15.229 11.6837 15.6663C11.2687 16.104 10.5956 16.104 10.1804 15.6663L3.65401 8.78907C3.44668 8.57042 3.34305 8.2838 3.34305 7.99725Z"
               fill={
                 {
-                  "payload": 4294967295,
+                  "payload": 4281611316,
                   "type": 0,
                 }
               }
@@ -947,10 +952,11 @@ exports[`RegisterForm should match snapshot with default props 1`] = `
               "fontSize": 20,
             },
             {
-              "color": "#FFFFFF",
+              "color": "#343434",
               "flex": 1,
+              "fontFamily": "Poppins-SemiBold",
               "fontSize": 24,
-              "fontWeight": "bold",
+              "fontWeight": "600",
               "marginLeft": 16,
             },
           ]
