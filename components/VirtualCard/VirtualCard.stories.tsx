@@ -14,7 +14,7 @@ const defaultProps: VirtualCardProps = {
     cardType: 'Visa',
     cardNumber: '1234 5678 9012 3456',
     name: 'John Doe',
-    balance: '$5,000.00',
+    balance: 5000.0,
   },
 };
 
@@ -27,7 +27,7 @@ export const Balance: Story = {
     ...defaultProps,
     data: {
       ...defaultProps.data,
-      balance: '$10,000.00',
+      balance: 10000.0,
     },
   },
 };

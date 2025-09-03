@@ -346,7 +346,7 @@ exports[`VirtualCard renders correctly information 1`] = `
       }
     >
       <RNSVGTSpan
-        content="12345 **** **** 45678"
+        content="123456789012345678"
         dx={[]}
         dy={[]}
         fill={
@@ -395,7 +395,22 @@ exports[`VirtualCard renders correctly information 1`] = `
       }
     >
       <RNSVGTSpan
-        content="$3,469.52"
+        content="$"
+        dx={[]}
+        dy={[]}
+        fill={
+          {
+            "payload": 4278190080,
+            "type": 0,
+          }
+        }
+        font={{}}
+        rotate={[]}
+        x={[]}
+        y={[]}
+      />
+      <RNSVGTSpan
+        content="3,469.52"
         dx={[]}
         dy={[]}
         fill={

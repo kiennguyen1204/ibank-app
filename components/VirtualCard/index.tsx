@@ -91,7 +91,11 @@ const VirtualCard = ({ data }: VirtualCardProps) => {
         fill="white"
         fontSize="20"
         fontFamily="Poppins-SemiBold">
-        {balance}
+        $
+        {balance.toLocaleString('en-US', {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2,
+        })}
       </Text>
       <Defs>
         <Mask

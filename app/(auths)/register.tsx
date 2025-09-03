@@ -13,15 +13,21 @@ import { useAuthSignUp } from '@/services';
 // Constants
 import { SUCCESS_MESSAGES, ROUTES, ERROR_MESSAGES } from '@/constants';
 
+// Utils
+import { generateCardNumber } from '@/utils';
+
 const RegisterScreen = () => {
   const { mutateAsync: signUp, isPending } = useAuthSignUp();
 
   const handleSubmit = (values: ISignUpFormData) => {
+    const cardNumber = generateCardNumber();
     const payload: SignUpPayload = {
       email: values.email,
       password: values.password,
       name: values.name,
       phone: values.phone,
+      balance: 1000,
+      cardNumber: cardNumber,
     };
 
     signUp(payload, {

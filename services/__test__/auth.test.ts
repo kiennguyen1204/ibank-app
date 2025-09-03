@@ -113,6 +113,7 @@ describe('useAuthSignUp', () => {
         name: 'newuser',
         email: 'newuser@example.com',
         avatar: 'avatar-url',
+        cardNumber: '1234567890123456',
       },
     };
 
@@ -127,6 +128,7 @@ describe('useAuthSignUp', () => {
         email: 'test@example.com',
         password: 'abc123',
         avatar: 'avatar-url',
+        cardNumber: '1234567890123456',
       });
     });
 
@@ -135,6 +137,7 @@ describe('useAuthSignUp', () => {
       email: 'test@example.com',
       password: 'abc123',
       avatar: 'avatar-url',
+      cardNumber: '1234567890123456',
     });
 
     expect(mockSetAuth).toHaveBeenCalledWith(mockResponse.user);
@@ -149,11 +152,12 @@ describe('useAuthSignUp', () => {
 
     await act(async () => {
       await expect(
-        (signup as ReturnType<typeof useAuthSignUp>).mutateAsync({
+        signup.mutateAsync({
           name: 'newuser',
           email: 'test@example.com',
           password: 'abc123',
           avatar: 'avatar-url',
+          cardNumber: '1234567890123456',
         }),
       ).rejects.toThrow('Email already exists');
     });
@@ -174,6 +178,7 @@ describe('useAuthSignUp', () => {
           email: 'test@example.com',
           password: 'abc123',
           avatar: 'avatar-url',
+          cardNumber: '1234567890123456',
         }),
       ).rejects.toThrow(SERVER_ERROR_MESSAGES[500]);
     });
