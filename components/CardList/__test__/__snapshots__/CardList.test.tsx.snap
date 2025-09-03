@@ -104,7 +104,6 @@ exports[`CardList renders correctly with image and store name 1`] = `
               "alignItems": "center",
               "flex": 1,
               "marginHorizontal": 6,
-              "maxWidth": "32%",
             }
           }
         >
@@ -145,7 +144,7 @@ exports[`CardList renders correctly with image and store name 1`] = `
                 "backgroundColor": "#FFFFFF",
                 "borderRadius": 24,
                 "elevation": 2,
-                "height": 120,
+                "height": 215.33333333333334,
                 "justifyContent": "center",
                 "marginHorizontal": 2,
                 "marginVertical": 4,
@@ -157,7 +156,7 @@ exports[`CardList renders correctly with image and store name 1`] = `
                 },
                 "shadowOpacity": 0.07,
                 "shadowRadius": 8,
-                "width": 120,
+                "width": 215.33333333333334,
               }
             }
           >
@@ -194,7 +193,7 @@ exports[`CardList renders correctly with image and store name 1`] = `
                     "fontSize": 12,
                     "marginTop": 2,
                     "textAlign": "center",
-                    "width": 90,
+                    "width": "90%",
                   },
                 ]
               }
@@ -209,7 +208,6 @@ exports[`CardList renders correctly with image and store name 1`] = `
               "alignItems": "center",
               "flex": 1,
               "marginHorizontal": 6,
-              "maxWidth": "32%",
             }
           }
         >
@@ -250,7 +248,7 @@ exports[`CardList renders correctly with image and store name 1`] = `
                 "backgroundColor": "#FFFFFF",
                 "borderRadius": 24,
                 "elevation": 2,
-                "height": 120,
+                "height": 215.33333333333334,
                 "justifyContent": "center",
                 "marginHorizontal": 2,
                 "marginVertical": 4,
@@ -262,7 +260,7 @@ exports[`CardList renders correctly with image and store name 1`] = `
                 },
                 "shadowOpacity": 0.07,
                 "shadowRadius": 8,
-                "width": 120,
+                "width": 215.33333333333334,
               }
             }
           >
@@ -299,7 +297,7 @@ exports[`CardList renders correctly with image and store name 1`] = `
                     "fontSize": 12,
                     "marginTop": 2,
                     "textAlign": "center",
-                    "width": 90,
+                    "width": "90%",
                   },
                 ]
               }
@@ -314,7 +312,6 @@ exports[`CardList renders correctly with image and store name 1`] = `
               "alignItems": "center",
               "flex": 1,
               "marginHorizontal": 6,
-              "maxWidth": "32%",
             }
           }
         >
@@ -355,7 +352,7 @@ exports[`CardList renders correctly with image and store name 1`] = `
                 "backgroundColor": "#FFFFFF",
                 "borderRadius": 24,
                 "elevation": 2,
-                "height": 120,
+                "height": 215.33333333333334,
                 "justifyContent": "center",
                 "marginHorizontal": 2,
                 "marginVertical": 4,
@@ -367,7 +364,7 @@ exports[`CardList renders correctly with image and store name 1`] = `
                 },
                 "shadowOpacity": 0.07,
                 "shadowRadius": 8,
-                "width": 120,
+                "width": 215.33333333333334,
               }
             }
           >
@@ -404,7 +401,7 @@ exports[`CardList renders correctly with image and store name 1`] = `
                     "fontSize": 12,
                     "marginTop": 2,
                     "textAlign": "center",
-                    "width": 90,
+                    "width": "90%",
                   },
                 ]
               }
@@ -441,7 +438,6 @@ exports[`CardList renders correctly with image and store name 1`] = `
               "alignItems": "center",
               "flex": 1,
               "marginHorizontal": 6,
-              "maxWidth": "32%",
             }
           }
         >
@@ -482,7 +478,7 @@ exports[`CardList renders correctly with image and store name 1`] = `
                 "backgroundColor": "#FFFFFF",
                 "borderRadius": 24,
                 "elevation": 2,
-                "height": 120,
+                "height": 215.33333333333334,
                 "justifyContent": "center",
                 "marginHorizontal": 2,
                 "marginVertical": 4,
@@ -494,7 +490,7 @@ exports[`CardList renders correctly with image and store name 1`] = `
                 },
                 "shadowOpacity": 0.07,
                 "shadowRadius": 8,
-                "width": 120,
+                "width": 215.33333333333334,
               }
             }
           >
@@ -531,7 +527,7 @@ exports[`CardList renders correctly with image and store name 1`] = `
                     "fontSize": 12,
                     "marginTop": 2,
                     "textAlign": "center",
-                    "width": 90,
+                    "width": "90%",
                   },
                 ]
               }
@@ -546,7 +542,6 @@ exports[`CardList renders correctly with image and store name 1`] = `
               "alignItems": "center",
               "flex": 1,
               "marginHorizontal": 6,
-              "maxWidth": "32%",
             }
           }
         >
@@ -587,7 +582,7 @@ exports[`CardList renders correctly with image and store name 1`] = `
                 "backgroundColor": "#FFFFFF",
                 "borderRadius": 24,
                 "elevation": 2,
-                "height": 120,
+                "height": 215.33333333333334,
                 "justifyContent": "center",
                 "marginHorizontal": 2,
                 "marginVertical": 4,
@@ -599,7 +594,7 @@ exports[`CardList renders correctly with image and store name 1`] = `
                 },
                 "shadowOpacity": 0.07,
                 "shadowRadius": 8,
-                "width": 120,
+                "width": 215.33333333333334,
               }
             }
           >
@@ -636,7 +631,7 @@ exports[`CardList renders correctly with image and store name 1`] = `
                     "fontSize": 12,
                     "marginTop": 2,
                     "textAlign": "center",
-                    "width": 90,
+                    "width": "90%",
                   },
                 ]
               }
@@ -651,7 +646,6 @@ exports[`CardList renders correctly with image and store name 1`] = `
               "alignItems": "center",
               "flex": 1,
               "marginHorizontal": 6,
-              "maxWidth": "32%",
             }
           }
         >
@@ -692,7 +686,7 @@ exports[`CardList renders correctly with image and store name 1`] = `
                 "backgroundColor": "#FFFFFF",
                 "borderRadius": 24,
                 "elevation": 2,
-                "height": 120,
+                "height": 215.33333333333334,
                 "justifyContent": "center",
                 "marginHorizontal": 2,
                 "marginVertical": 4,
@@ -704,7 +698,7 @@ exports[`CardList renders correctly with image and store name 1`] = `
                 },
                 "shadowOpacity": 0.07,
                 "shadowRadius": 8,
-                "width": 120,
+                "width": 215.33333333333334,
               }
             }
           >
@@ -741,7 +735,7 @@ exports[`CardList renders correctly with image and store name 1`] = `
                     "fontSize": 12,
                     "marginTop": 2,
                     "textAlign": "center",
-                    "width": 90,
+                    "width": "90%",
                   },
                 ]
               }
@@ -778,7 +772,6 @@ exports[`CardList renders correctly with image and store name 1`] = `
               "alignItems": "center",
               "flex": 1,
               "marginHorizontal": 6,
-              "maxWidth": "32%",
             }
           }
         >
@@ -819,7 +812,7 @@ exports[`CardList renders correctly with image and store name 1`] = `
                 "backgroundColor": "#FFFFFF",
                 "borderRadius": 24,
                 "elevation": 2,
-                "height": 120,
+                "height": 215.33333333333334,
                 "justifyContent": "center",
                 "marginHorizontal": 2,
                 "marginVertical": 4,
@@ -831,7 +824,7 @@ exports[`CardList renders correctly with image and store name 1`] = `
                 },
                 "shadowOpacity": 0.07,
                 "shadowRadius": 8,
-                "width": 120,
+                "width": 215.33333333333334,
               }
             }
           >
@@ -868,7 +861,7 @@ exports[`CardList renders correctly with image and store name 1`] = `
                     "fontSize": 12,
                     "marginTop": 2,
                     "textAlign": "center",
-                    "width": 90,
+                    "width": "90%",
                   },
                 ]
               }
@@ -883,7 +876,6 @@ exports[`CardList renders correctly with image and store name 1`] = `
               "alignItems": "center",
               "flex": 1,
               "marginHorizontal": 6,
-              "maxWidth": "32%",
             }
           }
         >
@@ -924,7 +916,7 @@ exports[`CardList renders correctly with image and store name 1`] = `
                 "backgroundColor": "#FFFFFF",
                 "borderRadius": 24,
                 "elevation": 2,
-                "height": 120,
+                "height": 215.33333333333334,
                 "justifyContent": "center",
                 "marginHorizontal": 2,
                 "marginVertical": 4,
@@ -936,7 +928,7 @@ exports[`CardList renders correctly with image and store name 1`] = `
                 },
                 "shadowOpacity": 0.07,
                 "shadowRadius": 8,
-                "width": 120,
+                "width": 215.33333333333334,
               }
             }
           >
@@ -973,7 +965,7 @@ exports[`CardList renders correctly with image and store name 1`] = `
                     "fontSize": 12,
                     "marginTop": 2,
                     "textAlign": "center",
-                    "width": 90,
+                    "width": "90%",
                   },
                 ]
               }
@@ -988,7 +980,6 @@ exports[`CardList renders correctly with image and store name 1`] = `
               "alignItems": "center",
               "flex": 1,
               "marginHorizontal": 6,
-              "maxWidth": "32%",
             }
           }
         >
@@ -1029,7 +1020,7 @@ exports[`CardList renders correctly with image and store name 1`] = `
                 "backgroundColor": "#FFFFFF",
                 "borderRadius": 24,
                 "elevation": 2,
-                "height": 120,
+                "height": 215.33333333333334,
                 "justifyContent": "center",
                 "marginHorizontal": 2,
                 "marginVertical": 4,
@@ -1041,7 +1032,7 @@ exports[`CardList renders correctly with image and store name 1`] = `
                 },
                 "shadowOpacity": 0.07,
                 "shadowRadius": 8,
-                "width": 120,
+                "width": 215.33333333333334,
               }
             }
           >
@@ -1078,7 +1069,7 @@ exports[`CardList renders correctly with image and store name 1`] = `
                     "fontSize": 12,
                     "marginTop": 2,
                     "textAlign": "center",
-                    "width": 90,
+                    "width": "90%",
                   },
                 ]
               }

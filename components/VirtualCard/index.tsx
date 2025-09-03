@@ -6,15 +6,24 @@ import { ICard } from '@/interfaces';
 // Utils
 import { formatCardNumber } from '@/utils';
 
+// Constants
+import { SCREEN_WIDTH } from '@/constants/dimensions';
+
 export interface VirtualCardProps {
-  data: ICard;
+  data: Omit<ICard, 'userId'> | ICard;
 }
 
 const VirtualCard = ({ data }: VirtualCardProps) => {
   const { name, cardType, cardNumber, balance } = data;
   const formattedCardNumber = formatCardNumber(cardNumber);
+  const cardWidth = SCREEN_WIDTH * 0.9;
+  const cardHeight = cardWidth / (375 / 281);
   return (
-    <Svg width="375" height="281" viewBox="0 0 375 281" fill="none">
+    <Svg
+      width={cardWidth}
+      height={cardHeight}
+      viewBox="0 0 375 281"
+      fill="none">
       <G>
         <Rect x="57" y="83" width="261" height="164" rx="10" fill="#5655B9" />
       </G>

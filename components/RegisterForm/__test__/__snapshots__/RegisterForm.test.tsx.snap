@@ -238,11 +238,14 @@ exports[`RegisterForm should match snapshot when loading 1`] = `
       >
         <TextInput
           style={
-            {
-              "color": "#979797",
-              "fontSize": 12,
-              "fontWeight": 600,
-            }
+            [
+              {
+                "color": "#979797",
+                "fontSize": 12,
+                "fontWeight": 600,
+              },
+              undefined,
+            ]
           }
           testID="input-label"
         >
@@ -308,11 +311,14 @@ exports[`RegisterForm should match snapshot when loading 1`] = `
       >
         <TextInput
           style={
-            {
-              "color": "#979797",
-              "fontSize": 12,
-              "fontWeight": 600,
-            }
+            [
+              {
+                "color": "#979797",
+                "fontSize": 12,
+                "fontWeight": 600,
+              },
+              undefined,
+            ]
           }
           testID="input-label"
         >
@@ -376,11 +382,14 @@ exports[`RegisterForm should match snapshot when loading 1`] = `
       >
         <TextInput
           style={
-            {
-              "color": "#979797",
-              "fontSize": 12,
-              "fontWeight": 600,
-            }
+            [
+              {
+                "color": "#979797",
+                "fontSize": 12,
+                "fontWeight": 600,
+              },
+              undefined,
+            ]
           }
           testID="input-label"
         >
@@ -446,11 +455,14 @@ exports[`RegisterForm should match snapshot when loading 1`] = `
       >
         <TextInput
           style={
-            {
-              "color": "#979797",
-              "fontSize": 12,
-              "fontWeight": 600,
-            }
+            [
+              {
+                "color": "#979797",
+                "fontSize": 12,
+                "fontWeight": 600,
+              },
+              undefined,
+            ]
           }
           testID="input-label"
         >
@@ -1043,11 +1055,14 @@ exports[`RegisterForm should match snapshot with default props 1`] = `
       >
         <TextInput
           style={
-            {
-              "color": "#979797",
-              "fontSize": 12,
-              "fontWeight": 600,
-            }
+            [
+              {
+                "color": "#979797",
+                "fontSize": 12,
+                "fontWeight": 600,
+              },
+              undefined,
+            ]
           }
           testID="input-label"
         >
@@ -1113,11 +1128,14 @@ exports[`RegisterForm should match snapshot with default props 1`] = `
       >
         <TextInput
           style={
-            {
-              "color": "#979797",
-              "fontSize": 12,
-              "fontWeight": 600,
-            }
+            [
+              {
+                "color": "#979797",
+                "fontSize": 12,
+                "fontWeight": 600,
+              },
+              undefined,
+            ]
           }
           testID="input-label"
         >
@@ -1181,11 +1199,14 @@ exports[`RegisterForm should match snapshot with default props 1`] = `
       >
         <TextInput
           style={
-            {
-              "color": "#979797",
-              "fontSize": 12,
-              "fontWeight": 600,
-            }
+            [
+              {
+                "color": "#979797",
+                "fontSize": 12,
+                "fontWeight": 600,
+              },
+              undefined,
+            ]
           }
           testID="input-label"
         >
@@ -1251,11 +1272,14 @@ exports[`RegisterForm should match snapshot with default props 1`] = `
       >
         <TextInput
           style={
-            {
-              "color": "#979797",
-              "fontSize": 12,
-              "fontWeight": 600,
-            }
+            [
+              {
+                "color": "#979797",
+                "fontSize": 12,
+                "fontWeight": 600,
+              },
+              undefined,
+            ]
           }
           testID="input-label"
         >

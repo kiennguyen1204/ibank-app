@@ -15,6 +15,7 @@ import { styles } from './styles';
 
 // Themes
 import { colors } from '@/themes/colors';
+import TextCustom from '../Text';
 
 type InputProps = Omit<TextInputProps, 'style'> & {
   label?: string;
@@ -26,6 +27,7 @@ type InputProps = Omit<TextInputProps, 'style'> & {
   inputStyle?: StyleProp<TextStyle>;
   leftIconAccessibilityLabel?: string;
   rightIconAccessibilityLabel?: string;
+  labelStyle?: StyleProp<TextStyle>;
   onPressIcon?: () => void;
 };
 
@@ -41,6 +43,7 @@ const Input = forwardRef<TextInput, InputProps>(
       inputStyle,
       rightIcon,
       leftIcon,
+      labelStyle,
       onPressIcon,
       ...rest
     },
@@ -48,9 +51,9 @@ const Input = forwardRef<TextInput, InputProps>(
   ) => (
     <>
       {label ? (
-        <TextInput testID="input-label" style={styles.label}>
+        <TextCustom testID="input-label" style={[styles.label, labelStyle]}>
           {label}
-        </TextInput>
+        </TextCustom>
       ) : null}
       <View
         style={[styles.container, error && styles.inputError, containerStyle]}>

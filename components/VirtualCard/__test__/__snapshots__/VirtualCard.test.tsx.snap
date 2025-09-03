@@ -3,11 +3,11 @@
 exports[`VirtualCard renders correctly information 1`] = `
 <RNSVGSvgView
   align="xMidYMid"
-  bbHeight="281"
-  bbWidth="375"
+  bbHeight={505.8}
+  bbWidth={675}
   fill="none"
   focusable={false}
-  height="281"
+  height={505.8}
   meetOrSlice={0}
   minX={0}
   minY={0}
@@ -19,14 +19,14 @@ exports[`VirtualCard renders correctly information 1`] = `
       },
       {
         "flex": 0,
-        "height": 281,
-        "width": 375,
+        "height": 505,
+        "width": 675,
       },
     ]
   }
   vbHeight={281}
   vbWidth={375}
-  width="375"
+  width={675}
 >
   <RNSVGGroup
     fill={null}

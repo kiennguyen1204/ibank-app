@@ -10,11 +10,14 @@ exports[`OTPVerificationTrigger matches snapshot (stable via mocked primitives) 
     >
       <TextInput
         style={
-          {
-            "color": "#979797",
-            "fontSize": 12,
-            "fontWeight": 600,
-          }
+          [
+            {
+              "color": "#979797",
+              "fontSize": 12,
+              "fontWeight": 600,
+            },
+            undefined,
+          ]
         }
         testID="input-label"
       >

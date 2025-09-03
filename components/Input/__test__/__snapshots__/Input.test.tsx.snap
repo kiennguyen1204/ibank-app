@@ -4,11 +4,14 @@ exports[`Input Component matches snapshot with a label 1`] = `
 [
   <TextInput
     style={
-      {
-        "color": "#979797",
-        "fontSize": 12,
-        "fontWeight": 600,
-      }
+      [
+        {
+          "color": "#979797",
+          "fontSize": 12,
+          "fontWeight": 600,
+        },
+        undefined,
+      ]
     }
     testID="input-label"
   >
