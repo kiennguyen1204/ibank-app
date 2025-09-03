@@ -1,9 +1,13 @@
 import { View } from 'react-native';
 import { useRouter, useSegments } from 'expo-router';
 import { StyleSheet } from 'react-native';
+import { Controller, useForm } from 'react-hook-form';
 
 // Constants
-import { ROUTES } from '@/constants';
+import { ERROR_MESSAGES, MAX_PHONE_NUMBER, ROUTES } from '@/constants';
+
+// Utils
+import { formatVNPhoneDisplay } from '@/utils';
 
 // Components
 import {
@@ -14,22 +18,56 @@ import {
   TextCustom,
 } from '@/components';
 
+type ForgotPasswordPayload = {
+  phone: string;
+};
+
+const FORGOT_PASSWORD_VALIDATION_RULES = {
+  phone: {
+    required: ERROR_MESSAGES.FIELD_REQUIRED('Phone number'),
+    validate: {
+      tenDigits: (v: string) =>
+        v.replace(/^\(\+84\)\s?/, '').replace(/\D/g, '').length === 10 ||
+        ERROR_MESSAGES.FIELD_INVALID('Phone number'),
+    },
+  },
+};
+
+const REQUIRE_FIELDS = ['phone'];
+
 const ForgotPasswordScreen = () => {
   const router = useRouter();
   const segments = useSegments();
 
+  const {
+    control,
+    clearErrors,
+    handleSubmit,
+    formState: { dirtyFields, errors },
+  } = useForm<ForgotPasswordPayload>({
+    mode: 'onBlur',
+    reValidateMode: 'onBlur',
+    defaultValues: {
+      phone: formatVNPhoneDisplay(''),
+    },
+  });
+
   const goBack = () => {
-    if (segments.length > 1) {
-      router.back();
-    } else {
-      router.replace(ROUTES.FORGOT_PASSWORD);
-    }
+    if (segments.length > 1) router.back();
+    else router.replace(ROUTES.FORGOT_PASSWORD);
   };
 
-  const handleSentOTP = () => {
-    // Handle later
-    router.push(ROUTES.FORGOT_PASSWORD_OTP);
-  };
+  const handleSentOTP = () => router.push(ROUTES.FORGOT_PASSWORD_OTP);
+
+  const handleOnChange = (fieldName: keyof ForgotPasswordPayload) =>
+    clearErrors(fieldName);
+
+  const dirtyItems = Object.keys(dirtyFields).filter(
+    k => dirtyFields[k as keyof ForgotPasswordPayload],
+  );
+  const enableButton =
+    dirtyItems.length === REQUIRE_FIELDS.length && !Object.keys(errors).length;
+  const isDisableSubmit = !enableButton;
 
   return (
     <LayoutScreen accessibilityLabel="Login screen">
@@ -37,13 +75,41 @@ const ForgotPasswordScreen = () => {
         <SubHeader title="Forgot password" onBackPress={goBack} />
 
         <View>
-          <Input label="Type your phone number" />
+          <Controller
+            name="phone"
+            control={control}
+            rules={FORGOT_PASSWORD_VALIDATION_RULES.phone}
+            render={({
+              field: { onChange, value, ...rest },
+              fieldState: { error },
+            }) => (
+              <Input
+                {...rest}
+                value={value}
+                label="Type your phone number"
+                placeholder="Phone number"
+                accessibilityLabel="Phone number"
+                keyboardType="number-pad"
+                maxLength={MAX_PHONE_NUMBER}
+                onChangeText={(v: string) => {
+                  handleOnChange('phone');
+                  onChange(formatVNPhoneDisplay(v));
+                }}
+                error={error?.message}
+              />
+            )}
+          />
 
           <TextCustom style={styles.text}>
             We texted you a code to verify your phone number
           </TextCustom>
 
-          <Button title="Sent" style={styles.button} onPress={handleSentOTP} />
+          <Button
+            title="Sent"
+            style={styles.button}
+            disabled={isDisableSubmit}
+            onPress={handleSubmit(handleSentOTP)}
+          />
         </View>
       </View>
     </LayoutScreen>

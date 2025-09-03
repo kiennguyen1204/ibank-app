@@ -28,7 +28,7 @@ export const buttonStyles: Record<
     title: {
       color: colors.light,
       fontWeight: fontWeights.medium,
-      fontFamily: fontFamilies.light,
+      fontFamily: fontFamilies.medium,
     },
   }),
 

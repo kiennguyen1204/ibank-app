@@ -80,7 +80,7 @@ describe('RegisterForm', () => {
     await waitFor(() => expect(mockOnSubmit).toHaveBeenCalled());
     expect(emailInput.props.value).toBe('testuser@example.com');
     expect(nameInput.props.value).toBe('Test Name');
-    expect(phoneInput.props.value).toBe('+1234567890');
+    expect(phoneInput.props.value).toBe('(+84) 1234567890');
     expect(passwordInput.props.value).toBe('Password123!');
   });
 

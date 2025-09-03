@@ -155,21 +155,14 @@ exports[`LoginForm should match snapshot when loading 1`] = `
             placeholder="Phone Number / Email"
             placeholderTextColor="#CACACA"
             style={
-              [
-                {
-                  "color": "#CACACA",
-                  "flex": 1,
-                  "fontSize": 14,
-                  "fontWeight": 500,
-                  "paddingLeft": 12,
-                  "paddingVertical": 12,
-                },
-                {
-                  "color": "#979797",
-                  "fontFamily": "Poppins-Medium",
-                  "fontSize": 14,
-                },
-              ]
+              {
+                "alignItems": "center",
+                "color": "#343434",
+                "flex": 1,
+                "fontSize": 14,
+                "fontWeight": 500,
+                "paddingLeft": 12,
+              }
             }
             testID="text-input"
             value=""
@@ -220,21 +213,14 @@ exports[`LoginForm should match snapshot when loading 1`] = `
                 placeholderTextColor="#CACACA"
                 secureTextEntry={true}
                 style={
-                  [
-                    {
-                      "color": "#CACACA",
-                      "flex": 1,
-                      "fontSize": 14,
-                      "fontWeight": 500,
-                      "paddingLeft": 12,
-                      "paddingVertical": 12,
-                    },
-                    {
-                      "color": "#979797",
-                      "fontFamily": "Poppins-Medium",
-                      "fontSize": 14,
-                    },
-                  ]
+                  {
+                    "alignItems": "center",
+                    "color": "#343434",
+                    "flex": 1,
+                    "fontSize": 14,
+                    "fontWeight": 500,
+                    "paddingLeft": 12,
+                  }
                 }
                 testID="text-input"
                 value=""
@@ -710,21 +696,14 @@ exports[`LoginForm should match snapshot with default props 1`] = `
             placeholder="Phone Number / Email"
             placeholderTextColor="#CACACA"
             style={
-              [
-                {
-                  "color": "#CACACA",
-                  "flex": 1,
-                  "fontSize": 14,
-                  "fontWeight": 500,
-                  "paddingLeft": 12,
-                  "paddingVertical": 12,
-                },
-                {
-                  "color": "#979797",
-                  "fontFamily": "Poppins-Medium",
-                  "fontSize": 14,
-                },
-              ]
+              {
+                "alignItems": "center",
+                "color": "#343434",
+                "flex": 1,
+                "fontSize": 14,
+                "fontWeight": 500,
+                "paddingLeft": 12,
+              }
             }
             testID="text-input"
             value=""
@@ -775,21 +754,14 @@ exports[`LoginForm should match snapshot with default props 1`] = `
                 placeholderTextColor="#CACACA"
                 secureTextEntry={true}
                 style={
-                  [
-                    {
-                      "color": "#CACACA",
-                      "flex": 1,
-                      "fontSize": 14,
-                      "fontWeight": 500,
-                      "paddingLeft": 12,
-                      "paddingVertical": 12,
-                    },
-                    {
-                      "color": "#979797",
-                      "fontFamily": "Poppins-Medium",
-                      "fontSize": 14,
-                    },
-                  ]
+                  {
+                    "alignItems": "center",
+                    "color": "#343434",
+                    "flex": 1,
+                    "fontSize": 14,
+                    "fontWeight": 500,
+                    "paddingLeft": 12,
+                  }
                 }
                 testID="text-input"
                 value=""
@@ -988,7 +960,7 @@ exports[`LoginForm should match snapshot with default props 1`] = `
             [
               {
                 "color": "#FFFFFF",
-                "fontFamily": "Poppins-Light",
+                "fontFamily": "Poppins-Medium",
                 "fontWeight": "500",
               },
               {

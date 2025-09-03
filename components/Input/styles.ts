@@ -10,12 +10,12 @@ export const styles = StyleSheet.create({
   },
 
   input: {
+    color: colors.dark,
     fontSize: fontSizes.sm,
     fontWeight: 500,
-    paddingVertical: 12,
     paddingLeft: 12,
+    alignItems: 'center',
     flex: 1,
-    color: colors.text.primary,
   },
 
   container: {
