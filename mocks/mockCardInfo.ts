@@ -3,5 +3,5 @@ export const cardInfo = {
   name: 'John Smith',
   cardType: 'Amazon Platinum',
   cardNumber: '123456789012345678',
-  balance: '$3,469.52',
+  balance: 3469.52,
 };

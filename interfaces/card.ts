@@ -3,5 +3,5 @@ export interface ICard {
   name: string;
   cardType: string;
   cardNumber: string;
-  balance: string;
+  balance: number;
 }

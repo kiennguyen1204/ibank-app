@@ -5,6 +5,8 @@ export type TUser = {
   password: string;
   avatar?: string;
   phone?: string;
+  balance?: number;
+  cardNumber: string;
 };
 
 export type SignInPayload = Pick<TUser, 'email' | 'password'>;
