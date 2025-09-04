@@ -1,12 +1,15 @@
 import { StyleSheet } from 'react-native';
 import { colors } from '@/themes';
+import { SCREEN_WIDTH } from '@/constants';
+
+const cardWidth = (SCREEN_WIDTH - 68) / 3 - 12;
 
 const styles = StyleSheet.create({
   card: {
     backgroundColor: colors.light,
     borderRadius: 24,
-    width: 120,
-    height: 120,
+    width: cardWidth,
+    height: cardWidth,
     alignItems: 'center',
     justifyContent: 'center',
     shadowColor: colors.dark,
@@ -30,7 +33,7 @@ const styles = StyleSheet.create({
     fontSize: 12,
     textAlign: 'center',
     marginTop: 2,
-    width: 90,
+    width: '90%',
     flexWrap: 'wrap',
   },
 });

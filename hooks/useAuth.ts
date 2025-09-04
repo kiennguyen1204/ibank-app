@@ -28,7 +28,7 @@ export const useAuthSignIn = () => {
       const { accessToken, user } = res || {};
 
       setAuthenticated(true);
-      await setAccessToken(accessToken, user?.id);
+      await setAccessToken(accessToken, user?.id, user);
       setAuth(user);
     },
   });
@@ -50,7 +50,7 @@ export const useAuthSignUp = () => {
       const { user, accessToken } = res;
 
       setUser(user);
-      await setAccessToken(accessToken, user?.id);
+      await setAccessToken(accessToken, user?.id, user);
       setAuthenticated(true);
     },
   });

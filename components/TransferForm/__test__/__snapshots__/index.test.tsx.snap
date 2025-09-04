@@ -1,0 +1,845 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`TransferForm matches snapshot when loading 1`] = `
+<View
+  style={
+    {
+      "backgroundColor": "#FFFFFF",
+      "borderRadius": 20,
+      "elevation": 5,
+      "marginBottom": 20,
+      "marginHorizontal": 5,
+      "padding": 20,
+      "shadowColor": "#343434",
+      "shadowOffset": {
+        "height": 2,
+        "width": 0,
+      },
+      "shadowOpacity": 0.15,
+      "shadowRadius": 3.84,
+    }
+  }
+>
+  <View
+    style={
+      {
+        "marginBottom": 16,
+      }
+    }
+  >
+    <Text
+      style={
+        [
+          {
+            "color": "#343434",
+            "fontFamily": "Poppins-Regular",
+            "fontSize": 20,
+          },
+          [
+            {
+              "color": "#979797",
+              "fontSize": 12,
+              "fontWeight": 600,
+            },
+            {
+              "color": "#979797",
+              "fontWeight": "bold",
+              "marginBottom": 8,
+            },
+          ],
+        ]
+      }
+      testID="input-label"
+    >
+      Name
+    </Text>
+    <View
+      style={
+        [
+          {
+            "alignItems": "center",
+            "borderColor": "#CACACA",
+            "borderRadius": 16,
+            "borderWidth": 1,
+            "flexDirection": "row",
+            "justifyContent": "space-between",
+            "paddingRight": 14,
+          },
+          "",
+          undefined,
+        ]
+      }
+    >
+      <View
+        style={
+          {
+            "alignItems": "center",
+            "flexDirection": "row",
+          }
+        }
+      >
+        <TextInput
+          aria-label="Name"
+          editable={true}
+          name="name"
+          onBlur={[Function]}
+          onChangeText={[Function]}
+          placeholder="Name"
+          placeholderTextColor="#CACACA"
+          style={
+            {
+              "alignItems": "center",
+              "color": "#343434",
+              "flex": 1,
+              "fontSize": 14,
+              "fontWeight": 500,
+              "paddingLeft": 12,
+            }
+          }
+          testID="text-input"
+          value=""
+        />
+      </View>
+    </View>
+  </View>
+  <View
+    style={
+      {
+        "marginBottom": 16,
+      }
+    }
+  >
+    <Text
+      style={
+        [
+          {
+            "color": "#343434",
+            "fontFamily": "Poppins-Regular",
+            "fontSize": 20,
+          },
+          [
+            {
+              "color": "#979797",
+              "fontSize": 12,
+              "fontWeight": 600,
+            },
+            {
+              "color": "#979797",
+              "fontWeight": "bold",
+              "marginBottom": 8,
+            },
+          ],
+        ]
+      }
+      testID="input-label"
+    >
+      Card number
+    </Text>
+    <View
+      style={
+        [
+          {
+            "alignItems": "center",
+            "borderColor": "#CACACA",
+            "borderRadius": 16,
+            "borderWidth": 1,
+            "flexDirection": "row",
+            "justifyContent": "space-between",
+            "paddingRight": 14,
+          },
+          "",
+          undefined,
+        ]
+      }
+    >
+      <View
+        style={
+          {
+            "alignItems": "center",
+            "flexDirection": "row",
+          }
+        }
+      >
+        <TextInput
+          aria-label="Card number"
+          editable={true}
+          keyboardType="numeric"
+          name="cardNumber"
+          onBlur={[Function]}
+          onChangeText={[Function]}
+          placeholder="Card number"
+          placeholderTextColor="#CACACA"
+          style={
+            {
+              "alignItems": "center",
+              "color": "#343434",
+              "flex": 1,
+              "fontSize": 14,
+              "fontWeight": 500,
+              "paddingLeft": 12,
+            }
+          }
+          testID="text-input"
+          value=""
+        />
+      </View>
+    </View>
+  </View>
+  <View
+    style={
+      {
+        "marginBottom": 16,
+      }
+    }
+  >
+    <Text
+      style={
+        [
+          {
+            "color": "#343434",
+            "fontFamily": "Poppins-Regular",
+            "fontSize": 20,
+          },
+          [
+            {
+              "color": "#979797",
+              "fontSize": 12,
+              "fontWeight": 600,
+            },
+            {
+              "color": "#979797",
+              "fontWeight": "bold",
+              "marginBottom": 8,
+            },
+          ],
+        ]
+      }
+      testID="input-label"
+    >
+      Amount
+    </Text>
+    <View
+      style={
+        [
+          {
+            "alignItems": "center",
+            "borderColor": "#CACACA",
+            "borderRadius": 16,
+            "borderWidth": 1,
+            "flexDirection": "row",
+            "justifyContent": "space-between",
+            "paddingRight": 14,
+          },
+          "",
+          undefined,
+        ]
+      }
+    >
+      <View
+        style={
+          {
+            "alignItems": "center",
+            "flexDirection": "row",
+          }
+        }
+      >
+        <TextInput
+          aria-label="Amount"
+          editable={true}
+          keyboardType="numeric"
+          name="amount"
+          onBlur={[Function]}
+          onChangeText={[Function]}
+          placeholder="$0.00"
+          placeholderTextColor="#CACACA"
+          style={
+            {
+              "alignItems": "center",
+              "color": "#343434",
+              "flex": 1,
+              "fontSize": 14,
+              "fontWeight": 500,
+              "paddingLeft": 12,
+            }
+          }
+          testID="text-input"
+          value=""
+        />
+      </View>
+    </View>
+  </View>
+  <View
+    style={
+      {
+        "marginBottom": 16,
+      }
+    }
+  >
+    <Text
+      style={
+        [
+          {
+            "color": "#343434",
+            "fontFamily": "Poppins-Regular",
+            "fontSize": 20,
+          },
+          [
+            {
+              "color": "#979797",
+              "fontSize": 12,
+              "fontWeight": 600,
+            },
+            {
+              "color": "#979797",
+              "fontWeight": "bold",
+              "marginBottom": 8,
+            },
+          ],
+        ]
+      }
+      testID="input-label"
+    >
+      Content
+    </Text>
+    <View
+      style={
+        [
+          {
+            "alignItems": "center",
+            "borderColor": "#CACACA",
+            "borderRadius": 16,
+            "borderWidth": 1,
+            "flexDirection": "row",
+            "justifyContent": "space-between",
+            "paddingRight": 14,
+          },
+          "",
+          undefined,
+        ]
+      }
+    >
+      <View
+        style={
+          {
+            "alignItems": "center",
+            "flexDirection": "row",
+          }
+        }
+      >
+        <TextInput
+          aria-label="Content"
+          editable={true}
+          name="content"
+          onBlur={[Function]}
+          onChangeText={[Function]}
+          placeholder="Content"
+          placeholderTextColor="#CACACA"
+          style={
+            {
+              "alignItems": "center",
+              "color": "#343434",
+              "flex": 1,
+              "fontSize": 14,
+              "fontWeight": 500,
+              "paddingLeft": 12,
+            }
+          }
+          testID="text-input"
+          value=""
+        />
+      </View>
+    </View>
+  </View>
+  <View
+    style={
+      {
+        "marginTop": 32,
+        "paddingBottom": 16,
+      }
+    }
+  >
+    <View
+      accessibilityHint="Tap to confirm"
+      accessibilityLabel="Confirm"
+      accessibilityRole="button"
+      accessibilityState={
+        {
+          "busy": true,
+          "checked": undefined,
+          "disabled": true,
+          "expanded": undefined,
+          "selected": undefined,
+        }
+      }
+      accessibilityValue={
+        {
+          "max": undefined,
+          "min": undefined,
+          "now": undefined,
+          "text": undefined,
+        }
+      }
+      accessible={true}
+      collapsable={false}
+      focusable={false}
+      onClick={[Function]}
+      onResponderGrant={[Function]}
+      onResponderMove={[Function]}
+      onResponderRelease={[Function]}
+      onResponderTerminate={[Function]}
+      onResponderTerminationRequest={[Function]}
+      onStartShouldSetResponder={[Function]}
+      style={
+        {
+          "alignItems": "center",
+          "backgroundColor": "#3629B7",
+          "borderRadius": 16,
+          "justifyContent": "center",
+          "minHeight": 44,
+          "opacity": 0.5,
+          "width": "100%",
+        }
+      }
+    >
+      <ActivityIndicator
+        color="#FFFFFF"
+        size="small"
+        testID="spinner"
+      />
+    </View>
+  </View>
+</View>
+`;
+
+exports[`TransferForm matches snapshot with default props 1`] = `
+<View
+  style={
+    {
+      "backgroundColor": "#FFFFFF",
+      "borderRadius": 20,
+      "elevation": 5,
+      "marginBottom": 20,
+      "marginHorizontal": 5,
+      "padding": 20,
+      "shadowColor": "#343434",
+      "shadowOffset": {
+        "height": 2,
+        "width": 0,
+      },
+      "shadowOpacity": 0.15,
+      "shadowRadius": 3.84,
+    }
+  }
+>
+  <View
+    style={
+      {
+        "marginBottom": 16,
+      }
+    }
+  >
+    <Text
+      style={
+        [
+          {
+            "color": "#343434",
+            "fontFamily": "Poppins-Regular",
+            "fontSize": 20,
+          },
+          [
+            {
+              "color": "#979797",
+              "fontSize": 12,
+              "fontWeight": 600,
+            },
+            {
+              "color": "#979797",
+              "fontWeight": "bold",
+              "marginBottom": 8,
+            },
+          ],
+        ]
+      }
+      testID="input-label"
+    >
+      Name
+    </Text>
+    <View
+      style={
+        [
+          {
+            "alignItems": "center",
+            "borderColor": "#CACACA",
+            "borderRadius": 16,
+            "borderWidth": 1,
+            "flexDirection": "row",
+            "justifyContent": "space-between",
+            "paddingRight": 14,
+          },
+          "",
+          undefined,
+        ]
+      }
+    >
+      <View
+        style={
+          {
+            "alignItems": "center",
+            "flexDirection": "row",
+          }
+        }
+      >
+        <TextInput
+          aria-label="Name"
+          editable={true}
+          name="name"
+          onBlur={[Function]}
+          onChangeText={[Function]}
+          placeholder="Name"
+          placeholderTextColor="#CACACA"
+          style={
+            {
+              "alignItems": "center",
+              "color": "#343434",
+              "flex": 1,
+              "fontSize": 14,
+              "fontWeight": 500,
+              "paddingLeft": 12,
+            }
+          }
+          testID="text-input"
+          value=""
+        />
+      </View>
+    </View>
+  </View>
+  <View
+    style={
+      {
+        "marginBottom": 16,
+      }
+    }
+  >
+    <Text
+      style={
+        [
+          {
+            "color": "#343434",
+            "fontFamily": "Poppins-Regular",
+            "fontSize": 20,
+          },
+          [
+            {
+              "color": "#979797",
+              "fontSize": 12,
+              "fontWeight": 600,
+            },
+            {
+              "color": "#979797",
+              "fontWeight": "bold",
+              "marginBottom": 8,
+            },
+          ],
+        ]
+      }
+      testID="input-label"
+    >
+      Card number
+    </Text>
+    <View
+      style={
+        [
+          {
+            "alignItems": "center",
+            "borderColor": "#CACACA",
+            "borderRadius": 16,
+            "borderWidth": 1,
+            "flexDirection": "row",
+            "justifyContent": "space-between",
+            "paddingRight": 14,
+          },
+          "",
+          undefined,
+        ]
+      }
+    >
+      <View
+        style={
+          {
+            "alignItems": "center",
+            "flexDirection": "row",
+          }
+        }
+      >
+        <TextInput
+          aria-label="Card number"
+          editable={true}
+          keyboardType="numeric"
+          name="cardNumber"
+          onBlur={[Function]}
+          onChangeText={[Function]}
+          placeholder="Card number"
+          placeholderTextColor="#CACACA"
+          style={
+            {
+              "alignItems": "center",
+              "color": "#343434",
+              "flex": 1,
+              "fontSize": 14,
+              "fontWeight": 500,
+              "paddingLeft": 12,
+            }
+          }
+          testID="text-input"
+          value=""
+        />
+      </View>
+    </View>
+  </View>
+  <View
+    style={
+      {
+        "marginBottom": 16,
+      }
+    }
+  >
+    <Text
+      style={
+        [
+          {
+            "color": "#343434",
+            "fontFamily": "Poppins-Regular",
+            "fontSize": 20,
+          },
+          [
+            {
+              "color": "#979797",
+              "fontSize": 12,
+              "fontWeight": 600,
+            },
+            {
+              "color": "#979797",
+              "fontWeight": "bold",
+              "marginBottom": 8,
+            },
+          ],
+        ]
+      }
+      testID="input-label"
+    >
+      Amount
+    </Text>
+    <View
+      style={
+        [
+          {
+            "alignItems": "center",
+            "borderColor": "#CACACA",
+            "borderRadius": 16,
+            "borderWidth": 1,
+            "flexDirection": "row",
+            "justifyContent": "space-between",
+            "paddingRight": 14,
+          },
+          "",
+          undefined,
+        ]
+      }
+    >
+      <View
+        style={
+          {
+            "alignItems": "center",
+            "flexDirection": "row",
+          }
+        }
+      >
+        <TextInput
+          aria-label="Amount"
+          editable={true}
+          keyboardType="numeric"
+          name="amount"
+          onBlur={[Function]}
+          onChangeText={[Function]}
+          placeholder="$0.00"
+          placeholderTextColor="#CACACA"
+          style={
+            {
+              "alignItems": "center",
+              "color": "#343434",
+              "flex": 1,
+              "fontSize": 14,
+              "fontWeight": 500,
+              "paddingLeft": 12,
+            }
+          }
+          testID="text-input"
+          value=""
+        />
+      </View>
+    </View>
+  </View>
+  <View
+    style={
+      {
+        "marginBottom": 16,
+      }
+    }
+  >
+    <Text
+      style={
+        [
+          {
+            "color": "#343434",
+            "fontFamily": "Poppins-Regular",
+            "fontSize": 20,
+          },
+          [
+            {
+              "color": "#979797",
+              "fontSize": 12,
+              "fontWeight": 600,
+            },
+            {
+              "color": "#979797",
+              "fontWeight": "bold",
+              "marginBottom": 8,
+            },
+          ],
+        ]
+      }
+      testID="input-label"
+    >
+      Content
+    </Text>
+    <View
+      style={
+        [
+          {
+            "alignItems": "center",
+            "borderColor": "#CACACA",
+            "borderRadius": 16,
+            "borderWidth": 1,
+            "flexDirection": "row",
+            "justifyContent": "space-between",
+            "paddingRight": 14,
+          },
+          "",
+          undefined,
+        ]
+      }
+    >
+      <View
+        style={
+          {
+            "alignItems": "center",
+            "flexDirection": "row",
+          }
+        }
+      >
+        <TextInput
+          aria-label="Content"
+          editable={true}
+          name="content"
+          onBlur={[Function]}
+          onChangeText={[Function]}
+          placeholder="Content"
+          placeholderTextColor="#CACACA"
+          style={
+            {
+              "alignItems": "center",
+              "color": "#343434",
+              "flex": 1,
+              "fontSize": 14,
+              "fontWeight": 500,
+              "paddingLeft": 12,
+            }
+          }
+          testID="text-input"
+          value=""
+        />
+      </View>
+    </View>
+  </View>
+  <View
+    style={
+      {
+        "marginTop": 32,
+        "paddingBottom": 16,
+      }
+    }
+  >
+    <View
+      accessibilityHint="Tap to confirm"
+      accessibilityLabel="Confirm"
+      accessibilityRole="button"
+      accessibilityState={
+        {
+          "busy": undefined,
+          "checked": undefined,
+          "disabled": true,
+          "expanded": undefined,
+          "selected": undefined,
+        }
+      }
+      accessibilityValue={
+        {
+          "max": undefined,
+          "min": undefined,
+          "now": undefined,
+          "text": undefined,
+        }
+      }
+      accessible={true}
+      collapsable={false}
+      focusable={false}
+      onClick={[Function]}
+      onResponderGrant={[Function]}
+      onResponderMove={[Function]}
+      onResponderRelease={[Function]}
+      onResponderTerminate={[Function]}
+      onResponderTerminationRequest={[Function]}
+      onStartShouldSetResponder={[Function]}
+      style={
+        {
+          "alignItems": "center",
+          "backgroundColor": "#3629B7",
+          "borderRadius": 16,
+          "justifyContent": "center",
+          "minHeight": 44,
+          "opacity": 0.5,
+          "width": "100%",
+        }
+      }
+    >
+      <View
+        style={
+          {
+            "alignItems": "center",
+            "flexDirection": "row",
+          }
+        }
+      >
+        <Text
+          style={
+            [
+              {
+                "color": "#FFFFFF",
+                "fontFamily": "Poppins-Medium",
+                "fontWeight": "500",
+              },
+              {
+                "fontSize": 16,
+                "lineHeight": 24,
+              },
+              undefined,
+            ]
+          }
+        >
+          Confirm
+        </Text>
+      </View>
+    </View>
+  </View>
+</View>
+`;

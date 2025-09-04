@@ -15,7 +15,6 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     marginHorizontal: 6,
-    maxWidth: '32%',
   },
 });
 
