@@ -5,8 +5,6 @@ export type TUser = {
   password: string;
   avatar?: string;
   phone?: string;
-  balance?: number;
-  cardNumber: string;
 };
 
 export type SignInPayload = Pick<TUser, 'email' | 'password'>;
@@ -15,8 +13,6 @@ export interface AuthResponse {
   accessToken: string;
   user: Omit<TUser, 'password'>;
 }
-
-export type UserPayload = Omit<TUser, 'password' | 'email ' | 'id'>;
 
 export type SignUpPayload = Omit<TUser, 'id'>;
 

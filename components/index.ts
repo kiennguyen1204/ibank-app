@@ -16,4 +16,5 @@ export { default as SubHeader } from './SubHeader';
 export { default as NetworkStatusBanner } from './NetworkStatusBanner';
 export { default as LayoutScreen } from './LayoutScreen';
 export { default as RegisterForm } from './RegisterForm';
+export { default as TransferForm } from './TransferForm';
 export * from './icons';

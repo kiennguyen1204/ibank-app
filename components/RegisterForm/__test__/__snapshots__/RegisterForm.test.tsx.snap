@@ -236,21 +236,28 @@ exports[`RegisterForm should match snapshot when loading 1`] = `
           }
         }
       >
-        <TextInput
+        <Text
           style={
             [
               {
-                "color": "#979797",
-                "fontSize": 12,
-                "fontWeight": 600,
+                "color": "#343434",
+                "fontFamily": "Poppins-Regular",
+                "fontSize": 20,
               },
-              undefined,
+              [
+                {
+                  "color": "#979797",
+                  "fontSize": 12,
+                  "fontWeight": 600,
+                },
+                undefined,
+              ],
             ]
           }
           testID="input-label"
         >
           Email
-        </TextInput>
+        </Text>
         <View
           style={
             [
@@ -309,21 +316,28 @@ exports[`RegisterForm should match snapshot when loading 1`] = `
           }
         }
       >
-        <TextInput
+        <Text
           style={
             [
               {
-                "color": "#979797",
-                "fontSize": 12,
-                "fontWeight": 600,
+                "color": "#343434",
+                "fontFamily": "Poppins-Regular",
+                "fontSize": 20,
               },
-              undefined,
+              [
+                {
+                  "color": "#979797",
+                  "fontSize": 12,
+                  "fontWeight": 600,
+                },
+                undefined,
+              ],
             ]
           }
           testID="input-label"
         >
           Your name
-        </TextInput>
+        </Text>
         <View
           style={
             [
@@ -380,21 +394,28 @@ exports[`RegisterForm should match snapshot when loading 1`] = `
           }
         }
       >
-        <TextInput
+        <Text
           style={
             [
               {
-                "color": "#979797",
-                "fontSize": 12,
-                "fontWeight": 600,
+                "color": "#343434",
+                "fontFamily": "Poppins-Regular",
+                "fontSize": 20,
               },
-              undefined,
+              [
+                {
+                  "color": "#979797",
+                  "fontSize": 12,
+                  "fontWeight": 600,
+                },
+                undefined,
+              ],
             ]
           }
           testID="input-label"
         >
           Phone number
-        </TextInput>
+        </Text>
         <View
           style={
             [
@@ -453,21 +474,28 @@ exports[`RegisterForm should match snapshot when loading 1`] = `
           }
         }
       >
-        <TextInput
+        <Text
           style={
             [
               {
-                "color": "#979797",
-                "fontSize": 12,
-                "fontWeight": 600,
+                "color": "#343434",
+                "fontFamily": "Poppins-Regular",
+                "fontSize": 20,
               },
-              undefined,
+              [
+                {
+                  "color": "#979797",
+                  "fontSize": 12,
+                  "fontWeight": 600,
+                },
+                undefined,
+              ],
             ]
           }
           testID="input-label"
         >
           Password
-        </TextInput>
+        </Text>
         <View
           style={
             [
@@ -1053,21 +1081,28 @@ exports[`RegisterForm should match snapshot with default props 1`] = `
           }
         }
       >
-        <TextInput
+        <Text
           style={
             [
               {
-                "color": "#979797",
-                "fontSize": 12,
-                "fontWeight": 600,
+                "color": "#343434",
+                "fontFamily": "Poppins-Regular",
+                "fontSize": 20,
               },
-              undefined,
+              [
+                {
+                  "color": "#979797",
+                  "fontSize": 12,
+                  "fontWeight": 600,
+                },
+                undefined,
+              ],
             ]
           }
           testID="input-label"
         >
           Email
-        </TextInput>
+        </Text>
         <View
           style={
             [
@@ -1126,21 +1161,28 @@ exports[`RegisterForm should match snapshot with default props 1`] = `
           }
         }
       >
-        <TextInput
+        <Text
           style={
             [
               {
-                "color": "#979797",
-                "fontSize": 12,
-                "fontWeight": 600,
+                "color": "#343434",
+                "fontFamily": "Poppins-Regular",
+                "fontSize": 20,
               },
-              undefined,
+              [
+                {
+                  "color": "#979797",
+                  "fontSize": 12,
+                  "fontWeight": 600,
+                },
+                undefined,
+              ],
             ]
           }
           testID="input-label"
         >
           Your name
-        </TextInput>
+        </Text>
         <View
           style={
             [
@@ -1197,21 +1239,28 @@ exports[`RegisterForm should match snapshot with default props 1`] = `
           }
         }
       >
-        <TextInput
+        <Text
           style={
             [
               {
-                "color": "#979797",
-                "fontSize": 12,
-                "fontWeight": 600,
+                "color": "#343434",
+                "fontFamily": "Poppins-Regular",
+                "fontSize": 20,
               },
-              undefined,
+              [
+                {
+                  "color": "#979797",
+                  "fontSize": 12,
+                  "fontWeight": 600,
+                },
+                undefined,
+              ],
             ]
           }
           testID="input-label"
         >
           Phone number
-        </TextInput>
+        </Text>
         <View
           style={
             [
@@ -1270,21 +1319,28 @@ exports[`RegisterForm should match snapshot with default props 1`] = `
           }
         }
       >
-        <TextInput
+        <Text
           style={
             [
               {
-                "color": "#979797",
-                "fontSize": 12,
-                "fontWeight": 600,
+                "color": "#343434",
+                "fontFamily": "Poppins-Regular",
+                "fontSize": 20,
               },
-              undefined,
+              [
+                {
+                  "color": "#979797",
+                  "fontSize": 12,
+                  "fontWeight": 600,
+                },
+                undefined,
+              ],
             ]
           }
           testID="input-label"
         >
           Password
-        </TextInput>
+        </Text>
         <View
           style={
             [

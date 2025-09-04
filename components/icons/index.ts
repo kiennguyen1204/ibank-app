@@ -7,3 +7,4 @@ export { default as SettingIcon } from './Setting';
 export { default as ChevronLeftIcon } from './ChevronLeft';
 export { default as Show } from './Show';
 export { default as Hidden } from './Hide';
+export { default as CreditCardIcon } from './CreditCard';

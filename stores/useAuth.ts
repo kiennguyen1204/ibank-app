@@ -16,9 +16,13 @@ interface AuthState {
 interface AuthStore extends AuthState {
   setAuthenticated: (isAuthenticated: boolean) => void;
   setAuth: (user: Omit<TUser, 'password'>) => void;
-  setAccessToken: (accessToken: string, userId: string) => Promise<void>;
+  setAccessToken: (
+    accessToken: string,
+    userId: string,
+    user: Omit<TUser, 'password'>,
+  ) => Promise<void>;
   loadAccessToken: () => Promise<void>;
-  clearAuth: () => void;
+  clearAuth: () => Promise<void>;
 }
 
 const INITIAL_AUTH_STATE = {
@@ -35,11 +39,15 @@ export const useAuthStore = createWithEqualityFn<AuthStore>(set => ({
     set({ isAuthenticated });
   },
 
-  setAccessToken: async (accessToken: string, userId: string) => {
-    const data = JSON.stringify({ accessToken, userId });
+  setAccessToken: async (
+    accessToken: string,
+    userId: string,
+    user: Omit<TUser, 'password'>,
+  ) => {
+    const data = JSON.stringify({ accessToken, userId, user });
     await SecureStore.setItemAsync(KEYCHAIN_SERVICE, data);
 
-    set({ accessToken, isAuthenticated: true, userId });
+    set({ accessToken, isAuthenticated: true, userId, user });
   },
 
   setAuth: user => {
@@ -52,12 +60,13 @@ export const useAuthStore = createWithEqualityFn<AuthStore>(set => ({
     const credentials = await SecureStore.getItemAsync(KEYCHAIN_SERVICE);
 
     if (credentials) {
-      const { accessToken, userId } = JSON.parse(credentials);
+      const { accessToken, userId, user } = JSON.parse(credentials);
 
       set({
         accessToken,
         isAuthenticated: true,
         userId: userId,
+        user,
       });
     }
   },
