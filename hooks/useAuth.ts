@@ -1,4 +1,5 @@
 import { useMutation } from '@tanstack/react-query';
+import { useCallback, useState } from 'react';
 
 // Constants
 import { ENDPOINTS } from '@/constants';
@@ -7,7 +8,7 @@ import { ENDPOINTS } from '@/constants';
 import { AuthResponse, SignInPayload, SignUpPayload } from '@/interfaces';
 
 // Services
-import { post } from '@/services/http-request';
+import { get, post } from '@/services/http-request';
 
 // Stores
 import { useAuthStore } from '@/stores';
@@ -53,4 +54,30 @@ export const useAuthSignUp = () => {
       setAuthenticated(true);
     },
   });
+};
+
+export const useCheckPhoneExists = () => {
+  const [isLoading, setIsLoading] = useState(false);
+
+  const checkPhone = useCallback(async (phone: string) => {
+    if (!phone) {
+      return false;
+    }
+
+    try {
+      setIsLoading(true);
+
+      const data = await get<{ exists: boolean }>(
+        `${ENDPOINTS.EXISTS_PHONE}/${phone}`,
+      );
+
+      return data.exists;
+    } catch (_) {
+      return false;
+    } finally {
+      setIsLoading(false);
+    }
+  }, []);
+
+  return { checkPhone, isLoading };
 };

@@ -2,4 +2,5 @@ export const ENDPOINTS = {
   USERS: '/users',
   LOGIN: '/login',
   REGISTER: '/register',
+  EXISTS_PHONE: '/exists/phone',
 };

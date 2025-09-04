@@ -2,12 +2,16 @@ import { View } from 'react-native';
 import { useRouter, useSegments } from 'expo-router';
 import { StyleSheet } from 'react-native';
 import { Controller, useForm } from 'react-hook-form';
+import Toast from 'react-native-toast-message';
 
 // Constants
 import { ERROR_MESSAGES, MAX_PHONE_NUMBER, ROUTES } from '@/constants';
 
 // Utils
 import { formatVNPhoneDisplay } from '@/utils';
+
+// Hooks
+import { useCheckPhoneExists } from '@/hooks';
 
 // Components
 import {
@@ -39,6 +43,8 @@ const ForgotPasswordScreen = () => {
   const router = useRouter();
   const segments = useSegments();
 
+  const { checkPhone, isLoading } = useCheckPhoneExists();
+
   const {
     control,
     clearErrors,
@@ -57,7 +63,19 @@ const ForgotPasswordScreen = () => {
     else router.replace(ROUTES.FORGOT_PASSWORD);
   };
 
-  const handleSentOTP = () => router.push(ROUTES.FORGOT_PASSWORD_OTP);
+  const handleSentOTP = async (data: ForgotPasswordPayload) => {
+    const { phone } = data;
+    const isExistsPhone = await checkPhone(phone);
+
+    if (isExistsPhone) {
+      router.push(ROUTES.FORGOT_PASSWORD_OTP);
+    } else {
+      Toast.show({
+        type: 'error',
+        text1: ERROR_MESSAGES.EXIST_PHONE_NUMBER,
+      });
+    }
+  };
 
   const handleOnChange = (fieldName: keyof ForgotPasswordPayload) =>
     clearErrors(fieldName);
@@ -108,6 +126,7 @@ const ForgotPasswordScreen = () => {
             title="Sent"
             style={styles.button}
             disabled={isDisableSubmit}
+            isLoading={isLoading}
             onPress={handleSubmit(handleSentOTP)}
           />
         </View>
@@ -122,6 +141,7 @@ export const styles = StyleSheet.create({
   container: {
     paddingHorizontal: 24,
     marginTop: 40,
+    flex: 1,
   },
 
   text: {

@@ -12,6 +12,7 @@ export const ERROR_MESSAGES = {
   USERNAME_EMAIL_TAKEN:
     'Username or password is already taken. Please choose a different one.',
   AUTHENTICATION_FAILED: 'Authentication failed. Please try again.',
+  EXIST_PHONE_NUMBER: 'Phone number does not exist!',
 };
 
 export const SUCCESS_MESSAGES = {
