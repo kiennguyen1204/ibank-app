@@ -34,6 +34,12 @@ const TabLayout = () => {
           title: 'Setting',
         }}
       />
+      <Tabs.Screen
+        name="transfer"
+        options={{
+          tabBarButton: () => null,
+        }}
+      />
     </Tabs>
   );
 };

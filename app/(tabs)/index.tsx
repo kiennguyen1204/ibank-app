@@ -1,5 +1,6 @@
 import { View, StyleSheet, TouchableOpacity, FlatList } from 'react-native';
 import { useMemo, useCallback } from 'react';
+import { router } from 'expo-router';
 
 // Mocks
 import { mockCardList } from '@/mocks/mockCardList';
@@ -19,7 +20,10 @@ import BellIcon from '@/components/icons/Bell';
 import { useAuthStore } from '@/stores';
 
 // Constants
-import { LIST_ITEM_TYPES } from '@/constants/listItemTypes';
+import { LIST_ITEM_TYPES, ROUTES } from '@/constants';
+
+// Hooks
+import { useGetCardsByUserId } from '@/hooks';
 
 // Utils
 
@@ -29,7 +33,9 @@ interface ListItem {
 }
 
 const HomeScreen = () => {
-  const { user } = useAuthStore();
+  const { user, userId } = useAuthStore();
+
+  const { data: userCards } = useGetCardsByUserId(userId);
 
   const data: ListItem[] = useMemo(
     () => [
@@ -39,15 +45,38 @@ const HomeScreen = () => {
     [],
   );
 
-  const userCardData = useMemo(
-    () => ({
+  const userCardData = useMemo(() => {
+    const cardData = userCards?.[0];
+    if (cardData) {
+      return {
+        id: cardData.id,
+        name: cardData.name,
+        cardType: cardData.cardType,
+        cardNumber: cardData.cardNumber,
+        balance: cardData.balance,
+      };
+    }
+
+    return {
       id: user?.id ? parseInt(user.id) : 1,
       name: user?.name || 'User',
       cardType: CARD_TYPES.PREMIUM,
-      cardNumber: user?.cardNumber || '0000000000000000',
-      balance: user?.balance || 0,
-    }),
-    [user?.id, user?.name, user?.cardNumber, user?.balance],
+      cardNumber: '0000000000000000',
+      balance: 0,
+    };
+  }, [userCards, user?.id, user?.name]);
+
+  const cardListData = useMemo(
+    () =>
+      mockCardList.map(i => ({
+        ...i,
+        onPress: () => {
+          if (i.key === 'transfer') {
+            router.push(ROUTES.TRANSFER);
+          }
+        },
+      })),
+    [],
   );
 
   const renderItem = useCallback(
@@ -63,7 +92,7 @@ const HomeScreen = () => {
           return (
             <View style={{ marginHorizontal: 16 }}>
               <CardList
-                data={mockCardList}
+                data={cardListData}
                 numColumns={3}
                 style={styles.cardList}
               />
@@ -73,7 +102,7 @@ const HomeScreen = () => {
           return null;
       }
     },
-    [userCardData],
+    [userCardData, cardListData],
   );
 
   const keyExtractor = useCallback((item: ListItem) => item.key, []);

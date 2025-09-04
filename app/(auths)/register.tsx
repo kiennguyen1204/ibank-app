@@ -9,43 +9,54 @@ import { ISignUpFormData, SignUpPayload } from '@/interfaces';
 
 // Constants
 import { SUCCESS_MESSAGES, ROUTES, ERROR_MESSAGES } from '@/constants';
+import { CARD_TYPES } from '@/mocks/mockCardTypes';
 
 // Utils
 import { generateCardNumber } from '@/utils';
 
 // Hooks
-import { useAuthSignUp } from '@/hooks/useAuth';
+import { useAuthSignUp, useCreateCard } from '@/hooks';
 
 const RegisterScreen = () => {
   const { mutateAsync: signUp, isPending } = useAuthSignUp();
+  const { mutateAsync: createCard } = useCreateCard();
 
-  const handleSubmit = (values: ISignUpFormData) => {
+  const handleSubmit = async (values: ISignUpFormData) => {
     const cardNumber = generateCardNumber();
     const payload: SignUpPayload = {
       email: values.email,
       password: values.password,
       name: values.name,
       phone: values.phone,
-      balance: 1000,
-      cardNumber: cardNumber,
     };
 
-    signUp(payload, {
-      onSuccess: () => {
-        Toast.show({
-          type: 'success',
-          text1: SUCCESS_MESSAGES.REGISTER_SUCCESS,
+    try {
+      const signUpResponse = await signUp(payload);
+
+      if (signUpResponse?.user?.id) {
+        await createCard({
+          name: values.name,
+          cardType: CARD_TYPES.PREMIUM,
+          cardNumber: cardNumber,
+          balance: 1000,
+          userId: parseInt(signUpResponse.user.id),
         });
-        router.replace(ROUTES.HOME);
-      },
-      onError: (error: Error) => {
-        const errorMessage = error.message || ERROR_MESSAGES.SIGNUP_FAILED;
-        Toast.show({
-          type: 'error',
-          text1: errorMessage,
-        });
-      },
-    });
+      }
+
+      Toast.show({
+        type: 'success',
+        text1: SUCCESS_MESSAGES.REGISTER_SUCCESS,
+      });
+      router.replace(ROUTES.HOME);
+    } catch (error) {
+      const errorMessage =
+        (error instanceof Error ? error.message : null) ||
+        ERROR_MESSAGES.SIGNUP_FAILED;
+      Toast.show({
+        type: 'error',
+        text1: errorMessage,
+      });
+    }
   };
 
   return (
