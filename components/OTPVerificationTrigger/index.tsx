@@ -4,6 +4,9 @@ import { View } from 'react-native';
 // Styles
 import { styles } from './styles';
 
+// Utils
+import { maskPhoneNumber } from '@/utils';
+
 // Components
 import Input from '@/components/Input';
 import Button from '@/components/Button';
@@ -15,7 +18,11 @@ interface OTPVerificationTriggerProps {
   placeholder?: string;
   phoneNumber?: string;
   isDescription?: boolean;
-  onSubmit: () => void;
+  value: string;
+  disabledResend?: boolean;
+  isResending?: boolean;
+  onResend: () => void;
+  onChangeText: (v: string) => void;
 }
 
 const OTPVerificationTrigger = ({
@@ -24,25 +31,37 @@ const OTPVerificationTrigger = ({
   placeholder = '',
   phoneNumber,
   isDescription,
-  onSubmit,
+  value,
+  disabledResend = false,
+  isResending = false,
+  onResend,
+  onChangeText,
 }: OTPVerificationTriggerProps) => {
-  const handleSubmit = () => {
-    // TODO: handle later
-    onSubmit();
-  };
-
   return (
     <>
       <View style={styles.container}>
         <View style={styles.input}>
-          <Input label={label} placeholder={placeholder} />
+          <Input
+            label={label}
+            placeholder={placeholder}
+            value={value}
+            onChangeText={onChangeText}
+            keyboardType="number-pad"
+            maxLength={6}
+            textContentType="oneTimeCode"
+            autoComplete="one-time-code"
+            testID="otp-input"
+          />
         </View>
 
         <Button
           size="xl"
           title={buttonText}
-          onPress={handleSubmit}
+          onPress={onResend}
           style={styles.button}
+          disabled={disabledResend}
+          isLoading={isResending}
+          testID="otp-resend"
         />
       </View>
 
@@ -51,7 +70,9 @@ const OTPVerificationTrigger = ({
           {phoneNumber && (
             <TextCustom style={styles.description}>
               We texted you a code to verify your phone number{' '}
-              <TextCustom style={styles.phoneNumber}>{phoneNumber}</TextCustom>
+              <TextCustom style={styles.phoneNumber}>
+                {maskPhoneNumber(phoneNumber)}
+              </TextCustom>
             </TextCustom>
           )}
 

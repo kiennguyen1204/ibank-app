@@ -56,7 +56,11 @@ exports[`OTPVerificationTrigger matches snapshot (stable via mocked primitives) 
           }
         >
           <TextInput
+            autoComplete="one-time-code"
             editable={true}
+            keyboardType="number-pad"
+            maxLength={6}
+            onChangeText={[MockFunction]}
             placeholder="Enter your phone"
             placeholderTextColor="#CACACA"
             style={
@@ -69,7 +73,9 @@ exports[`OTPVerificationTrigger matches snapshot (stable via mocked primitives) 
                 "paddingLeft": 12,
               }
             }
-            testID="text-input"
+            testID="otp-input"
+            textContentType="oneTimeCode"
+            value=""
           />
         </View>
       </View>
@@ -80,9 +86,9 @@ exports[`OTPVerificationTrigger matches snapshot (stable via mocked primitives) 
       accessibilityRole="button"
       accessibilityState={
         {
-          "busy": undefined,
+          "busy": false,
           "checked": undefined,
-          "disabled": undefined,
+          "disabled": false,
           "expanded": undefined,
           "selected": undefined,
         }
@@ -115,6 +121,7 @@ exports[`OTPVerificationTrigger matches snapshot (stable via mocked primitives) 
           "opacity": 1,
         }
       }
+      testID="otp-resend"
     >
       <View
         style={
@@ -165,7 +172,7 @@ exports[`OTPVerificationTrigger matches snapshot (stable via mocked primitives) 
         }
       }
     >
-      +84 912 345 678
+       +84 912 345 xxx
     </Text>
   </Text>,
   <Text

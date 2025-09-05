@@ -6,13 +6,15 @@ import { post } from '@/services/http-request';
 
 // Constants
 import { SERVER_ERROR_MESSAGES } from '@/constants';
-import { AuthResponse } from '@/interfaces';
-import { useAuthStore } from '@/stores';
-import { useAuthSignIn, useAuthSignUp } from '@/hooks/useAuth';
-
-// Hooks
 
 // Interfaces
+import { AuthResponse } from '@/interfaces';
+
+// Stores
+import { useAuthStore } from '@/stores';
+
+// Hooks
+import { useAuthSignIn, useAuthSignUp } from '@/hooks/useAuth';
 
 jest.mock('@/services/http-request', () => ({
   post: jest.fn(),
@@ -20,6 +22,23 @@ jest.mock('@/services/http-request', () => ({
 
 jest.mock('@/stores/useAuth', () => ({
   useAuthStore: jest.fn(),
+}));
+
+jest.mock('@react-native-firebase/auth', () => ({
+  getAuth: jest.fn(() => ({})),
+  signInWithPhoneNumber: jest.fn(async (_auth, _phone) => ({
+    verificationId: 'test-verification-id',
+  })),
+  PhoneAuthProvider: {
+    credential: jest.fn((verificationId: string, code: string) => ({
+      providerId: 'phone',
+      verificationId,
+      code,
+    })),
+  },
+  signInWithCredential: jest.fn(async (_auth, _credential) => ({
+    user: { uid: 'uid-test' },
+  })),
 }));
 
 const mockSetAuth = jest.fn();

@@ -1,8 +1,9 @@
 import { useMutation } from '@tanstack/react-query';
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
+import { getAuth, signInWithPhoneNumber } from '@react-native-firebase/auth';
 
 // Constants
-import { ENDPOINTS } from '@/constants';
+import { ENDPOINTS, ERROR_MESSAGES } from '@/constants';
 
 // Interfaces
 import { AuthResponse, SignInPayload, SignUpPayload } from '@/interfaces';
@@ -12,6 +13,9 @@ import { get, post } from '@/services/http-request';
 
 // Stores
 import { useAuthStore } from '@/stores';
+
+// Utils
+import { toE164FromVN } from '@/utils';
 
 export const useAuthSignIn = () => {
   const [setAuthenticated, setAccessToken, setAuth] = useAuthStore(state => [
@@ -80,4 +84,54 @@ export const useCheckPhoneExists = () => {
   }, []);
 
   return { checkPhone, isLoading };
+};
+
+export const useFirebasePhoneAuth = () => {
+  const confirmRef = useRef<any | null>(null);
+  const [sending, setSending] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const sendOtp = useCallback(async (vnFormattedPhone: string) => {
+    try {
+      setSending(true);
+      setError(null);
+
+      const e164 = toE164FromVN(vnFormattedPhone);
+
+      const confirmation = await signInWithPhoneNumber(getAuth(), e164);
+
+      confirmRef.current = confirmation;
+
+      return true;
+    } catch (e: any) {
+      setError(e?.message);
+      return false;
+    } finally {
+      setSending(false);
+    }
+  }, []);
+
+  const confirmOtp = useCallback(async (code: string) => {
+    if (!confirmRef.current) {
+      setError(ERROR_MESSAGES.OTP_NOT_FOUND);
+      return false;
+    }
+    try {
+      setIsLoading(true);
+      setError(null);
+
+      await confirmRef.current.confirm(code);
+
+      return true;
+    } catch (e: any) {
+      setError(e?.message);
+
+      return false;
+    } finally {
+      setIsLoading(false);
+    }
+  }, []);
+
+  return { sendOtp, confirmOtp, sending, isLoading, error };
 };

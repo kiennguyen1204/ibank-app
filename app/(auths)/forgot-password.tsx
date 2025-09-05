@@ -11,7 +11,7 @@ import { ERROR_MESSAGES, MAX_PHONE_NUMBER, ROUTES } from '@/constants';
 import { formatVNPhoneDisplay } from '@/utils';
 
 // Hooks
-import { useCheckPhoneExists } from '@/hooks';
+import { useCheckPhoneExists, useFirebasePhoneAuth } from '@/hooks';
 
 // Components
 import {
@@ -44,6 +44,7 @@ const ForgotPasswordScreen = () => {
   const segments = useSegments();
 
   const { checkPhone, isLoading } = useCheckPhoneExists();
+  const { sendOtp } = useFirebasePhoneAuth();
 
   const {
     control,
@@ -68,7 +69,14 @@ const ForgotPasswordScreen = () => {
     const isExistsPhone = await checkPhone(phone);
 
     if (isExistsPhone) {
-      router.push(ROUTES.FORGOT_PASSWORD_OTP);
+      const ok = await sendOtp(phone);
+
+      if (ok) {
+        router.push({
+          pathname: ROUTES.FORGOT_PASSWORD_OTP,
+          params: { phone },
+        });
+      }
     } else {
       Toast.show({
         type: 'error',

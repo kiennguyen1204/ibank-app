@@ -14,6 +14,7 @@ export const ERROR_MESSAGES = {
   AUTHENTICATION_FAILED: 'Authentication failed. Please try again.',
   EXISTS_PHONE: 'Phone number already exists. Please use a different one.',
   INVALID_OTP: 'OTP must be 4-6 digits.',
+  OTP_NOT_FOUND: 'OTP session not found. Please request a new code.',
 };
 
 export const SUCCESS_MESSAGES = {
