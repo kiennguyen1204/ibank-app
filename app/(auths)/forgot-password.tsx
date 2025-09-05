@@ -68,9 +68,9 @@ const ForgotPasswordScreen = () => {
 
   const handleSentOTP = async (data: ForgotPasswordPayload) => {
     const { phone } = data;
-    const isExistsPhone = await checkPhone(phone);
+    const { exists } = await checkPhone(phone);
 
-    if (isExistsPhone) {
+    if (exists) {
       router.push({
         pathname: ROUTES.FORGOT_PASSWORD_OTP,
         params: { phone },

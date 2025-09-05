@@ -97,7 +97,7 @@ export default ForgotPasswordScreen;
 export const styles = StyleSheet.create({
   container: {
     paddingHorizontal: 24,
-    marginTop: 40,
+    paddingTop: 40,
     backgroundColor: colors.background.changePassword,
     flex: 1,
   },

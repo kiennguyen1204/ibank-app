@@ -3,12 +3,16 @@ import { useState } from 'react';
 import { useLocalSearchParams, useRouter, useSegments } from 'expo-router';
 import { StyleSheet } from 'react-native';
 import { Controller, useForm } from 'react-hook-form';
+import Toast from 'react-native-toast-message';
 
 // Constants
-import { ERROR_MESSAGES, REGEX, ROUTES } from '@/constants';
+import { ERROR_MESSAGES, REGEX, ROUTES, SUCCESS_MESSAGES } from '@/constants';
 
 // Themes
 import { colors } from '@/themes';
+
+// Hooks
+import { useChangePassword, useCheckPhoneExists } from '@/hooks';
 
 // Components
 import {
@@ -25,17 +29,6 @@ type ChangePasswordPayload = {
   confirmPassword: string;
 };
 
-const CHANGE_PASSWORD_VALIDATION_RULES = {
-  password: {
-    required: ERROR_MESSAGES.FIELD_REQUIRED('Password'),
-    minLength: { value: 8, message: ERROR_MESSAGES.PASSWORD_TOO_LONG },
-    pattern: {
-      value: REGEX.PASSWORD,
-      message: ERROR_MESSAGES.INVALID_PASSWORD,
-    },
-  },
-};
-
 const REQUIRE_FIELDS = ['password', 'confirmPassword'];
 
 const ChangePasswordScreen = () => {
@@ -46,9 +39,14 @@ const ChangePasswordScreen = () => {
   const [confirmPasswordVisible, setConfirmPasswordVisible] =
     useState<boolean>(false);
 
+  const { checkPhone } = useCheckPhoneExists();
+  const { mutateAsync: changePassword } = useChangePassword();
+
   const {
     control,
     clearErrors,
+    watch,
+    setError,
     handleSubmit,
     formState: { dirtyFields, errors },
   } = useForm<ChangePasswordPayload>({
@@ -73,8 +71,34 @@ const ChangePasswordScreen = () => {
   const handleToggleConfirmPassword = () =>
     setConfirmPasswordVisible(!confirmPasswordVisible);
 
-  const onSubmit = () => {
-    // TODO: handle later
+  const handleChangePasswordSuccess = () => {
+    Toast.show({
+      type: 'success',
+      text1: SUCCESS_MESSAGES.CHANGE_PASSWORD_SUCCESS,
+    });
+  };
+
+  const handleChangePasswordError = (error: string) => {
+    Toast.show({
+      type: 'error',
+      text1: error,
+    });
+  };
+
+  const onSubmit = async (data: ChangePasswordPayload) => {
+    const { password } = data;
+
+    const { user } = await checkPhone(phone);
+
+    const { id = '' } = user ?? {};
+
+    changePassword(
+      { password, userId: id },
+      {
+        onSuccess: handleChangePasswordSuccess,
+        onError: (error: Error) => handleChangePasswordError(error.message),
+      },
+    );
   };
 
   const dirtyItems = Object.keys(dirtyFields).filter(
@@ -95,7 +119,33 @@ const ChangePasswordScreen = () => {
           <Controller
             name="password"
             control={control}
-            rules={CHANGE_PASSWORD_VALIDATION_RULES.password}
+            rules={{
+              required: ERROR_MESSAGES.FIELD_REQUIRED('Password'),
+              minLength: {
+                value: 8,
+                message: ERROR_MESSAGES.PASSWORD_TOO_LONG,
+              },
+              pattern: {
+                value: REGEX.PASSWORD,
+                message: ERROR_MESSAGES.INVALID_PASSWORD,
+              },
+              validate: (value: string) => {
+                const confirm = watch('confirmPassword');
+
+                if (confirm && confirm !== value) {
+                  setError('confirmPassword', {
+                    type: 'manual',
+                    message: ERROR_MESSAGES.PASSWORD_NOT_MATCH,
+                  });
+
+                  return true;
+                } else {
+                  clearErrors('confirmPassword');
+
+                  return true;
+                }
+              },
+            }}
             render={({
               field: { onChange, value, ...rest },
               fieldState: { error },
@@ -130,7 +180,13 @@ const ChangePasswordScreen = () => {
             <Controller
               name="confirmPassword"
               control={control}
-              rules={CHANGE_PASSWORD_VALIDATION_RULES.password}
+              rules={{
+                required: ERROR_MESSAGES.FIELD_REQUIRED('Confirm Password'),
+                validate: (value: string) => {
+                  if (watch('password') !== value)
+                    return ERROR_MESSAGES.PASSWORD_NOT_MATCH;
+                },
+              }}
               render={({
                 field: { onChange, value, ...rest },
                 fieldState: { error },
