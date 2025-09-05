@@ -75,10 +75,6 @@ export const styles = StyleSheet.create({
   },
   signUpBtn: {
     backgroundColor: colors.primary,
-    borderRadius: 20,
-    paddingVertical: 18,
-    alignItems: 'center',
-    width: '100%',
     marginBottom: 32,
   },
   signInText: {

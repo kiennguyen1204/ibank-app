@@ -37,9 +37,7 @@ const ForgotPasswordScreen = () => {
   };
 
   useEffect(() => {
-    if (phone) {
-      sendOtp(phone);
-    }
+    phone && sendOtp(phone);
   }, [phone]);
 
   const handleSubmit = async () => {
@@ -47,8 +45,10 @@ const ForgotPasswordScreen = () => {
     const ok = await confirmOtp(code);
 
     if (ok) {
-      // TODO: handle later
-      console.log('OTP OK -> go change password', code);
+      router.push({
+        pathname: ROUTES.CHANGE_PASSWORD,
+        params: { phone },
+      });
     }
   };
 
@@ -63,7 +63,7 @@ const ForgotPasswordScreen = () => {
 
         <View style={styles.otpWrapper}>
           <OTPVerificationTrigger
-            label="Type the 6-digit code"
+            label="Type a code"
             buttonText="Resend"
             phoneNumber={phone}
             isDescription
@@ -98,15 +98,21 @@ export const styles = StyleSheet.create({
   container: {
     paddingHorizontal: 24,
     marginTop: 40,
+    backgroundColor: colors.background.changePassword,
+    flex: 1,
   },
+
   otpWrapper: {
     padding: 16,
     backgroundColor: colors.light,
-    borderRadius: 12,
+    borderRadius: 15,
+    marginTop: 24,
   },
+
   button: {
     marginTop: 24,
   },
+
   error: {
     marginTop: 12,
     color: colors.error,

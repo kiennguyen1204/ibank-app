@@ -7,6 +7,9 @@ import { styles } from './styles';
 // Utils
 import { maskPhoneNumber } from '@/utils';
 
+// Constants
+import { OTP_NUMBER } from '@/constants';
+
 // Components
 import Input from '@/components/Input';
 import Button from '@/components/Button';
@@ -47,7 +50,7 @@ const OTPVerificationTrigger = ({
             value={value}
             onChangeText={onChangeText}
             keyboardType="number-pad"
-            maxLength={6}
+            maxLength={OTP_NUMBER}
             textContentType="oneTimeCode"
             autoComplete="one-time-code"
             testID="otp-input"

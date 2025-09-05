@@ -15,6 +15,7 @@ export const colors = {
   background: {
     primary: '#FD6E87',
     secondary: '#4392F9',
+    changePassword: '#3629B712',
   },
 
   text: {

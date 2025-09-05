@@ -1,12 +1,12 @@
 import { StyleSheet } from 'react-native';
 
-import { colors, fontSizes } from '@/themes';
+import { colors, fontFamilies, fontSizes } from '@/themes';
 
 export const styles = StyleSheet.create({
   label: {
     fontSize: fontSizes.xs,
-    fontWeight: 600,
     color: colors.text.label,
+    fontFamily: fontFamilies.semiBold,
   },
 
   input: {
