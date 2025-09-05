@@ -13,6 +13,23 @@ jest.mock('expo-image', () => ({
   )),
 }));
 
+jest.mock('@react-native-firebase/auth', () => ({
+  getAuth: jest.fn(() => ({})),
+  signInWithPhoneNumber: jest.fn(async (_auth, _phone) => ({
+    verificationId: 'test-verification-id',
+  })),
+  PhoneAuthProvider: {
+    credential: jest.fn((verificationId: string, code: string) => ({
+      providerId: 'phone',
+      verificationId,
+      code,
+    })),
+  },
+  signInWithCredential: jest.fn(async (_auth, _credential) => ({
+    user: { uid: 'uid-test' },
+  })),
+}));
+
 describe('TransferForm', () => {
   const mockOnSubmit = jest.fn();
 

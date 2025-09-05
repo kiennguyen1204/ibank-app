@@ -108,7 +108,7 @@ const RegisterForm = ({ onSubmit, isLoading }: RegisterFormProps) => {
       const phoneToCheck = value;
       phoneTimeoutRef.current = setTimeout(async () => {
         try {
-          const exists = await checkPhone(phoneToCheck);
+          const { exists } = await checkPhone(phoneToCheck);
 
           if (exists) {
             setPhoneExists(true);

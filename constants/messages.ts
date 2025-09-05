@@ -25,6 +25,7 @@ export const SUCCESS_MESSAGES = {
   REGISTER_SUCCESS: 'Registration Successful! Welcome to the community!',
   EDIT_PROFILE_SUCCESS: 'Profile updated successfully!',
   UPDATE_CART_QUANTITY: 'Cart quantity updated successfully.',
+  CHANGE_PASSWORD_SUCCESS: 'User change password successfully.',
 };
 
 export const SERVER_ERROR_MESSAGES: Record<number, string> = {

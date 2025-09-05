@@ -4,4 +4,5 @@ export const ENDPOINTS = {
   REGISTER: '/register',
   EXISTS_PHONE: '/exists/phone',
   CARDS: '/cards',
+  RESET_PASSWORD: '/reset-password',
 };

@@ -43,8 +43,8 @@ exports[`ConfirmForm matches snapshot when loading 1`] = `
           [
             {
               "color": "#979797",
+              "fontFamily": "Poppins-SemiBold",
               "fontSize": 12,
-              "fontWeight": 600,
             },
             {
               "color": "#979797",
@@ -123,8 +123,8 @@ exports[`ConfirmForm matches snapshot when loading 1`] = `
           [
             {
               "color": "#979797",
+              "fontFamily": "Poppins-SemiBold",
               "fontSize": 12,
-              "fontWeight": 600,
             },
             {
               "color": "#979797",
@@ -203,8 +203,8 @@ exports[`ConfirmForm matches snapshot when loading 1`] = `
           [
             {
               "color": "#979797",
+              "fontFamily": "Poppins-SemiBold",
               "fontSize": 12,
-              "fontWeight": 600,
             },
             {
               "color": "#979797",
@@ -283,8 +283,8 @@ exports[`ConfirmForm matches snapshot when loading 1`] = `
           [
             {
               "color": "#979797",
+              "fontFamily": "Poppins-SemiBold",
               "fontSize": 12,
-              "fontWeight": 600,
             },
             {
               "color": "#979797",
@@ -363,8 +363,8 @@ exports[`ConfirmForm matches snapshot when loading 1`] = `
           [
             {
               "color": "#979797",
+              "fontFamily": "Poppins-SemiBold",
               "fontSize": 12,
-              "fontWeight": 600,
             },
             {
               "color": "#979797",
@@ -443,8 +443,8 @@ exports[`ConfirmForm matches snapshot when loading 1`] = `
           [
             {
               "color": "#979797",
+              "fontFamily": "Poppins-SemiBold",
               "fontSize": 12,
-              "fontWeight": 600,
             },
             {
               "color": "#979797",
@@ -775,8 +775,8 @@ exports[`ConfirmForm matches snapshot with default props 1`] = `
           [
             {
               "color": "#979797",
+              "fontFamily": "Poppins-SemiBold",
               "fontSize": 12,
-              "fontWeight": 600,
             },
             {
               "color": "#979797",
@@ -855,8 +855,8 @@ exports[`ConfirmForm matches snapshot with default props 1`] = `
           [
             {
               "color": "#979797",
+              "fontFamily": "Poppins-SemiBold",
               "fontSize": 12,
-              "fontWeight": 600,
             },
             {
               "color": "#979797",
@@ -935,8 +935,8 @@ exports[`ConfirmForm matches snapshot with default props 1`] = `
           [
             {
               "color": "#979797",
+              "fontFamily": "Poppins-SemiBold",
               "fontSize": 12,
-              "fontWeight": 600,
             },
             {
               "color": "#979797",
@@ -1015,8 +1015,8 @@ exports[`ConfirmForm matches snapshot with default props 1`] = `
           [
             {
               "color": "#979797",
+              "fontFamily": "Poppins-SemiBold",
               "fontSize": 12,
-              "fontWeight": 600,
             },
             {
               "color": "#979797",
@@ -1095,8 +1095,8 @@ exports[`ConfirmForm matches snapshot with default props 1`] = `
           [
             {
               "color": "#979797",
+              "fontFamily": "Poppins-SemiBold",
               "fontSize": 12,
-              "fontWeight": 600,
             },
             {
               "color": "#979797",
@@ -1175,8 +1175,8 @@ exports[`ConfirmForm matches snapshot with default props 1`] = `
           [
             {
               "color": "#979797",
+              "fontFamily": "Poppins-SemiBold",
               "fontSize": 12,
-              "fontWeight": 600,
             },
             {
               "color": "#979797",

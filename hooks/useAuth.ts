@@ -6,7 +6,12 @@ import { getAuth, signInWithPhoneNumber } from '@react-native-firebase/auth';
 import { ENDPOINTS, ERROR_MESSAGES } from '@/constants';
 
 // Interfaces
-import { AuthResponse, SignInPayload, SignUpPayload } from '@/interfaces';
+import {
+  AuthResponse,
+  SignInPayload,
+  SignUpPayload,
+  TUser,
+} from '@/interfaces';
 
 // Services
 import { get, post } from '@/services/http-request';
@@ -64,20 +69,25 @@ export const useCheckPhoneExists = () => {
   const [isLoading, setIsLoading] = useState(false);
 
   const checkPhone = useCallback(async (phone: string) => {
-    if (!phone) {
-      return false;
-    }
+    if (!phone)
+      return {
+        exists: false,
+        user: null,
+      };
 
     try {
       setIsLoading(true);
 
-      const data = await get<{ exists: boolean }>(
+      const data = await get<{ exists: boolean; user: TUser }>(
         `${ENDPOINTS.EXISTS_PHONE}/${phone}`,
       );
 
-      return data.exists;
+      return data;
     } catch (_) {
-      return false;
+      return {
+        exists: false,
+        user: null,
+      };
     } finally {
       setIsLoading(false);
     }
@@ -137,4 +147,23 @@ export const useFirebasePhoneAuth = () => {
   }, []);
 
   return { sendOtp, confirmOtp, sending, isLoading, error };
+};
+
+export const useChangePassword = () => {
+  return useMutation({
+    mutationFn: async ({
+      password,
+      userId,
+    }: {
+      password: string;
+      userId: string;
+    }) => {
+      if (!password) return;
+
+      return await post(ENDPOINTS.RESET_PASSWORD, {
+        id: userId,
+        password,
+      });
+    },
+  });
 };
