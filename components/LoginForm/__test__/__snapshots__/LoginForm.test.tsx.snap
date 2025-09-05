@@ -396,12 +396,11 @@ exports[`LoginForm should match snapshot when loading 1`] = `
         {
           "alignItems": "center",
           "backgroundColor": "#3629B7",
-          "borderRadius": 20,
+          "borderRadius": 16,
           "justifyContent": "center",
           "marginBottom": 32,
           "minHeight": 44,
           "opacity": 0.5,
-          "paddingVertical": 18,
           "width": "100%",
         }
       }
@@ -517,7 +516,6 @@ exports[`LoginForm should match snapshot when loading 1`] = `
     <View
       style={
         {
-          "alignItems": "center",
           "flexDirection": "row",
           "justifyContent": "center",
           "marginBottom": 20,
@@ -937,12 +935,11 @@ exports[`LoginForm should match snapshot with default props 1`] = `
         {
           "alignItems": "center",
           "backgroundColor": "#3629B7",
-          "borderRadius": 20,
+          "borderRadius": 16,
           "justifyContent": "center",
           "marginBottom": 32,
           "minHeight": 44,
           "opacity": 0.5,
-          "paddingVertical": 18,
           "width": "100%",
         }
       }
@@ -1084,7 +1081,6 @@ exports[`LoginForm should match snapshot with default props 1`] = `
     <View
       style={
         {
-          "alignItems": "center",
           "flexDirection": "row",
           "justifyContent": "center",
           "marginBottom": 20,
