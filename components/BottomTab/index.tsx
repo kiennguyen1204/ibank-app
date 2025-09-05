@@ -28,6 +28,7 @@ const BottomTabCustom = ({
         const isFocused = state.index === index;
 
         if (route.name === 'transfer') return null;
+        if (route.name === 'confirm-transfer') return null;
 
         const onPress = () => {
           const event = navigation.emit({

@@ -46,6 +46,7 @@ describe('TransferForm', () => {
     const cardInput = screen.getByPlaceholderText('Card number');
     const amountInput = screen.getByPlaceholderText('$0.00');
     const confirmButton = screen.getByLabelText('Confirm');
+    const contentInput = screen.getByPlaceholderText('Content');
 
     // Fill inputs
     await act(async () => {
@@ -58,6 +59,8 @@ describe('TransferForm', () => {
       // amount input in the component strips non-numeric and stores numeric string
       fireEvent.changeText(amountInput, '100');
       fireEvent(amountInput, 'blur');
+      fireEvent.changeText(contentInput, 'content text');
+      fireEvent(contentInput, 'blur');
     });
 
     // Now press confirm
@@ -73,6 +76,6 @@ describe('TransferForm', () => {
     expect(submitted.name).toBe('John Doe');
     expect(submitted.cardNumber).toBe('4111111111111111');
     expect(submitted.amount).toBe('100');
-    expect(submitted.content).toBe('');
+    expect(submitted.content).toBe('content text');
   });
 });

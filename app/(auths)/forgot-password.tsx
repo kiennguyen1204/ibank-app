@@ -72,7 +72,7 @@ const ForgotPasswordScreen = () => {
     } else {
       Toast.show({
         type: 'error',
-        text1: ERROR_MESSAGES.EXIST_PHONE_NUMBER,
+        text1: ERROR_MESSAGES.EXISTS_PHONE,
       });
     }
   };
