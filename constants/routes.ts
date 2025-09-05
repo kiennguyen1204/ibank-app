@@ -6,4 +6,5 @@ export const ROUTES = {
   FORGOT_PASSWORD: '/(auths)/forgot-password',
   FORGOT_PASSWORD_OTP: '/(auths)/forgot-password-otp',
   TRANSFER: '/(tabs)/transfer',
+  CONFIRM_TRANSFER: '/(tabs)/confirm-transfer',
 } as const;

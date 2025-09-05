@@ -27,6 +27,9 @@ import {
   TextCustom,
 } from '@/components';
 
+// Constants
+import { ROUTES } from '@/constants';
+
 const TransferScreen = () => {
   const { user, userId } = useAuthStore();
   const { data: userCards } = useGetCardsByUserId(userId);
@@ -53,7 +56,10 @@ const TransferScreen = () => {
   }, [userCards, user?.id, user?.name]);
 
   const formattedCardNumber = formatCardNumber(userCardData.cardNumber);
-  const handleSubmit = () => {};
+  const handleSubmit = () => {
+    router.push(ROUTES.CONFIRM_TRANSFER);
+  };
+
   const handleBack = () => router.back();
 
   return (

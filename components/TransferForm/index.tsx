@@ -6,7 +6,8 @@ import { useForm, Controller } from 'react-hook-form';
 import { styles } from './styles';
 
 // Components
-import { Button, Input } from '@/components';
+import Input from '@/components/Input';
+import Button from '@/components/Button';
 
 interface TransferPayload {
   name: string;
@@ -20,7 +21,7 @@ interface TransferFormProps {
   isLoading?: boolean;
 }
 
-const REQUIRE_FIELDS = ['name', 'cardNumber', 'amount'];
+const REQUIRE_FIELDS = ['name', 'cardNumber', 'amount', 'content'];
 
 const TRANSFER_VALIDATION = {
   name: { required: 'Name is required' },
@@ -32,7 +33,9 @@ const TRANSFER_VALIDATION = {
     required: 'Amount is required',
     pattern: { value: /^\d+(?:\.\d{1,2})?$/, message: 'Invalid amount' },
   },
-  content: {},
+  content: {
+    required: 'Content is required',
+  },
 };
 
 const TransferForm = ({ onSubmit, isLoading }: TransferFormProps) => {

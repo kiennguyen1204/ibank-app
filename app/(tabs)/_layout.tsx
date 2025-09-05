@@ -40,6 +40,12 @@ const TabLayout = () => {
           tabBarButton: () => null,
         }}
       />
+      <Tabs.Screen
+        name="confirm-transfer"
+        options={{
+          tabBarButton: () => null,
+        }}
+      />
     </Tabs>
   );
 };

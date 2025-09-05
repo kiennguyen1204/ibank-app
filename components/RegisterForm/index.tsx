@@ -1,5 +1,5 @@
 import { Link, router } from 'expo-router';
-import { useRef, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { View, Image } from 'react-native';
 import CheckBox from 'expo-checkbox';
 import { useForm, Controller } from 'react-hook-form';
@@ -24,6 +24,9 @@ import { styles } from './styles';
 
 // Utils
 import { formatVNPhoneDisplay } from '@/utils';
+
+// Hooks
+import { useCheckPhoneExists } from '@/hooks';
 
 interface RegisterPayload {
   email: string;
@@ -69,11 +72,13 @@ const SIGN_UP_VALIDATION_RULES = {
 
 const RegisterForm = ({ onSubmit, isLoading }: RegisterFormProps) => {
   const [passwordVisible, setPasswordVisible] = useState<boolean>(false);
+  const [phoneExists, setPhoneExists] = useState<boolean>(false);
 
   const {
     control,
     handleSubmit,
     clearErrors,
+    setError,
     formState: { dirtyFields, errors },
   } = useForm<RegisterPayload>({
     mode: 'onBlur',
@@ -87,19 +92,65 @@ const RegisterForm = ({ onSubmit, isLoading }: RegisterFormProps) => {
     },
   });
 
+  const phoneTimeoutRef = useRef<number | null>(null);
+
+  const { checkPhone } = useCheckPhoneExists();
+
+  const handlePhoneChange = useCallback(
+    async (value: string) => {
+      if (
+        !value ||
+        value.replace(/^\(\+84\)\s?/, '').replace(/\D/g, '').length < 10
+      ) {
+        return;
+      }
+
+      const phoneToCheck = value;
+      phoneTimeoutRef.current = setTimeout(async () => {
+        try {
+          const exists = await checkPhone(phoneToCheck);
+
+          if (exists) {
+            setPhoneExists(true);
+            setError(
+              'phone',
+              {
+                type: 'manual',
+                message: ERROR_MESSAGES.EXISTS_PHONE,
+              },
+              { shouldFocus: false },
+            );
+          } else {
+            setPhoneExists(false);
+            clearErrors('phone');
+          }
+        } catch (error) {
+          console.error('Error checking phone:', error);
+        }
+      }, 500);
+    },
+    [checkPhone, setError, clearErrors],
+  );
+
   const handleTogglePassword = () => setPasswordVisible(!passwordVisible);
 
-  const handleOnChange = (fieldName: keyof RegisterPayload) =>
+  const handleOnChange = (fieldName: keyof RegisterPayload) => {
+    if (fieldName === 'phone' && phoneExists) {
+      return;
+    }
     clearErrors(fieldName);
+  };
 
   const dirtyItems = Object.keys(dirtyFields).filter(
     key => dirtyFields[key as keyof RegisterPayload],
   );
 
   const enableButton =
-    dirtyItems.length === REQUIRE_FIELDS.length && !Object.keys(errors).length;
+    dirtyItems.length === REQUIRE_FIELDS.length &&
+    !Object.keys(errors).length &&
+    !phoneExists;
 
-  const isDisableSubmit = !enableButton;
+  const isDisableSubmit = !enableButton || isLoading;
 
   const nameInputRef = useRef(null);
 
@@ -202,8 +253,14 @@ const RegisterForm = ({ onSubmit, isLoading }: RegisterFormProps) => {
                 <Input
                   {...rest}
                   onChangeText={(v: string) => {
-                    handleOnChange('phone');
-                    onChange(formatVNPhoneDisplay(v));
+                    const formattedValue = formatVNPhoneDisplay(v);
+                    onChange(formattedValue);
+                    handlePhoneChange(formattedValue);
+                  }}
+                  onBlur={() => {
+                    if (!phoneExists) {
+                      rest.onBlur?.();
+                    }
                   }}
                   label="Phone number"
                   maxLength={MAX_PHONE_NUMBER}
