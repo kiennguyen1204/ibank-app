@@ -1,7 +1,7 @@
 import { StyleSheet } from 'react-native';
 
 // Themes
-import { colors, fontSizes } from '@/themes';
+import { colors, fontFamilies, fontSizes } from '@/themes';
 
 export const styles = StyleSheet.create({
   container: {
@@ -28,14 +28,14 @@ export const styles = StyleSheet.create({
 
   description: {
     fontSize: 14,
-    fontWeight: 600,
     color: colors.text.description,
     marginTop: 24,
+    fontFamily: fontFamilies.medium,
   },
 
   phoneNumber: {
     color: colors.primary,
     fontSize: 14,
-    fontWeight: 600,
+    fontFamily: fontFamilies.semiBold,
   },
 });

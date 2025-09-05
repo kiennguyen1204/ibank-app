@@ -71,10 +71,6 @@ export const styles = StyleSheet.create({
   },
   signInBtn: {
     backgroundColor: colors.primary,
-    borderRadius: 20,
-    paddingVertical: 18,
-    alignItems: 'center',
-    width: '100%',
     marginBottom: 32,
   },
   signInText: {
@@ -88,7 +84,6 @@ export const styles = StyleSheet.create({
   },
   signupContainer: {
     flexDirection: 'row',
-    alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 20,
   },

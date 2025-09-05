@@ -13,6 +13,9 @@ import { formatVNPhoneDisplay } from '@/utils';
 // Hooks
 import { useCheckPhoneExists } from '@/hooks';
 
+// Themes
+import { colors } from '@/themes';
+
 // Components
 import {
   SubHeader,
@@ -68,7 +71,10 @@ const ForgotPasswordScreen = () => {
     const isExistsPhone = await checkPhone(phone);
 
     if (isExistsPhone) {
-      router.push(ROUTES.FORGOT_PASSWORD_OTP);
+      router.push({
+        pathname: ROUTES.FORGOT_PASSWORD_OTP,
+        params: { phone },
+      });
     } else {
       Toast.show({
         type: 'error',
@@ -92,7 +98,7 @@ const ForgotPasswordScreen = () => {
       <View style={styles.container}>
         <SubHeader title="Forgot password" onBackPress={goBack} />
 
-        <View>
+        <View style={styles.formWrapper}>
           <Controller
             name="phone"
             control={control}
@@ -140,8 +146,16 @@ export default ForgotPasswordScreen;
 export const styles = StyleSheet.create({
   container: {
     paddingHorizontal: 24,
-    marginTop: 40,
+    paddingTop: 40,
+    backgroundColor: colors.background.changePassword,
     flex: 1,
+  },
+
+  formWrapper: {
+    padding: 16,
+    backgroundColor: colors.light,
+    borderRadius: 15,
+    marginTop: 24,
   },
 
   text: {

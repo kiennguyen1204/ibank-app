@@ -22,3 +22,8 @@ export const getErrorMessageFromApi = (error: unknown): string => {
 
   return message;
 };
+
+export const cleanFirebaseError = (rawMessage: string): string => {
+  const match = rawMessage.match(/\] (.*)/);
+  return match ? match[1] : rawMessage;
+};
