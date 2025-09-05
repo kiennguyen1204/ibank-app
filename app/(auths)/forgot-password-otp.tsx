@@ -1,5 +1,5 @@
 import { View } from 'react-native';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useLocalSearchParams, useRouter, useSegments } from 'expo-router';
 import { StyleSheet } from 'react-native';
 
@@ -26,7 +26,8 @@ const ForgotPasswordScreen = () => {
   const segments = useSegments();
   const { phone } = useLocalSearchParams<{ phone: string }>();
 
-  const { confirmOtp, sending, isLoading, error } = useFirebasePhoneAuth();
+  const { confirmOtp, sending, sendOtp, isLoading, error } =
+    useFirebasePhoneAuth();
 
   const [code, setCode] = useState<string>('');
 
@@ -34,6 +35,12 @@ const ForgotPasswordScreen = () => {
     if (segments.length > 1) router.back();
     else router.replace(ROUTES.LOGIN);
   };
+
+  useEffect(() => {
+    if (phone) {
+      sendOtp(phone);
+    }
+  }, [phone]);
 
   const handleSubmit = async () => {
     if (!code || code.length < OTP_NUMBER) return;

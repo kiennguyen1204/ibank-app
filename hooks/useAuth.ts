@@ -15,7 +15,7 @@ import { get, post } from '@/services/http-request';
 import { useAuthStore } from '@/stores';
 
 // Utils
-import { toE164FromVN } from '@/utils';
+import { cleanFirebaseError, toE164FromVN } from '@/utils';
 
 export const useAuthSignIn = () => {
   const [setAuthenticated, setAccessToken, setAuth] = useAuthStore(state => [
@@ -106,6 +106,7 @@ export const useFirebasePhoneAuth = () => {
       return true;
     } catch (e: any) {
       setError(e?.message);
+
       return false;
     } finally {
       setSending(false);
@@ -125,7 +126,9 @@ export const useFirebasePhoneAuth = () => {
 
       return true;
     } catch (e: any) {
-      setError(e?.message);
+      const rawMessage = e?.message || '';
+      const cleanMessage = cleanFirebaseError(rawMessage);
+      setError(cleanMessage);
 
       return false;
     } finally {
