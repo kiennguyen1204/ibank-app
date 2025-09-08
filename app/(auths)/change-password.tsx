@@ -76,6 +76,8 @@ const ChangePasswordScreen = () => {
       type: 'success',
       text1: SUCCESS_MESSAGES.CHANGE_PASSWORD_SUCCESS,
     });
+
+    router.replace(ROUTES.CHANGE_PASSWORD_SUCCESS);
   };
 
   const handleChangePasswordError = (error: string) => {
