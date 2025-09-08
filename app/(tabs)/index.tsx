@@ -74,6 +74,13 @@ const HomeScreen = () => {
           if (i.key === 'transfer') {
             router.push(ROUTES.TRANSFER);
           }
+
+          if (i.key === 'transaction') {
+            router.push(ROUTES.TRANSACTION_REPORT);
+          }
+          if (i.key === 'account') {
+            router.push(ROUTES.ACCOUNT_AND_CARD);
+          }
         },
       })),
     [],
@@ -85,7 +92,11 @@ const HomeScreen = () => {
         case LIST_ITEM_TYPES.VIRTUAL_CARD:
           return (
             <View style={styles.cardWrapper}>
-              <VirtualCard data={userCardData} />
+              <TouchableOpacity
+                activeOpacity={0.9}
+                onPress={() => router.push(ROUTES.ACCOUNT_AND_CARD)}>
+                <VirtualCard data={userCardData} />
+              </TouchableOpacity>
             </View>
           );
         case LIST_ITEM_TYPES.CARD_LIST:

@@ -9,10 +9,6 @@ interface TransactionListProps {
 }
 
 const TransactionList: React.FC<TransactionListProps> = ({ data }) => {
-  const Separator = () => (
-    <View testID="transaction-separator" style={styles.separator} />
-  );
-
   const renderItem = ({ item }: { item: TransactionItemProps }) => (
     <TransactionItem {...item} />
   );
@@ -23,9 +19,9 @@ const TransactionList: React.FC<TransactionListProps> = ({ data }) => {
         data={data}
         keyExtractor={(item, index) => (item.id ? item.id : index.toString())}
         renderItem={renderItem}
-        ItemSeparatorComponent={Separator}
         estimatedItemSize={200}
         showsVerticalScrollIndicator={false}
+        contentContainerStyle={styles.content}
       />
     </View>
   );

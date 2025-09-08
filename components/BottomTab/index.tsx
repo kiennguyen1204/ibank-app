@@ -34,6 +34,9 @@ const BottomTabCustom = ({
         if (route.name === 'change-password') return null;
         if (route.name === 'change-biometric') return null;
         if (route.name === 'change-push-notification') return null;
+        if (route.name === 'transaction-report') return null;
+        if (route.name === 'account-and-card') return null;
+        if (route.name === 'cards/[id]') return null;
 
         const onPress = () => {
           const event = navigation.emit({

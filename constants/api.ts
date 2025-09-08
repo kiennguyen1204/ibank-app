@@ -5,4 +5,5 @@ export const ENDPOINTS = {
   EXISTS_PHONE: '/exists/phone',
   CARDS: '/cards',
   RESET_PASSWORD: '/reset-password',
+  TRANSACTIONS: '/transactions',
 };

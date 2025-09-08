@@ -15,6 +15,7 @@ export const ERROR_MESSAGES = {
   EXISTS_PHONE: 'Phone number already exists. Please use a different one.',
   INVALID_OTP: 'OTP must be 4-6 digits.',
   OTP_NOT_FOUND: 'OTP session not found. Please request a new code.',
+  NO_CARD_FOUND: 'No card found. Please add a card to continue.',
 };
 
 export const SUCCESS_MESSAGES = {

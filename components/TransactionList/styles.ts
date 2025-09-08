@@ -1,16 +1,20 @@
-import { SCREEN_HEIGHT, SCREEN_WIDTH } from '@/constants';
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
   listContainer: {
-    padding: 8,
+    paddingHorizontal: 8,
+    paddingTop: 8,
+    paddingBottom: 8,
+    paddingRight: 18,
     borderRadius: 16,
-    height: SCREEN_HEIGHT,
-    width: SCREEN_WIDTH,
+    flex: 1,
   },
   separator: {
     height: 1,
     backgroundColor: '#eee',
     marginVertical: 2,
+  },
+  content: {
+    paddingRight: 10,
   },
 });
