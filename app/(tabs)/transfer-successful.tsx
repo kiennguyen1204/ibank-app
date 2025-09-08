@@ -7,7 +7,10 @@ import Button from '@/components/Button';
 import TextCustom from '@/components/Text';
 
 // Themes
-import { colors, images } from '@/themes';
+import { colors } from '@/themes';
+
+// Constants
+import { IMAGES } from '@/constants';
 
 const TransferSuccessful = () => {
   const handleConfirm = () => {
@@ -22,7 +25,7 @@ const TransferSuccessful = () => {
         <View style={styles.midWrap}>
           <View style={styles.imageWrap}>
             <Image
-              source={images.illustration_successful}
+              source={IMAGES.ILLUSTRATION_SUCCESSFUL}
               style={styles.image}
               contentFit="contain"
             />

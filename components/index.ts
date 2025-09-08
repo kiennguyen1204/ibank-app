@@ -4,6 +4,7 @@ export { default as TextCustom } from './Text';
 export { default as Input } from './Input';
 export { default as CardList } from './CardList';
 export { default as CardItem } from './CardItem';
+export { default as Image } from './Image';
 export { default as Skeleton } from './Skeleton';
 export { default as Avatar } from './Avatar';
 export { default as FingerprintIcon } from './icons/FingerprintIcon';
