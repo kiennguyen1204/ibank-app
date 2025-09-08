@@ -11,6 +11,7 @@ export const colors = {
   skeleton: '#ADADAD',
 
   error: '#C82424',
+  divider: '#f0f0f0',
 
   background: {
     primary: '#FD6E87',

@@ -32,7 +32,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     },
     edgeToEdgeEnabled: true,
     package: 'com.ibank.app',
-
+    googleServicesFile: './google-services.json',
     runtimeVersion: '1.0.0',
     permissions: [
       'android.permission.CAMERA',
@@ -98,6 +98,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     eas: {
       projectId: '2a4383e5-a617-46a0-b3e3-e25c1a5542c6',
     },
+    // buildDate is injected at config evaluation time so the app can show "Date of manufacture"
+    buildDate: new Date().toISOString(),
     apiUrl: process.env.EXPO_PUBLIC_API_URL,
   },
 });
