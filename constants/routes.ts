@@ -13,4 +13,7 @@ export const ROUTES = {
   SETTING: '/(tabs)/setting',
   CHANGE_BIOMETRIC: '/(tabs)/change-biometric',
   CHANGE_PUSH_NOTIFICATION: '/(tabs)/change-push-notification',
+  TRANSACTION_REPORT: '/(tabs)/transaction-report',
+  ACCOUNT_AND_CARD: '/(tabs)/account-and-card',
+  CARDS: '/(tabs)/cards',
 } as const;

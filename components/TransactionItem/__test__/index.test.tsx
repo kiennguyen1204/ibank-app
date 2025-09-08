@@ -5,15 +5,14 @@ import TransactionItem, { TransactionItemProps } from '../index';
 describe('TransactionItem', () => {
   const defaultProps: TransactionItemProps = {
     id: '1',
-    icon: 'wallet',
     title: 'Salary',
-    status: 'Completed',
+    status: 'Successfully',
     amount: 5000,
-    color: '#E0E0E0',
-    type: 'income',
+    note: 'Monthly salary',
+    date: '2025-09-08T05:34:56.123Z',
   };
 
-  it('renders correctly with image and store name', () => {
+  it('renders correctly with transaction data', () => {
     const container = render(<TransactionItem {...defaultProps} />);
     expect(container).toMatchSnapshot();
   });

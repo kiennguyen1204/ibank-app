@@ -19,4 +19,5 @@ export { default as LayoutScreen } from './LayoutScreen';
 export { default as RegisterForm } from './RegisterForm';
 export { default as TransferForm } from './TransferForm';
 export { default as ConfirmForm } from './ConfirmForm';
+export { default as GroupedTransactionList } from './GroupedTransactionList';
 export * from './icons';

@@ -10,12 +10,11 @@ type Story = StoryObj<typeof TransactionItem>;
 
 const defaultProps: TransactionItemProps = {
   id: '1',
-  icon: 'wallet',
-  title: 'Salary',
-  status: 'Completed',
+  title: 'Salary Payment',
+  status: 'Successfully',
   amount: 5000,
-  color: '#E0E0E0',
-  type: 'income',
+  note: 'Monthly salary',
+  date: '2025-09-08T05:34:56.123Z',
 };
 
 export const Income: Story = {
@@ -25,13 +24,17 @@ export const Income: Story = {
 export const Expense: Story = {
   args: {
     ...defaultProps,
-    type: 'expense',
-    title: 'Shopping',
-    amount: 1200,
-    color: '#FFEBEE',
+    title: 'Shopping Expense',
+    amount: -1200,
+    note: 'Grocery shopping',
   },
 };
 
-export const Pending: Story = {
-  args: { ...defaultProps, status: 'Pending', title: 'Transfer', amount: 300 },
+export const Transfer: Story = {
+  args: {
+    ...defaultProps,
+    title: 'Transfer Payment',
+    amount: -300,
+    note: 'Transfer to John',
+  },
 };

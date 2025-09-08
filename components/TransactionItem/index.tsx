@@ -1,49 +1,94 @@
-import { View, Image } from 'react-native';
-import TextCustom from '../Text';
+import { View } from 'react-native';
 
+// Components
+import TextCustom from '../Text';
+import { IncomeIcon, ExpenseIcon } from '../icons';
+
+// Styles
 import { styles } from './styles';
+
+// Themes
+import { colors } from '@/themes';
 
 export type TransactionType = 'income' | 'expense';
 
 export interface TransactionItemProps {
   id: string;
-  icon: string;
-  title: string;
-  status: string;
+  title?: string;
+  type?: string;
+  status?: string;
   amount: number;
-  color: string;
-  type: TransactionType;
+  note?: string;
+  date: string;
 }
 
 const TransactionItem = ({
   id,
-  icon,
   title,
+  type,
   status,
   amount,
-  color,
-  type,
+  note,
+  date,
 }: TransactionItemProps) => {
-  const amountColor = type === 'income' ? '#3F51B5' : '#FF3366';
-  const amountSign = type === 'income' ? '+' : '-';
+  const isIncome = amount > 0;
+
+  const amountColor = isIncome ? colors.primary : colors.notificationNumber;
+  const iconColor = colors.light;
+  const iconBackgroundColor = isIncome
+    ? colors.primary
+    : colors.notificationNumber;
+
+  const formattedAmount = Math.abs(amount);
+  const amountSign = isIncome ? '+' : '-';
+
+  const capitalizeFirstLetter = (str: string): string => {
+    return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
+  };
+
+  const displayTitle = (() => {
+    if (isIncome) {
+      if (type && note) {
+        return `${capitalizeFirstLetter(type)}: ${note}`;
+      } else if (type) {
+        return capitalizeFirstLetter(type);
+      } else if (note) {
+        return note;
+      } else {
+        return 'Income Received';
+      }
+    }
+    if (type && note) {
+      return `${capitalizeFirstLetter(type)}: ${note}`;
+    } else if (type) {
+      return capitalizeFirstLetter(type);
+    }
+    return 'Transfer';
+  })();
 
   return (
     <View style={styles.container}>
       <View
-        style={[styles.iconContainer, { backgroundColor: color }]}
+        style={[styles.iconContainer, { backgroundColor: iconBackgroundColor }]}
         testID="icon-container">
-        <Image source={{ uri: icon }} style={styles.icon} />
+        {isIncome ? (
+          <IncomeIcon width={20} height={20} color={iconColor} />
+        ) : (
+          <ExpenseIcon width={20} height={20} color={iconColor} />
+        )}
       </View>
       <View style={styles.infoContainer}>
         <TextCustom size="base" fontFamily="semiBold" style={styles.title}>
-          {title}
+          {displayTitle}
         </TextCustom>
-        <TextCustom fontFamily="semiBold" size="xs" style={styles.status}>
-          {status}
-        </TextCustom>
+        {status && (
+          <TextCustom fontFamily="semiBold" size="xs" style={styles.status}>
+            {status}
+          </TextCustom>
+        )}
       </View>
       <TextCustom size="base" style={[styles.amount, { color: amountColor }]}>
-        {amountSign}${amount}
+        {amountSign}${formattedAmount.toLocaleString()}
       </TextCustom>
     </View>
   );

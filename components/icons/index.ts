@@ -9,3 +9,5 @@ export { default as Show } from './Show';
 export { default as Hidden } from './Hide';
 export { default as CreditCardIcon } from './CreditCard';
 export { default as ChevronRightIcon } from './ChevronRight';
+export { default as IncomeIcon } from './Income';
+export { default as ExpenseIcon } from './Expense';

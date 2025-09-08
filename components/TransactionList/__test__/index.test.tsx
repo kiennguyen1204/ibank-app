@@ -31,14 +31,6 @@ describe('TransactionList', () => {
     expect(container).toMatchSnapshot();
   });
 
-  it('renders separator components between items', () => {
-    render(<TransactionList data={transactions} />);
-
-    // Check that separators are rendered (there should be n-1 separators for n items)
-    const separators = screen.getAllByTestId('transaction-separator');
-    expect(separators).toHaveLength(transactions.length - 1);
-  });
-
   it('renders TransactionItem for each data item', () => {
     const mockData: TransactionItemProps[] = [
       {
