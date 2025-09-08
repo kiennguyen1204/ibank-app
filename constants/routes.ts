@@ -8,4 +8,8 @@ export const ROUTES = {
   FORGOT_PASSWORD_OTP: '/(auths)/forgot-password-otp',
   TRANSFER: '/(tabs)/transfer',
   CONFIRM_TRANSFER: '/(tabs)/confirm-transfer',
+  APP_INFO: '/(tabs)/app-information',
+  SETTING: '/(tabs)/setting',
+  CHANGE_BIOMETRIC: '/(tabs)/change-biometric',
+  CHANGE_PUSH_NOTIFICATION: '/(tabs)/change-push-notification',
 } as const;

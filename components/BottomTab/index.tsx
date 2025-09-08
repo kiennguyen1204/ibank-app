@@ -29,6 +29,11 @@ const BottomTabCustom = ({
 
         if (route.name === 'transfer') return null;
         if (route.name === 'confirm-transfer') return null;
+        if (route.name === 'transfer-successful') return null;
+        if (route.name === 'app-information') return null;
+        if (route.name === 'change-password') return null;
+        if (route.name === 'change-biometric') return null;
+        if (route.name === 'change-push-notification') return null;
 
         const onPress = () => {
           const event = navigation.emit({
