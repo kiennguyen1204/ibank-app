@@ -1,5 +1,5 @@
 import { View, StyleSheet } from 'react-native';
-import { router } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 
 // Components
 import { ConfirmForm, LayoutScreen, SubHeader } from '@/components';
@@ -7,7 +7,25 @@ import { ConfirmForm, LayoutScreen, SubHeader } from '@/components';
 // Themes
 import { colors } from '@/themes';
 
+type CardInfo = {
+  cardNumber: string;
+  amount: string;
+  content: string;
+  from: string;
+  name: string;
+};
+
 const ConfirmScreen = () => {
+  const router = useRouter();
+
+  const {
+    from = '',
+    cardNumber = '',
+    amount = 0,
+    content = '',
+    name = '',
+  } = useLocalSearchParams<CardInfo>();
+
   // handle confirm transfer
   const handleConfirm = () => {};
 
@@ -21,14 +39,20 @@ const ConfirmScreen = () => {
         <SubHeader title="Transfer" onBackPress={handleBack} />
       </View>
 
-      <ConfirmForm onConfirm={handleConfirm} />
+      <ConfirmForm
+        onConfirm={handleConfirm}
+        from={from}
+        cardNumber={cardNumber}
+        amount={amount.toString()}
+        content={content}
+        name={name}
+      />
     </LayoutScreen>
   );
 };
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: '#fdfdfe',
     padding: 16,
   },
 

@@ -80,6 +80,10 @@ const TransferForm = ({ onSubmit, isLoading, balance }: TransferFormProps) => {
     },
   };
 
+  const onConfirmTransfer = (data: TransferPayload) => {
+    onSubmit({ ...data, name: cardNameExist });
+  };
+
   const dirtyItems = useMemo(
     () =>
       Object.keys(dirtyFields).filter(
@@ -214,7 +218,7 @@ const TransferForm = ({ onSubmit, isLoading, balance }: TransferFormProps) => {
       <View style={styles.buttonSection}>
         <Button
           title="Confirm"
-          onPress={handleSubmit(onSubmit)}
+          onPress={handleSubmit(onConfirmTransfer)}
           disabled={isDisableSubmit}
           style={styles.confirmButton}
           isLoading={isLoading || isPending}

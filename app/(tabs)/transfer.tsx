@@ -22,25 +22,31 @@ import {
   TransferForm,
   TextCustom,
 } from '@/components';
+import { TransferPayload } from '@/components/TransferForm';
 
 // Constants
 import { ROUTES } from '@/constants';
-import { TransferPayload } from '@/components/TransferForm';
 
 const TransferScreen = () => {
   const { userId } = useAuthStore();
   const { data: card = [] } = useGetCardsByUserId(userId);
 
-  const { cardNumber = '', balance = 0 } = card[0];
+  const { cardNumber: account = '', balance = 0 } = card[0];
 
-  const formattedCardNumber = formatCardNumber(cardNumber);
+  const formattedCardNumber = formatCardNumber(account);
 
   const handleSubmit = (data: TransferPayload) => {
-    const { cardNumber, amount, content } = data;
+    const { cardNumber, amount, content, name } = data;
 
     router.push({
       pathname: ROUTES.CONFIRM_TRANSFER,
-      params: { cardNumber, amount, content },
+      params: {
+        cardNumber,
+        amount,
+        content,
+        name,
+        from: formattedCardNumber,
+      },
     });
   };
 
@@ -58,31 +64,26 @@ const TransferScreen = () => {
           value={formattedCardNumber}
           editable={false}
           label="Account"
-          inputStyle={styles.input}
-          labelStyle={styles.labelStyle}
+          isDisable
         />
-        <TextCustom
-          color={colors.primary}
-          size="sm"
-          fontFamily="semiBold"
-          style={styles.balance}>
+        <TextCustom size="xs" style={styles.balance}>
           Available balance: {balance}$
         </TextCustom>
       </View>
       <View style={styles.transactionTypeSection}>
         <TextCustom
           color={colors.text.label}
-          size="sm"
+          size="xs"
           fontFamily="semiBold"
           style={styles.sectionTitle}>
           Type transaction
         </TextCustom>
         <View style={styles.transferTypeCard}>
-          <CreditCardIcon width={28} height={28} />
+          <CreditCardIcon />
           <TextCustom
             color={colors.light}
             fontFamily="semiBold"
-            size="sm"
+            size="xs"
             style={styles.cardText}>
             Transfer via{'\n'}card number
           </TextCustom>
@@ -95,41 +96,51 @@ const TransferScreen = () => {
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: '#fdfdfe',
     padding: 16,
   },
+
   accountSection: {
     marginBottom: 24,
   },
+
   headerSection: {
     paddingTop: 50,
     paddingBottom: 20,
   },
+
   input: {
     fontFamily: fontFamilies.medium,
     color: colors.text.label,
   },
+
   labelStyle: {
     fontSize: 16,
   },
+
   balance: {
     paddingTop: 8,
     marginLeft: 4,
+    color: colors.primary,
+    fontFamily: fontFamilies.semiBold,
   },
+
   transactionTypeSection: {
     marginBottom: 32,
   },
+
   sectionTitle: {
     marginBottom: 16,
   },
+
   transferTypeCard: {
     backgroundColor: colors.primary,
     borderRadius: 15,
-    padding: 20,
-    flexDirection: 'column',
-    alignItems: 'flex-start',
-    width: 150,
+    paddingLeft: 16,
+    paddingRight: 24,
+    paddingVertical: 16,
+    width: 120,
   },
+
   cardText: {
     marginTop: 10,
   },
