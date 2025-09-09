@@ -9,6 +9,7 @@ const transactions: TransactionItemProps[] = [
     amount: 1200,
     color: '#FF5A5F',
     type: 'income',
+    date: '2024-10-01',
   },
   {
     id: '2',
@@ -18,6 +19,7 @@ const transactions: TransactionItemProps[] = [
     amount: 480,
     color: '#2196F3',
     type: 'expense',
+    date: '2024-10-02',
   },
   {
     id: '3',
@@ -27,6 +29,7 @@ const transactions: TransactionItemProps[] = [
     amount: 500,
     color: '#FFB300',
     type: 'income',
+    date: '2024-10-03',
   },
   {
     id: '4',
@@ -36,6 +39,7 @@ const transactions: TransactionItemProps[] = [
     amount: 100,
     color: '#26C6DA',
     type: 'expense',
+    date: '2024-10-04',
   },
 ];
 

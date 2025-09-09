@@ -5,24 +5,40 @@ import Toast from 'react-native-toast-message';
 import { SignInPayload } from '@/interfaces';
 
 // Services
-import { ERROR_MESSAGES, ROUTES, SUCCESS_MESSAGES } from '@/constants';
+import {
+  ERROR_MESSAGES,
+  ROUTES,
+  SUCCESS_MESSAGES,
+  BIOMETRIC_MESSAGES,
+} from '@/constants';
+import { biometricAuthService } from '@/services/biometricAuth';
 
 // Components
 import { LoginForm, LayoutScreen } from '@/components';
 
 // Hooks
 import { useAuthSignIn } from '@/hooks/useAuth';
+import { useAuthStore } from '@/stores';
 
 const SignInScreen = () => {
   const { mutate: login, isPending } = useAuthSignIn();
 
   const handleSubmit = (values: SignInPayload) => {
     login(values, {
-      onSuccess: () => {
+      onSuccess: res => {
+        const { accessToken, user } = res || {};
+
         Toast.show({
           type: 'success',
           text1: SUCCESS_MESSAGES.LOGIN_SUCCESS,
         });
+
+        if (accessToken && user) {
+          biometricAuthService
+            .enableBiometric(accessToken, user.id, user)
+            .catch(console.error);
+        }
+
         router.replace(ROUTES.HOME);
       },
       onError: (error: Error) => {
@@ -35,9 +51,45 @@ const SignInScreen = () => {
     });
   };
 
+  const handleBiometricSuccess = async () => {
+    try {
+      const result = await biometricAuthService.getStoredUserData();
+
+      if (result.success && result.userToken && result.userId && result.user) {
+        const { setAccessToken } = useAuthStore.getState();
+        await setAccessToken(result.userToken, result.userId, result.user);
+
+        Toast.show({
+          type: 'success',
+          text1: SUCCESS_MESSAGES.LOGIN_SUCCESS,
+        });
+        router.replace(ROUTES.HOME);
+      } else {
+        Toast.show({
+          type: 'error',
+          text1: BIOMETRIC_MESSAGES.BIOMETRIC_AUTH_FAILED,
+          text2: result.error || BIOMETRIC_MESSAGES.AUTH_FAILED_MESSAGE,
+        });
+      }
+    } catch (error) {
+      Toast.show({
+        type: 'error',
+        text1: BIOMETRIC_MESSAGES.AUTH_ERROR_TITLE,
+        text2:
+          error instanceof Error
+            ? error.message
+            : BIOMETRIC_MESSAGES.UNKNOWN_ERROR,
+      });
+    }
+  };
+
   return (
     <LayoutScreen accessibilityLabel="Login screen">
-      <LoginForm onSubmit={handleSubmit} isLoading={isPending} />
+      <LoginForm
+        onSubmit={handleSubmit}
+        isLoading={isPending}
+        onBiometricSuccess={handleBiometricSuccess}
+      />
     </LayoutScreen>
   );
 };

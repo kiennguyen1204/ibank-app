@@ -41,6 +41,7 @@ describe('TransactionList', () => {
         amount: 100,
         color: '#FF5A5F',
         type: 'income',
+        date: '2024-10-01',
       },
       {
         id: '2',
@@ -50,6 +51,7 @@ describe('TransactionList', () => {
         amount: 200,
         color: '#2196F3',
         type: 'expense',
+        date: '2024-10-02',
       },
     ];
 

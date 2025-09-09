@@ -17,6 +17,9 @@ import { generateCardNumber } from '@/utils';
 // Hooks
 import { useAuthSignUp, useCreateCard } from '@/hooks';
 
+// Services
+import { biometricAuthService } from '@/services';
+
 const RegisterScreen = () => {
   const { mutateAsync: signUp, isPending } = useAuthSignUp();
   const { mutateAsync: createCard } = useCreateCard();
@@ -47,6 +50,18 @@ const RegisterScreen = () => {
         type: 'success',
         text1: SUCCESS_MESSAGES.REGISTER_SUCCESS,
       });
+
+      // Enable biometric for future logins if available
+      if (signUpResponse?.accessToken && signUpResponse?.user) {
+        biometricAuthService
+          .enableBiometric(
+            signUpResponse.accessToken,
+            signUpResponse.user.id,
+            signUpResponse.user,
+          )
+          .catch(console.error);
+      }
+
       router.replace(ROUTES.HOME);
     } catch (error) {
       const errorMessage =
