@@ -9,7 +9,7 @@ import { router } from 'expo-router';
 // Components
 import VirtualCard from '@/components/VirtualCard';
 import TextCustom from '@/components/Text';
-import { SubHeader, GroupedTransactionList } from '@/components';
+import { SubHeader, GroupedTransactionList, LayoutScreen } from '@/components';
 
 // Hooks
 import { useGetTransactions, useGetCardsByUserId } from '@/hooks';
@@ -38,19 +38,24 @@ const TransactionReportScreen: React.FC = () => {
   const groupedTransactions = groupTransactionsByDate(transactions);
 
   return (
-    <SafeAreaView style={styles.container}>
-      <SubHeader
-        title="Transaction Report"
-        onBackPress={handleBack}
-        style={styles.subHeader}
-        titleColor={colors.light}
-      />
-
-      {cardData && (
-        <View style={styles.cardStack}>
-          <VirtualCard data={cardData} />
-        </View>
-      )}
+    <LayoutScreen
+      accessibilityLabel="Transaction Report screen"
+      scrollable={false}>
+      <View style={styles.wrapperSubHeader}>
+        <SubHeader
+          title="Transaction Report"
+          onBackPress={handleBack}
+          style={styles.subHeader}
+          titleColor={colors.light}
+        />
+      </View>
+      <View style={styles.profileCard}>
+        {cardData && (
+          <View style={styles.cardStack}>
+            <VirtualCard data={cardData} />
+          </View>
+        )}
+      </View>
 
       <View style={styles.panel}>
         {isLoading ? (
@@ -73,16 +78,27 @@ const TransactionReportScreen: React.FC = () => {
           </>
         )}
       </View>
-    </SafeAreaView>
+    </LayoutScreen>
   );
 };
 
 const styles = StyleSheet.create({
+  wrapperSubHeader: {
+    backgroundColor: colors.primary,
+    paddingBottom: 40,
+    paddingTop: 28,
+  },
   subHeader: {
     paddingTop: 60,
     paddingHorizontal: 24,
-    paddingBottom: 20,
-    backgroundColor: colors.primary,
+    paddingBottom: 80,
+  },
+
+  profileCard: {
+    backgroundColor: colors.light,
+    borderRadius: 16,
+    alignItems: 'center',
+    marginTop: -15,
   },
 
   container: { flex: 1, backgroundColor: '#fdfdfe' },
@@ -95,14 +111,17 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
   },
   title: { flex: 1, textAlign: 'center', fontSize: 20 },
-  cardStack: { alignItems: 'center', marginTop: 12 },
+  cardStack: { alignItems: 'center', marginTop: -120 },
+
   panel: {
     flex: 1,
-    marginTop: 18,
-    borderTopLeftRadius: 20,
-    borderTopRightRadius: 20,
-    backgroundColor: '#fff',
+    backgroundColor: colors.light,
+    marginHorizontal: 12,
+    borderRadius: 16,
+    paddingVertical: 8,
+    paddingHorizontal: 8,
   },
+
   listHeader: { marginBottom: 8, marginLeft: 16 },
   loadingContainer: {
     flex: 1,
