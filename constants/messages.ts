@@ -16,6 +16,9 @@ export const ERROR_MESSAGES = {
   INVALID_OTP: 'OTP must be 4-6 digits.',
   OTP_NOT_FOUND: 'OTP session not found. Please request a new code.',
   NO_CARD_FOUND: 'No card found. Please add a card to continue.',
+  CARD_NUMBER_INVALID: 'Invalid card number.',
+  AMOUNT_TRANSFER_INVALID: 'Insufficient funds. Please enter a smaller amount.',
+  CARD_NUMBER_LIMIT: 'Card number must be exactly 16 digits',
 };
 
 export const SUCCESS_MESSAGES = {

@@ -64,14 +64,19 @@ exports[`OTPVerificationTrigger matches snapshot (stable via mocked primitives) 
             placeholder="Enter your phone"
             placeholderTextColor="#CACACA"
             style={
-              {
-                "alignItems": "center",
-                "color": "#343434",
-                "flex": 1,
-                "fontSize": 14,
-                "fontWeight": 500,
-                "paddingLeft": 12,
-              }
+              [
+                {
+                  "alignItems": "center",
+                  "color": "#343434",
+                  "flex": 1,
+                  "fontSize": 14,
+                  "fontWeight": 500,
+                  "paddingLeft": 12,
+                },
+                {
+                  "color": "#343434",
+                },
+              ]
             }
             testID="otp-input"
             textContentType="oneTimeCode"

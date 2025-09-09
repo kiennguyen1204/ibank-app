@@ -1,4 +1,3 @@
-import { useMemo } from 'react';
 import { router } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
@@ -14,9 +13,6 @@ import { formatCardNumber } from '@/utils';
 // Hooks
 import { useGetCardsByUserId } from '@/hooks';
 
-// Mocks
-import { CARD_TYPES } from '@/mocks';
-
 // Components
 import {
   CreditCardIcon,
@@ -29,35 +25,23 @@ import {
 
 // Constants
 import { ROUTES } from '@/constants';
+import { TransferPayload } from '@/components/TransferForm';
 
 const TransferScreen = () => {
-  const { user, userId } = useAuthStore();
-  const { data: userCards } = useGetCardsByUserId(userId);
+  const { userId } = useAuthStore();
+  const { data: card = [] } = useGetCardsByUserId(userId);
 
-  const userCardData = useMemo(() => {
-    const cardData = userCards?.[0];
-    if (cardData) {
-      return {
-        id: cardData.id,
-        name: cardData.name,
-        cardType: cardData.cardType,
-        cardNumber: cardData.cardNumber,
-        balance: cardData.balance,
-      };
-    }
+  const { cardNumber = '', balance = 0 } = card[0];
 
-    return {
-      id: user?.id ? parseInt(user.id) : 1,
-      name: user?.name || 'User',
-      cardType: CARD_TYPES.PREMIUM,
-      cardNumber: '0000000000000000',
-      balance: 0,
-    };
-  }, [userCards, user?.id, user?.name]);
+  const formattedCardNumber = formatCardNumber(cardNumber);
 
-  const formattedCardNumber = formatCardNumber(userCardData.cardNumber);
-  const handleSubmit = () => {
-    router.push(ROUTES.CONFIRM_TRANSFER);
+  const handleSubmit = (data: TransferPayload) => {
+    const { cardNumber, amount, content } = data;
+
+    router.push({
+      pathname: ROUTES.CONFIRM_TRANSFER,
+      params: { cardNumber, amount, content },
+    });
   };
 
   const handleBack = () => router.back();
@@ -82,7 +66,7 @@ const TransferScreen = () => {
           size="sm"
           fontFamily="semiBold"
           style={styles.balance}>
-          Available balance: {userCardData.balance}$
+          Available balance: {balance}$
         </TextCustom>
       </View>
       <View style={styles.transactionTypeSection}>
@@ -104,7 +88,7 @@ const TransferScreen = () => {
           </TextCustom>
         </View>
       </View>
-      <TransferForm onSubmit={handleSubmit} />
+      <TransferForm onSubmit={handleSubmit} balance={balance} />
     </LayoutScreen>
   );
 };

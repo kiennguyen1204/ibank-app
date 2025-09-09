@@ -30,3 +30,17 @@ export const useGetCardsByUserId = (
     enabled: enabled && !!userId,
   });
 };
+
+export const useGetCardByCardNumber = () => {
+  return useMutation({
+    mutationFn: async (cardNumber: string) => {
+      if (!cardNumber) return;
+
+      const data = await get<ICard[]>(
+        `${ENDPOINTS.CARDS}?cardNumber=${cardNumber}`,
+      );
+
+      return data[0];
+    },
+  });
+};

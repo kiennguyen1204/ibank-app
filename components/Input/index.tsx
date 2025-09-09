@@ -71,7 +71,10 @@ const Input = forwardRef<TextInput, InputProps>(
           )}
           <TextInput
             testID="text-input"
-            style={styles.input}
+            style={[
+              styles.input,
+              { color: isDisable ? colors.text.primary : colors.dark },
+            ]}
             editable={!isDisable}
             ref={ref}
             placeholderTextColor={colors.text.primary}

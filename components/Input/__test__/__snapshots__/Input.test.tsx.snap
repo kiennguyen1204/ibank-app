@@ -53,14 +53,19 @@ exports[`Input Component matches snapshot with a label 1`] = `
         editable={true}
         placeholderTextColor="#CACACA"
         style={
-          {
-            "alignItems": "center",
-            "color": "#343434",
-            "flex": 1,
-            "fontSize": 14,
-            "fontWeight": 500,
-            "paddingLeft": 12,
-          }
+          [
+            {
+              "alignItems": "center",
+              "color": "#343434",
+              "flex": 1,
+              "fontSize": 14,
+              "fontWeight": 500,
+              "paddingLeft": 12,
+            },
+            {
+              "color": "#343434",
+            },
+          ]
         }
         testID="text-input"
       />
@@ -103,14 +108,19 @@ exports[`Input Component matches snapshot with an error message 1`] = `
         editable={true}
         placeholderTextColor="#CACACA"
         style={
-          {
-            "alignItems": "center",
-            "color": "#343434",
-            "flex": 1,
-            "fontSize": 14,
-            "fontWeight": 500,
-            "paddingLeft": 12,
-          }
+          [
+            {
+              "alignItems": "center",
+              "color": "#343434",
+              "flex": 1,
+              "fontSize": 14,
+              "fontWeight": 500,
+              "paddingLeft": 12,
+            },
+            {
+              "color": "#343434",
+            },
+          ]
         }
         testID="text-input"
       />
@@ -161,14 +171,19 @@ exports[`Input Component matches snapshot with default props 1`] = `
       editable={true}
       placeholderTextColor="#CACACA"
       style={
-        {
-          "alignItems": "center",
-          "color": "#343434",
-          "flex": 1,
-          "fontSize": 14,
-          "fontWeight": 500,
-          "paddingLeft": 12,
-        }
+        [
+          {
+            "alignItems": "center",
+            "color": "#343434",
+            "flex": 1,
+            "fontSize": 14,
+            "fontWeight": 500,
+            "paddingLeft": 12,
+          },
+          {
+            "color": "#343434",
+          },
+        ]
       }
       testID="text-input"
     />

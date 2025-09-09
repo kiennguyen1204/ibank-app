@@ -51,88 +51,6 @@ exports[`TransferForm matches snapshot when loading 1`] = `
       }
       testID="input-label"
     >
-      Name
-    </Text>
-    <View
-      style={
-        [
-          {
-            "alignItems": "center",
-            "borderColor": "#CACACA",
-            "borderRadius": 16,
-            "borderWidth": 1,
-            "flexDirection": "row",
-            "justifyContent": "space-between",
-            "paddingRight": 14,
-          },
-          "",
-          undefined,
-        ]
-      }
-    >
-      <View
-        style={
-          {
-            "alignItems": "center",
-            "flexDirection": "row",
-          }
-        }
-      >
-        <TextInput
-          aria-label="Name"
-          editable={true}
-          name="name"
-          onBlur={[Function]}
-          onChangeText={[Function]}
-          placeholder="Name"
-          placeholderTextColor="#CACACA"
-          style={
-            {
-              "alignItems": "center",
-              "color": "#343434",
-              "flex": 1,
-              "fontSize": 14,
-              "fontWeight": 500,
-              "paddingLeft": 12,
-            }
-          }
-          testID="text-input"
-          value=""
-        />
-      </View>
-    </View>
-  </View>
-  <View
-    style={
-      {
-        "marginBottom": 16,
-      }
-    }
-  >
-    <Text
-      style={
-        [
-          {
-            "color": "#343434",
-            "fontFamily": "Poppins-Regular",
-            "fontSize": 20,
-          },
-          [
-            {
-              "color": "#979797",
-              "fontFamily": "Poppins-SemiBold",
-              "fontSize": 12,
-            },
-            {
-              "color": "#979797",
-              "fontWeight": "bold",
-              "marginBottom": 8,
-            },
-          ],
-        ]
-      }
-      testID="input-label"
-    >
       Card number
     </Text>
     <View
@@ -170,14 +88,19 @@ exports[`TransferForm matches snapshot when loading 1`] = `
           placeholder="Card number"
           placeholderTextColor="#CACACA"
           style={
-            {
-              "alignItems": "center",
-              "color": "#343434",
-              "flex": 1,
-              "fontSize": 14,
-              "fontWeight": 500,
-              "paddingLeft": 12,
-            }
+            [
+              {
+                "alignItems": "center",
+                "color": "#343434",
+                "flex": 1,
+                "fontSize": 14,
+                "fontWeight": 500,
+                "paddingLeft": 12,
+              },
+              {
+                "color": "#343434",
+              },
+            ]
           }
           testID="text-input"
           value=""
@@ -253,14 +176,19 @@ exports[`TransferForm matches snapshot when loading 1`] = `
           placeholder="$0.00"
           placeholderTextColor="#CACACA"
           style={
-            {
-              "alignItems": "center",
-              "color": "#343434",
-              "flex": 1,
-              "fontSize": 14,
-              "fontWeight": 500,
-              "paddingLeft": 12,
-            }
+            [
+              {
+                "alignItems": "center",
+                "color": "#343434",
+                "flex": 1,
+                "fontSize": 14,
+                "fontWeight": 500,
+                "paddingLeft": 12,
+              },
+              {
+                "color": "#343434",
+              },
+            ]
           }
           testID="text-input"
           value=""
@@ -335,14 +263,19 @@ exports[`TransferForm matches snapshot when loading 1`] = `
           placeholder="Content"
           placeholderTextColor="#CACACA"
           style={
-            {
-              "alignItems": "center",
-              "color": "#343434",
-              "flex": 1,
-              "fontSize": 14,
-              "fontWeight": 500,
-              "paddingLeft": 12,
-            }
+            [
+              {
+                "alignItems": "center",
+                "color": "#343434",
+                "flex": 1,
+                "fontSize": 14,
+                "fontWeight": 500,
+                "paddingLeft": 12,
+              },
+              {
+                "color": "#343434",
+              },
+            ]
           }
           testID="text-input"
           value=""
@@ -462,88 +395,6 @@ exports[`TransferForm matches snapshot with default props 1`] = `
       }
       testID="input-label"
     >
-      Name
-    </Text>
-    <View
-      style={
-        [
-          {
-            "alignItems": "center",
-            "borderColor": "#CACACA",
-            "borderRadius": 16,
-            "borderWidth": 1,
-            "flexDirection": "row",
-            "justifyContent": "space-between",
-            "paddingRight": 14,
-          },
-          "",
-          undefined,
-        ]
-      }
-    >
-      <View
-        style={
-          {
-            "alignItems": "center",
-            "flexDirection": "row",
-          }
-        }
-      >
-        <TextInput
-          aria-label="Name"
-          editable={true}
-          name="name"
-          onBlur={[Function]}
-          onChangeText={[Function]}
-          placeholder="Name"
-          placeholderTextColor="#CACACA"
-          style={
-            {
-              "alignItems": "center",
-              "color": "#343434",
-              "flex": 1,
-              "fontSize": 14,
-              "fontWeight": 500,
-              "paddingLeft": 12,
-            }
-          }
-          testID="text-input"
-          value=""
-        />
-      </View>
-    </View>
-  </View>
-  <View
-    style={
-      {
-        "marginBottom": 16,
-      }
-    }
-  >
-    <Text
-      style={
-        [
-          {
-            "color": "#343434",
-            "fontFamily": "Poppins-Regular",
-            "fontSize": 20,
-          },
-          [
-            {
-              "color": "#979797",
-              "fontFamily": "Poppins-SemiBold",
-              "fontSize": 12,
-            },
-            {
-              "color": "#979797",
-              "fontWeight": "bold",
-              "marginBottom": 8,
-            },
-          ],
-        ]
-      }
-      testID="input-label"
-    >
       Card number
     </Text>
     <View
@@ -581,14 +432,19 @@ exports[`TransferForm matches snapshot with default props 1`] = `
           placeholder="Card number"
           placeholderTextColor="#CACACA"
           style={
-            {
-              "alignItems": "center",
-              "color": "#343434",
-              "flex": 1,
-              "fontSize": 14,
-              "fontWeight": 500,
-              "paddingLeft": 12,
-            }
+            [
+              {
+                "alignItems": "center",
+                "color": "#343434",
+                "flex": 1,
+                "fontSize": 14,
+                "fontWeight": 500,
+                "paddingLeft": 12,
+              },
+              {
+                "color": "#343434",
+              },
+            ]
           }
           testID="text-input"
           value=""
@@ -664,14 +520,19 @@ exports[`TransferForm matches snapshot with default props 1`] = `
           placeholder="$0.00"
           placeholderTextColor="#CACACA"
           style={
-            {
-              "alignItems": "center",
-              "color": "#343434",
-              "flex": 1,
-              "fontSize": 14,
-              "fontWeight": 500,
-              "paddingLeft": 12,
-            }
+            [
+              {
+                "alignItems": "center",
+                "color": "#343434",
+                "flex": 1,
+                "fontSize": 14,
+                "fontWeight": 500,
+                "paddingLeft": 12,
+              },
+              {
+                "color": "#343434",
+              },
+            ]
           }
           testID="text-input"
           value=""
@@ -746,14 +607,19 @@ exports[`TransferForm matches snapshot with default props 1`] = `
           placeholder="Content"
           placeholderTextColor="#CACACA"
           style={
-            {
-              "alignItems": "center",
-              "color": "#343434",
-              "flex": 1,
-              "fontSize": 14,
-              "fontWeight": 500,
-              "paddingLeft": 12,
-            }
+            [
+              {
+                "alignItems": "center",
+                "color": "#343434",
+                "flex": 1,
+                "fontSize": 14,
+                "fontWeight": 500,
+                "paddingLeft": 12,
+              },
+              {
+                "color": "#343434",
+              },
+            ]
           }
           testID="text-input"
           value=""
@@ -775,7 +641,7 @@ exports[`TransferForm matches snapshot with default props 1`] = `
       accessibilityRole="button"
       accessibilityState={
         {
-          "busy": undefined,
+          "busy": false,
           "checked": undefined,
           "disabled": true,
           "expanded": undefined,
