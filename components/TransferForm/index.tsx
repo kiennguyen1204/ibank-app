@@ -1,15 +1,24 @@
 import { View } from 'react-native';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { useForm, Controller } from 'react-hook-form';
 
 // Styles
 import { styles } from './styles';
 
-// Components
-import Input from '@/components/Input';
-import Button from '@/components/Button';
+// Utils
+import { validateCardNumber } from '@/utils';
 
-interface TransferPayload {
+// Hooks
+import { useGetCardByCardNumber } from '@/hooks';
+
+// Constants
+import { ERROR_MESSAGES } from '@/constants';
+
+// Components
+import Button from '@/components/Button';
+import Input from '@/components/Input';
+
+export interface TransferPayload {
   name: string;
   cardNumber: string;
   amount: string;
@@ -19,29 +28,16 @@ interface TransferPayload {
 interface TransferFormProps {
   onSubmit: (data: TransferPayload) => void;
   isLoading?: boolean;
+  balance: number;
 }
 
-const REQUIRE_FIELDS = ['name', 'cardNumber', 'amount', 'content'];
+const REQUIRE_FIELDS = ['cardNumber', 'amount', 'content'];
 
-const TRANSFER_VALIDATION = {
-  name: { required: 'Name is required' },
-  cardNumber: {
-    required: 'Card number is required',
-    pattern: { value: /^[0-9 ]{12,19}$/, message: 'Invalid card number' },
-  },
-  amount: {
-    required: 'Amount is required',
-    pattern: { value: /^\d+(?:\.\d{1,2})?$/, message: 'Invalid amount' },
-  },
-  content: {
-    required: 'Content is required',
-  },
-};
-
-const TransferForm = ({ onSubmit, isLoading }: TransferFormProps) => {
+const TransferForm = ({ onSubmit, isLoading, balance }: TransferFormProps) => {
   const {
     control,
     handleSubmit,
+    setError,
     clearErrors,
     formState: { dirtyFields, errors },
   } = useForm<TransferPayload>({
@@ -50,8 +46,38 @@ const TransferForm = ({ onSubmit, isLoading }: TransferFormProps) => {
     defaultValues: { name: '', cardNumber: '', amount: '', content: '' },
   });
 
+  const [cardNameExist, setNameCardExits] = useState<string>('');
+
+  const { mutateAsync: getCardByCardNumber, isPending } =
+    useGetCardByCardNumber();
+
   const handleOnChange = (fieldName: keyof TransferPayload) => {
     clearErrors(fieldName);
+  };
+
+  const TRANSFER_VALIDATION = {
+    cardNumber: {
+      required: ERROR_MESSAGES.FIELD_REQUIRED('Card Number'),
+      pattern: {
+        value: /^[0-9]{16}$/,
+        message: ERROR_MESSAGES.CARD_NUMBER_INVALID,
+      },
+    },
+    amount: {
+      required: ERROR_MESSAGES.FIELD_REQUIRED('Amount'),
+      validate: (val: string) => {
+        const numericValue = parseFloat(val);
+
+        if (numericValue > balance) {
+          return ERROR_MESSAGES.AMOUNT_TRANSFER_INVALID;
+        }
+
+        return true;
+      },
+    },
+    content: {
+      required: ERROR_MESSAGES.FIELD_REQUIRED('Content'),
+    },
   };
 
   const dirtyItems = useMemo(
@@ -64,51 +90,42 @@ const TransferForm = ({ onSubmit, isLoading }: TransferFormProps) => {
 
   const enableButton =
     dirtyItems.length === REQUIRE_FIELDS.length && !Object.keys(errors).length;
-  const isDisableSubmit = !enableButton;
+  const isDisableSubmit = !enableButton || !cardNameExist;
+
+  const handleChangeCardNumber = async (val: string) => {
+    const cardItem = await getCardByCardNumber(val);
+
+    if (cardItem) {
+      setNameCardExits(cardItem.name);
+    } else {
+      setNameCardExits('');
+      setError('cardNumber', {
+        type: 'manual',
+        message: ERROR_MESSAGES.CARD_NUMBER_INVALID,
+      });
+    }
+  };
 
   return (
     <View style={styles.container}>
-      <View style={styles.inputWrapper}>
-        <Controller
-          name="name"
-          control={control}
-          rules={TRANSFER_VALIDATION.name}
-          render={({
-            field: { onChange, value, ...rest },
-            fieldState: { error },
-          }) => (
-            <Input
-              {...rest}
-              onChangeText={(val: string) => {
-                handleOnChange('name');
-                onChange(val);
-              }}
-              label="Name"
-              placeholder="Name"
-              aria-label="Name"
-              value={value}
-              error={error?.message}
-              inputStyle={styles.input}
-              labelStyle={styles.label}
-            />
-          )}
-        />
-      </View>
-
       <View style={styles.inputWrapper}>
         <Controller
           name="cardNumber"
           control={control}
           rules={TRANSFER_VALIDATION.cardNumber}
           render={({
-            field: { onChange, value, ...rest },
+            field: { onChange, value, onBlur, ...rest },
             fieldState: { error },
           }) => (
             <Input
               {...rest}
               onChangeText={(val: string) => {
                 handleOnChange('cardNumber');
-                onChange(val);
+                onChange(validateCardNumber(val));
+              }}
+              onBlur={() => {
+                onBlur;
+                handleChangeCardNumber(value);
               }}
               label="Card number"
               placeholder="Card number"
@@ -122,6 +139,20 @@ const TransferForm = ({ onSubmit, isLoading }: TransferFormProps) => {
           )}
         />
       </View>
+
+      {cardNameExist && (
+        <View style={styles.inputWrapper}>
+          <Input
+            placeholder="Name"
+            aria-label="Name"
+            isDisable
+            value={cardNameExist}
+            label="Name"
+            inputStyle={styles.input}
+            labelStyle={styles.label}
+          />
+        </View>
+      )}
 
       <View style={styles.inputWrapper}>
         <Controller
@@ -186,7 +217,7 @@ const TransferForm = ({ onSubmit, isLoading }: TransferFormProps) => {
           onPress={handleSubmit(onSubmit)}
           disabled={isDisableSubmit}
           style={styles.confirmButton}
-          isLoading={isLoading}
+          isLoading={isLoading || isPending}
         />
       </View>
     </View>

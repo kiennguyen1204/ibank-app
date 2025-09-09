@@ -90,14 +90,19 @@ exports[`ConfirmForm matches snapshot when loading 1`] = `
           onChangeText={[Function]}
           placeholderTextColor="#CACACA"
           style={
-            {
-              "alignItems": "center",
-              "color": "#343434",
-              "flex": 1,
-              "fontSize": 14,
-              "fontWeight": 500,
-              "paddingLeft": 12,
-            }
+            [
+              {
+                "alignItems": "center",
+                "color": "#343434",
+                "flex": 1,
+                "fontSize": 14,
+                "fontWeight": 500,
+                "paddingLeft": 12,
+              },
+              {
+                "color": "#343434",
+              },
+            ]
           }
           testID="text-input"
           value=""
@@ -170,14 +175,19 @@ exports[`ConfirmForm matches snapshot when loading 1`] = `
           onChangeText={[Function]}
           placeholderTextColor="#CACACA"
           style={
-            {
-              "alignItems": "center",
-              "color": "#343434",
-              "flex": 1,
-              "fontSize": 14,
-              "fontWeight": 500,
-              "paddingLeft": 12,
-            }
+            [
+              {
+                "alignItems": "center",
+                "color": "#343434",
+                "flex": 1,
+                "fontSize": 14,
+                "fontWeight": 500,
+                "paddingLeft": 12,
+              },
+              {
+                "color": "#343434",
+              },
+            ]
           }
           testID="text-input"
           value=""
@@ -250,14 +260,19 @@ exports[`ConfirmForm matches snapshot when loading 1`] = `
           onChangeText={[Function]}
           placeholderTextColor="#CACACA"
           style={
-            {
-              "alignItems": "center",
-              "color": "#343434",
-              "flex": 1,
-              "fontSize": 14,
-              "fontWeight": 500,
-              "paddingLeft": 12,
-            }
+            [
+              {
+                "alignItems": "center",
+                "color": "#343434",
+                "flex": 1,
+                "fontSize": 14,
+                "fontWeight": 500,
+                "paddingLeft": 12,
+              },
+              {
+                "color": "#343434",
+              },
+            ]
           }
           testID="text-input"
           value=""
@@ -330,14 +345,19 @@ exports[`ConfirmForm matches snapshot when loading 1`] = `
           onChangeText={[Function]}
           placeholderTextColor="#CACACA"
           style={
-            {
-              "alignItems": "center",
-              "color": "#343434",
-              "flex": 1,
-              "fontSize": 14,
-              "fontWeight": 500,
-              "paddingLeft": 12,
-            }
+            [
+              {
+                "alignItems": "center",
+                "color": "#343434",
+                "flex": 1,
+                "fontSize": 14,
+                "fontWeight": 500,
+                "paddingLeft": 12,
+              },
+              {
+                "color": "#343434",
+              },
+            ]
           }
           testID="text-input"
           value=""
@@ -410,14 +430,19 @@ exports[`ConfirmForm matches snapshot when loading 1`] = `
           onChangeText={[Function]}
           placeholderTextColor="#CACACA"
           style={
-            {
-              "alignItems": "center",
-              "color": "#343434",
-              "flex": 1,
-              "fontSize": 14,
-              "fontWeight": 500,
-              "paddingLeft": 12,
-            }
+            [
+              {
+                "alignItems": "center",
+                "color": "#343434",
+                "flex": 1,
+                "fontSize": 14,
+                "fontWeight": 500,
+                "paddingLeft": 12,
+              },
+              {
+                "color": "#343434",
+              },
+            ]
           }
           testID="text-input"
           value=""
@@ -490,14 +515,19 @@ exports[`ConfirmForm matches snapshot when loading 1`] = `
           onChangeText={[Function]}
           placeholderTextColor="#CACACA"
           style={
-            {
-              "alignItems": "center",
-              "color": "#343434",
-              "flex": 1,
-              "fontSize": 14,
-              "fontWeight": 500,
-              "paddingLeft": 12,
-            }
+            [
+              {
+                "alignItems": "center",
+                "color": "#343434",
+                "flex": 1,
+                "fontSize": 14,
+                "fontWeight": 500,
+                "paddingLeft": 12,
+              },
+              {
+                "color": "#343434",
+              },
+            ]
           }
           testID="text-input"
           value=""
@@ -575,14 +605,19 @@ exports[`ConfirmForm matches snapshot when loading 1`] = `
             placeholder="OTP"
             placeholderTextColor="#CACACA"
             style={
-              {
-                "alignItems": "center",
-                "color": "#343434",
-                "flex": 1,
-                "fontSize": 14,
-                "fontWeight": 500,
-                "paddingLeft": 12,
-              }
+              [
+                {
+                  "alignItems": "center",
+                  "color": "#343434",
+                  "flex": 1,
+                  "fontSize": 14,
+                  "fontWeight": 500,
+                  "paddingLeft": 12,
+                },
+                {
+                  "color": "#343434",
+                },
+              ]
             }
             testID="text-input"
             value=""
@@ -822,14 +857,19 @@ exports[`ConfirmForm matches snapshot with default props 1`] = `
           onChangeText={[Function]}
           placeholderTextColor="#CACACA"
           style={
-            {
-              "alignItems": "center",
-              "color": "#343434",
-              "flex": 1,
-              "fontSize": 14,
-              "fontWeight": 500,
-              "paddingLeft": 12,
-            }
+            [
+              {
+                "alignItems": "center",
+                "color": "#343434",
+                "flex": 1,
+                "fontSize": 14,
+                "fontWeight": 500,
+                "paddingLeft": 12,
+              },
+              {
+                "color": "#343434",
+              },
+            ]
           }
           testID="text-input"
           value=""
@@ -902,14 +942,19 @@ exports[`ConfirmForm matches snapshot with default props 1`] = `
           onChangeText={[Function]}
           placeholderTextColor="#CACACA"
           style={
-            {
-              "alignItems": "center",
-              "color": "#343434",
-              "flex": 1,
-              "fontSize": 14,
-              "fontWeight": 500,
-              "paddingLeft": 12,
-            }
+            [
+              {
+                "alignItems": "center",
+                "color": "#343434",
+                "flex": 1,
+                "fontSize": 14,
+                "fontWeight": 500,
+                "paddingLeft": 12,
+              },
+              {
+                "color": "#343434",
+              },
+            ]
           }
           testID="text-input"
           value=""
@@ -982,14 +1027,19 @@ exports[`ConfirmForm matches snapshot with default props 1`] = `
           onChangeText={[Function]}
           placeholderTextColor="#CACACA"
           style={
-            {
-              "alignItems": "center",
-              "color": "#343434",
-              "flex": 1,
-              "fontSize": 14,
-              "fontWeight": 500,
-              "paddingLeft": 12,
-            }
+            [
+              {
+                "alignItems": "center",
+                "color": "#343434",
+                "flex": 1,
+                "fontSize": 14,
+                "fontWeight": 500,
+                "paddingLeft": 12,
+              },
+              {
+                "color": "#343434",
+              },
+            ]
           }
           testID="text-input"
           value=""
@@ -1062,14 +1112,19 @@ exports[`ConfirmForm matches snapshot with default props 1`] = `
           onChangeText={[Function]}
           placeholderTextColor="#CACACA"
           style={
-            {
-              "alignItems": "center",
-              "color": "#343434",
-              "flex": 1,
-              "fontSize": 14,
-              "fontWeight": 500,
-              "paddingLeft": 12,
-            }
+            [
+              {
+                "alignItems": "center",
+                "color": "#343434",
+                "flex": 1,
+                "fontSize": 14,
+                "fontWeight": 500,
+                "paddingLeft": 12,
+              },
+              {
+                "color": "#343434",
+              },
+            ]
           }
           testID="text-input"
           value=""
@@ -1142,14 +1197,19 @@ exports[`ConfirmForm matches snapshot with default props 1`] = `
           onChangeText={[Function]}
           placeholderTextColor="#CACACA"
           style={
-            {
-              "alignItems": "center",
-              "color": "#343434",
-              "flex": 1,
-              "fontSize": 14,
-              "fontWeight": 500,
-              "paddingLeft": 12,
-            }
+            [
+              {
+                "alignItems": "center",
+                "color": "#343434",
+                "flex": 1,
+                "fontSize": 14,
+                "fontWeight": 500,
+                "paddingLeft": 12,
+              },
+              {
+                "color": "#343434",
+              },
+            ]
           }
           testID="text-input"
           value=""
@@ -1222,14 +1282,19 @@ exports[`ConfirmForm matches snapshot with default props 1`] = `
           onChangeText={[Function]}
           placeholderTextColor="#CACACA"
           style={
-            {
-              "alignItems": "center",
-              "color": "#343434",
-              "flex": 1,
-              "fontSize": 14,
-              "fontWeight": 500,
-              "paddingLeft": 12,
-            }
+            [
+              {
+                "alignItems": "center",
+                "color": "#343434",
+                "flex": 1,
+                "fontSize": 14,
+                "fontWeight": 500,
+                "paddingLeft": 12,
+              },
+              {
+                "color": "#343434",
+              },
+            ]
           }
           testID="text-input"
           value=""
@@ -1307,14 +1372,19 @@ exports[`ConfirmForm matches snapshot with default props 1`] = `
             placeholder="OTP"
             placeholderTextColor="#CACACA"
             style={
-              {
-                "alignItems": "center",
-                "color": "#343434",
-                "flex": 1,
-                "fontSize": 14,
-                "fontWeight": 500,
-                "paddingLeft": 12,
-              }
+              [
+                {
+                  "alignItems": "center",
+                  "color": "#343434",
+                  "flex": 1,
+                  "fontSize": 14,
+                  "fontWeight": 500,
+                  "paddingLeft": 12,
+                },
+                {
+                  "color": "#343434",
+                },
+              ]
             }
             testID="text-input"
             value=""

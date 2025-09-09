@@ -294,14 +294,19 @@ exports[`RegisterForm should match snapshot when loading 1`] = `
               placeholder="Email"
               placeholderTextColor="#CACACA"
               style={
-                {
-                  "alignItems": "center",
-                  "color": "#343434",
-                  "flex": 1,
-                  "fontSize": 14,
-                  "fontWeight": 500,
-                  "paddingLeft": 12,
-                }
+                [
+                  {
+                    "alignItems": "center",
+                    "color": "#343434",
+                    "flex": 1,
+                    "fontSize": 14,
+                    "fontWeight": 500,
+                    "paddingLeft": 12,
+                  },
+                  {
+                    "color": "#343434",
+                  },
+                ]
               }
               testID="text-input"
               value=""
@@ -372,14 +377,19 @@ exports[`RegisterForm should match snapshot when loading 1`] = `
               placeholder="Your name"
               placeholderTextColor="#CACACA"
               style={
-                {
-                  "alignItems": "center",
-                  "color": "#343434",
-                  "flex": 1,
-                  "fontSize": 14,
-                  "fontWeight": 500,
-                  "paddingLeft": 12,
-                }
+                [
+                  {
+                    "alignItems": "center",
+                    "color": "#343434",
+                    "flex": 1,
+                    "fontSize": 14,
+                    "fontWeight": 500,
+                    "paddingLeft": 12,
+                  },
+                  {
+                    "color": "#343434",
+                  },
+                ]
               }
               testID="text-input"
               value=""
@@ -452,14 +462,19 @@ exports[`RegisterForm should match snapshot when loading 1`] = `
               placeholder="Phone number"
               placeholderTextColor="#CACACA"
               style={
-                {
-                  "alignItems": "center",
-                  "color": "#343434",
-                  "flex": 1,
-                  "fontSize": 14,
-                  "fontWeight": 500,
-                  "paddingLeft": 12,
-                }
+                [
+                  {
+                    "alignItems": "center",
+                    "color": "#343434",
+                    "flex": 1,
+                    "fontSize": 14,
+                    "fontWeight": 500,
+                    "paddingLeft": 12,
+                  },
+                  {
+                    "color": "#343434",
+                  },
+                ]
               }
               testID="text-input"
               value="(+84) "
@@ -532,14 +547,19 @@ exports[`RegisterForm should match snapshot when loading 1`] = `
               placeholderTextColor="#CACACA"
               secureTextEntry={true}
               style={
-                {
-                  "alignItems": "center",
-                  "color": "#343434",
-                  "flex": 1,
-                  "fontSize": 14,
-                  "fontWeight": 500,
-                  "paddingLeft": 12,
-                }
+                [
+                  {
+                    "alignItems": "center",
+                    "color": "#343434",
+                    "flex": 1,
+                    "fontSize": 14,
+                    "fontWeight": 500,
+                    "paddingLeft": 12,
+                  },
+                  {
+                    "color": "#343434",
+                  },
+                ]
               }
               testID="text-input"
               value=""
@@ -1138,14 +1158,19 @@ exports[`RegisterForm should match snapshot with default props 1`] = `
               placeholder="Email"
               placeholderTextColor="#CACACA"
               style={
-                {
-                  "alignItems": "center",
-                  "color": "#343434",
-                  "flex": 1,
-                  "fontSize": 14,
-                  "fontWeight": 500,
-                  "paddingLeft": 12,
-                }
+                [
+                  {
+                    "alignItems": "center",
+                    "color": "#343434",
+                    "flex": 1,
+                    "fontSize": 14,
+                    "fontWeight": 500,
+                    "paddingLeft": 12,
+                  },
+                  {
+                    "color": "#343434",
+                  },
+                ]
               }
               testID="text-input"
               value=""
@@ -1216,14 +1241,19 @@ exports[`RegisterForm should match snapshot with default props 1`] = `
               placeholder="Your name"
               placeholderTextColor="#CACACA"
               style={
-                {
-                  "alignItems": "center",
-                  "color": "#343434",
-                  "flex": 1,
-                  "fontSize": 14,
-                  "fontWeight": 500,
-                  "paddingLeft": 12,
-                }
+                [
+                  {
+                    "alignItems": "center",
+                    "color": "#343434",
+                    "flex": 1,
+                    "fontSize": 14,
+                    "fontWeight": 500,
+                    "paddingLeft": 12,
+                  },
+                  {
+                    "color": "#343434",
+                  },
+                ]
               }
               testID="text-input"
               value=""
@@ -1296,14 +1326,19 @@ exports[`RegisterForm should match snapshot with default props 1`] = `
               placeholder="Phone number"
               placeholderTextColor="#CACACA"
               style={
-                {
-                  "alignItems": "center",
-                  "color": "#343434",
-                  "flex": 1,
-                  "fontSize": 14,
-                  "fontWeight": 500,
-                  "paddingLeft": 12,
-                }
+                [
+                  {
+                    "alignItems": "center",
+                    "color": "#343434",
+                    "flex": 1,
+                    "fontSize": 14,
+                    "fontWeight": 500,
+                    "paddingLeft": 12,
+                  },
+                  {
+                    "color": "#343434",
+                  },
+                ]
               }
               testID="text-input"
               value="(+84) "
@@ -1376,14 +1411,19 @@ exports[`RegisterForm should match snapshot with default props 1`] = `
               placeholderTextColor="#CACACA"
               secureTextEntry={true}
               style={
-                {
-                  "alignItems": "center",
-                  "color": "#343434",
-                  "flex": 1,
-                  "fontSize": 14,
-                  "fontWeight": 500,
-                  "paddingLeft": 12,
-                }
+                [
+                  {
+                    "alignItems": "center",
+                    "color": "#343434",
+                    "flex": 1,
+                    "fontSize": 14,
+                    "fontWeight": 500,
+                    "paddingLeft": 12,
+                  },
+                  {
+                    "color": "#343434",
+                  },
+                ]
               }
               testID="text-input"
               value=""
