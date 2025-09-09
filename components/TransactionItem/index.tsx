@@ -19,7 +19,9 @@ export interface TransactionItemProps {
   status?: string;
   amount: number;
   note?: string;
-  date: string;
+  date?: string;
+  icon?: string;
+  color?: string;
 }
 
 const TransactionItem = ({
@@ -30,6 +32,8 @@ const TransactionItem = ({
   amount,
   note,
   date,
+  icon,
+  color,
 }: TransactionItemProps) => {
   const isIncome = amount > 0;
 

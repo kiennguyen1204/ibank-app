@@ -1,52 +1,9 @@
 import { ExpoConfig, ConfigContext } from '@expo/config';
 
-export default ({ config }: ConfigContext): ExpoConfig => ({
-  ...config,
-  name: 'ibank',
-  slug: 'ibank',
-  version: '1.0.0',
-  orientation: 'portrait',
-  icon: './assets/images/icon.png',
-  scheme: 'com.ibank.app',
-  userInterfaceStyle: 'automatic',
-  newArchEnabled: true,
-  runtimeVersion: '1.0.0',
-  updates: {
-    url: 'https://u.expo.dev/2a4383e5-a617-46a0-b3e3-e25c1a5542c6',
-  },
+const isExpoGo = process.env.EXPO_PUBLIC_EXPO_GO === 'true';
 
-  ios: {
-    supportsTablet: true,
-    bundleIdentifier: 'com.ibank.app',
-    infoPlist: {
-      ITSAppUsesNonExemptEncryption: false,
-    },
-    runtimeVersion: {
-      policy: 'appVersion',
-    },
-  },
-  android: {
-    adaptiveIcon: {
-      foregroundImage: './assets/images/adaptive-icon.png',
-      backgroundColor: '#281C9D',
-    },
-    edgeToEdgeEnabled: true,
-    package: 'com.ibank.app',
-    googleServicesFile: './google-services.json',
-    runtimeVersion: '1.0.0',
-    permissions: [
-      'android.permission.CAMERA',
-      'android.permission.RECORD_AUDIO',
-      'android.permission.READ_EXTERNAL_STORAGE',
-      'android.permission.WRITE_EXTERNAL_STORAGE',
-    ],
-  },
-  web: {
-    bundler: 'metro',
-    output: 'static',
-    favicon: './assets/images/favicon.png',
-  },
-  plugins: [
+export default ({ config }: ConfigContext): ExpoConfig => {
+  const basePlugins: any[] = [
     'expo-router',
     [
       'expo-splash-screen',
@@ -86,20 +43,78 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
         ],
       },
     ],
-    '@react-native-firebase/app',
-    '@react-native-firebase/auth',
-  ],
+    [
+      'expo-local-authentication',
+      {
+        faceIDPermission: 'Allow $(PRODUCT_NAME) to use Face ID.',
+      },
+    ],
+  ];
 
-  experiments: {
-    typedRoutes: true,
-    reactCompiler: true,
-  },
-  extra: {
-    eas: {
-      projectId: '2a4383e5-a617-46a0-b3e3-e25c1a5542c6',
+  // Add Firebase plugins only for development builds and production
+  const firebasePlugins: any[] = isExpoGo
+    ? []
+    : ['@react-native-firebase/app', '@react-native-firebase/auth'];
+
+  return {
+    ...config,
+    name: 'ibank',
+    slug: 'ibank',
+    version: '1.0.0',
+    orientation: 'portrait',
+    icon: './assets/images/icon.png',
+    scheme: 'com.ibank.app',
+    userInterfaceStyle: 'automatic',
+    newArchEnabled: true,
+    runtimeVersion: '1.0.1',
+    updates: {
+      url: 'https://u.expo.dev/2a4383e5-a617-46a0-b3e3-e25c1a5542c6',
     },
-    // buildDate is injected at config evaluation time so the app can show "Date of manufacture"
-    buildDate: new Date().toISOString(),
-    apiUrl: process.env.EXPO_PUBLIC_API_URL,
-  },
-});
+
+    ios: {
+      supportsTablet: true,
+      bundleIdentifier: 'com.ibank.app',
+      infoPlist: {
+        ITSAppUsesNonExemptEncryption: false,
+        NSFaceIDUsageDescription:
+          'This app uses Face ID for secure and convenient authentication.',
+      },
+    },
+    android: {
+      adaptiveIcon: {
+        foregroundImage: './assets/images/adaptive-icon.png',
+        backgroundColor: '#281C9D',
+      },
+      edgeToEdgeEnabled: true,
+      package: 'com.ibank.app',
+      googleServicesFile: './google-services.json',
+      permissions: [
+        'android.permission.CAMERA',
+        'android.permission.RECORD_AUDIO',
+        'android.permission.READ_EXTERNAL_STORAGE',
+        'android.permission.WRITE_EXTERNAL_STORAGE',
+        'android.permission.USE_BIOMETRIC',
+        'android.permission.USE_FINGERPRINT',
+      ],
+    },
+    web: {
+      bundler: 'metro',
+      output: 'static',
+      favicon: './assets/images/favicon.png',
+    },
+    plugins: [...basePlugins, ...firebasePlugins],
+
+    experiments: {
+      typedRoutes: true,
+      reactCompiler: true,
+    },
+    extra: {
+      eas: {
+        projectId: '2a4383e5-a617-46a0-b3e3-e25c1a5542c6',
+      },
+      // buildDate is injected at config evaluation time so the app can show "Date of manufacture"
+      buildDate: new Date().toISOString(),
+      apiUrl: process.env.EXPO_PUBLIC_API_URL,
+    },
+  };
+};

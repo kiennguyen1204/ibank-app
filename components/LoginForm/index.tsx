@@ -2,6 +2,7 @@ import { Link } from 'expo-router';
 import { useRef, useState } from 'react';
 import { View, Image } from 'react-native';
 import { useForm, Controller } from 'react-hook-form';
+import Toast from 'react-native-toast-message';
 
 // Themes
 import { colors } from '@/themes';
@@ -9,6 +10,7 @@ import { colors } from '@/themes';
 // Components
 import Button from '@/components/Button';
 import Biometric from '@/components/Biometric';
+import BiometricSetupPrompt from '../BiometricSetupPrompt';
 import Hidden from '@/components/icons/Hide';
 import Input from '@/components/Input';
 import Show from '@/components/icons/Show';
@@ -16,7 +18,10 @@ import Show from '@/components/icons/Show';
 import TextCustom from '../Text';
 
 // Constants
-import { ERROR_MESSAGES, REGEX, ROUTES } from '@/constants';
+import { ERROR_MESSAGES, REGEX, ROUTES, SUCCESS_MESSAGES } from '@/constants';
+
+// Hooks
+import { useBiometric } from '@/hooks';
 
 // Styles
 import { styles } from './styles';
@@ -29,6 +34,7 @@ interface SignInPayload {
 interface LoginFormProps {
   onSubmit: (data: SignInPayload) => void;
   isLoading?: boolean;
+  onBiometricSuccess?: () => void;
 }
 
 const REQUIRE_FIELDS = ['email', 'password'];
@@ -51,8 +57,13 @@ const SIGN_IN_VALIDATION_RULES = {
   },
 };
 
-const LoginForm = ({ onSubmit, isLoading }: LoginFormProps) => {
+const LoginForm = ({
+  onSubmit,
+  isLoading,
+  onBiometricSuccess,
+}: LoginFormProps) => {
   const [passwordVisible, setPasswordVisible] = useState<boolean>(false);
+  const { capabilities } = useBiometric();
 
   const {
     control,
@@ -87,6 +98,25 @@ const LoginForm = ({ onSubmit, isLoading }: LoginFormProps) => {
 
   const emailInputRef = useRef(null);
 
+  const handleBiometricSuccess = () => {
+    if (onBiometricSuccess) {
+      onBiometricSuccess();
+    } else {
+      Toast.show({
+        type: 'success',
+        text1: SUCCESS_MESSAGES.LOGIN_SUCCESS,
+      });
+    }
+  };
+
+  const handleBiometricError = (error: string) => {
+    Toast.show({
+      type: 'error',
+      text1: 'Biometric Authentication Failed',
+      text2: error,
+    });
+  };
+
   return (
     <View style={styles.container}>
       <View style={styles.headerSection}>
@@ -102,11 +132,9 @@ const LoginForm = ({ onSubmit, isLoading }: LoginFormProps) => {
             Hello there, sign in to continue
           </TextCustom>
         </View>
-
         <View style={styles.lockContainer}>
           <Image source={{ uri: 'illustration' }} style={styles.lockIcon} />
         </View>
-
         <View style={styles.inputContainer}>
           <Controller
             name="email"
@@ -171,11 +199,9 @@ const LoginForm = ({ onSubmit, isLoading }: LoginFormProps) => {
             />
           </View>
         </View>
-
         <Link href={ROUTES.FORGOT_PASSWORD} style={styles.forgotText}>
           Forgot your password?
         </Link>
-
         <Button
           style={styles.signInBtn}
           onPress={handleSubmit(onSubmit)}
@@ -184,11 +210,21 @@ const LoginForm = ({ onSubmit, isLoading }: LoginFormProps) => {
           disabled={isDisableSubmit}
           textStyle={styles.signInText}
         />
-
         <View style={styles.fingerprintContainer}>
-          <Biometric />
+          {capabilities.isAvailable ? (
+            <Biometric
+              autoDetectMode={true}
+              onAuthSuccess={handleBiometricSuccess}
+              onAuthError={handleBiometricError}
+              size={64}
+            />
+          ) : (
+            <BiometricSetupPrompt
+              hasHardware={capabilities.hasHardware}
+              isEnrolled={capabilities.isEnrolled}
+            />
+          )}
         </View>
-
         <View style={styles.signupContainer}>
           <TextCustom size="sm" fontFamily="medium">
             Don't have an account?
