@@ -46,11 +46,7 @@ exports[`ConfirmForm matches snapshot when loading 1`] = `
               "fontFamily": "Poppins-SemiBold",
               "fontSize": 12,
             },
-            {
-              "color": "#979797",
-              "fontWeight": "bold",
-              "marginBottom": 8,
-            },
+            undefined,
           ],
         ]
       }
@@ -84,10 +80,7 @@ exports[`ConfirmForm matches snapshot when loading 1`] = `
         }
       >
         <TextInput
-          editable={true}
-          name="from"
-          onBlur={[Function]}
-          onChangeText={[Function]}
+          editable={false}
           placeholderTextColor="#CACACA"
           style={
             [
@@ -100,12 +93,12 @@ exports[`ConfirmForm matches snapshot when loading 1`] = `
                 "paddingLeft": 12,
               },
               {
-                "color": "#343434",
+                "color": "#CACACA",
               },
             ]
           }
           testID="text-input"
-          value=""
+          value="1223****2333"
         />
       </View>
     </View>
@@ -131,11 +124,7 @@ exports[`ConfirmForm matches snapshot when loading 1`] = `
               "fontFamily": "Poppins-SemiBold",
               "fontSize": 12,
             },
-            {
-              "color": "#979797",
-              "fontWeight": "bold",
-              "marginBottom": 8,
-            },
+            undefined,
           ],
         ]
       }
@@ -169,10 +158,7 @@ exports[`ConfirmForm matches snapshot when loading 1`] = `
         }
       >
         <TextInput
-          editable={true}
-          name="to"
-          onBlur={[Function]}
-          onChangeText={[Function]}
+          editable={false}
           placeholderTextColor="#CACACA"
           style={
             [
@@ -185,12 +171,12 @@ exports[`ConfirmForm matches snapshot when loading 1`] = `
                 "paddingLeft": 12,
               },
               {
-                "color": "#343434",
+                "color": "#CACACA",
               },
             ]
           }
           testID="text-input"
-          value=""
+          value="La Lisa"
         />
       </View>
     </View>
@@ -216,11 +202,7 @@ exports[`ConfirmForm matches snapshot when loading 1`] = `
               "fontFamily": "Poppins-SemiBold",
               "fontSize": 12,
             },
-            {
-              "color": "#979797",
-              "fontWeight": "bold",
-              "marginBottom": 8,
-            },
+            undefined,
           ],
         ]
       }
@@ -254,10 +236,7 @@ exports[`ConfirmForm matches snapshot when loading 1`] = `
         }
       >
         <TextInput
-          editable={true}
-          name="cardNumber"
-          onBlur={[Function]}
-          onChangeText={[Function]}
+          editable={false}
           placeholderTextColor="#CACACA"
           style={
             [
@@ -270,12 +249,12 @@ exports[`ConfirmForm matches snapshot when loading 1`] = `
                 "paddingLeft": 12,
               },
               {
-                "color": "#343434",
+                "color": "#CACACA",
               },
             ]
           }
           testID="text-input"
-          value=""
+          value="1234567891234567"
         />
       </View>
     </View>
@@ -301,11 +280,7 @@ exports[`ConfirmForm matches snapshot when loading 1`] = `
               "fontFamily": "Poppins-SemiBold",
               "fontSize": 12,
             },
-            {
-              "color": "#979797",
-              "fontWeight": "bold",
-              "marginBottom": 8,
-            },
+            undefined,
           ],
         ]
       }
@@ -339,10 +314,7 @@ exports[`ConfirmForm matches snapshot when loading 1`] = `
         }
       >
         <TextInput
-          editable={true}
-          name="transactionFee"
-          onBlur={[Function]}
-          onChangeText={[Function]}
+          editable={false}
           placeholderTextColor="#CACACA"
           style={
             [
@@ -355,12 +327,12 @@ exports[`ConfirmForm matches snapshot when loading 1`] = `
                 "paddingLeft": 12,
               },
               {
-                "color": "#343434",
+                "color": "#CACACA",
               },
             ]
           }
           testID="text-input"
-          value=""
+          value="$1"
         />
       </View>
     </View>
@@ -386,11 +358,7 @@ exports[`ConfirmForm matches snapshot when loading 1`] = `
               "fontFamily": "Poppins-SemiBold",
               "fontSize": 12,
             },
-            {
-              "color": "#979797",
-              "fontWeight": "bold",
-              "marginBottom": 8,
-            },
+            undefined,
           ],
         ]
       }
@@ -424,10 +392,7 @@ exports[`ConfirmForm matches snapshot when loading 1`] = `
         }
       >
         <TextInput
-          editable={true}
-          name="content"
-          onBlur={[Function]}
-          onChangeText={[Function]}
+          editable={false}
           placeholderTextColor="#CACACA"
           style={
             [
@@ -440,12 +405,12 @@ exports[`ConfirmForm matches snapshot when loading 1`] = `
                 "paddingLeft": 12,
               },
               {
-                "color": "#343434",
+                "color": "#CACACA",
               },
             ]
           }
           testID="text-input"
-          value=""
+          value="La Lisa transfer"
         />
       </View>
     </View>
@@ -471,11 +436,7 @@ exports[`ConfirmForm matches snapshot when loading 1`] = `
               "fontFamily": "Poppins-SemiBold",
               "fontSize": 12,
             },
-            {
-              "color": "#979797",
-              "fontWeight": "bold",
-              "marginBottom": 8,
-            },
+            undefined,
           ],
         ]
       }
@@ -509,10 +470,7 @@ exports[`ConfirmForm matches snapshot when loading 1`] = `
         }
       >
         <TextInput
-          editable={true}
-          name="amount"
-          onBlur={[Function]}
-          onChangeText={[Function]}
+          editable={false}
           placeholderTextColor="#CACACA"
           style={
             [
@@ -525,122 +483,119 @@ exports[`ConfirmForm matches snapshot when loading 1`] = `
                 "paddingLeft": 12,
               },
               {
-                "color": "#343434",
+                "color": "#CACACA",
               },
             ]
           }
           testID="text-input"
-          value=""
+          value="1"
         />
       </View>
     </View>
   </View>
-  <Text
-    style={
-      [
-        {
-          "color": "#979797",
-          "fontFamily": "Poppins-SemiBold",
-          "fontSize": 12,
-        },
-        {
-          "marginTop": 16,
-        },
-      ]
-    }
-  >
-    Get OTP to verify transaction
-  </Text>
-  <View
-    style={
-      {
-        "alignItems": "flex-start",
-        "flexDirection": "row",
-        "gap": 12,
-        "justifyContent": "flex-start",
-        "marginTop": 16,
-      }
-    }
-  >
+  <View>
     <View
       style={
         {
-          "flex": 7,
-          "minWidth": 0,
+          "alignItems": "flex-end",
+          "flexDirection": "row",
+          "gap": 13,
         }
       }
     >
       <View
         style={
-          [
-            {
-              "alignItems": "center",
-              "borderColor": "#CACACA",
-              "borderRadius": 16,
-              "borderWidth": 1,
-              "flexDirection": "row",
-              "justifyContent": "space-between",
-              "paddingRight": 14,
-            },
-            "",
-            undefined,
-          ]
+          {
+            "flex": 1,
+          }
         }
       >
-        <View
+        <Text
           style={
-            {
-              "alignItems": "center",
-              "flexDirection": "row",
-            }
-          }
-        >
-          <TextInput
-            aria-label="OTP"
-            editable={true}
-            keyboardType="numeric"
-            name="otp"
-            onBlur={[Function]}
-            onChangeText={[Function]}
-            placeholder="OTP"
-            placeholderTextColor="#CACACA"
-            style={
+            [
+              {
+                "color": "#343434",
+                "fontFamily": "Poppins-Regular",
+                "fontSize": 20,
+              },
               [
                 {
-                  "alignItems": "center",
-                  "color": "#343434",
-                  "flex": 1,
-                  "fontSize": 14,
-                  "fontWeight": 500,
-                  "paddingLeft": 12,
+                  "color": "#979797",
+                  "fontFamily": "Poppins-SemiBold",
+                  "fontSize": 12,
                 },
-                {
-                  "color": "#343434",
-                },
-              ]
+                undefined,
+              ],
+            ]
+          }
+          testID="input-label"
+        >
+          Get OTP to verify transaction
+        </Text>
+        <View
+          style={
+            [
+              {
+                "alignItems": "center",
+                "borderColor": "#CACACA",
+                "borderRadius": 16,
+                "borderWidth": 1,
+                "flexDirection": "row",
+                "justifyContent": "space-between",
+                "paddingRight": 14,
+              },
+              "",
+              undefined,
+            ]
+          }
+        >
+          <View
+            style={
+              {
+                "alignItems": "center",
+                "flexDirection": "row",
+              }
             }
-            testID="text-input"
-            value=""
-          />
+          >
+            <TextInput
+              autoComplete="one-time-code"
+              editable={true}
+              keyboardType="number-pad"
+              maxLength={6}
+              onChangeText={[Function]}
+              placeholder=""
+              placeholderTextColor="#CACACA"
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "color": "#343434",
+                    "flex": 1,
+                    "fontSize": 14,
+                    "fontWeight": 500,
+                    "paddingLeft": 12,
+                  },
+                  {
+                    "color": "#343434",
+                  },
+                ]
+              }
+              testID="otp-input"
+              textContentType="oneTimeCode"
+              value=""
+            />
+          </View>
         </View>
       </View>
-    </View>
-    <View
-      style={
-        {
-          "flex": 3,
-        }
-      }
-    >
       <View
         accessibilityHint="Tap to get otp"
         accessibilityLabel="Get OTP"
         accessibilityRole="button"
         accessibilityState={
           {
-            "busy": undefined,
+            "busy": false,
             "checked": undefined,
-            "disabled": undefined,
+            "disabled": false,
             "expanded": undefined,
             "selected": undefined,
           }
@@ -655,7 +610,7 @@ exports[`ConfirmForm matches snapshot when loading 1`] = `
         }
         accessible={true}
         collapsable={false}
-        focusable={false}
+        focusable={true}
         onClick={[Function]}
         onResponderGrant={[Function]}
         onResponderMove={[Function]}
@@ -666,15 +621,16 @@ exports[`ConfirmForm matches snapshot when loading 1`] = `
         style={
           {
             "alignItems": "center",
-            "backgroundColor": "#C3BDFC",
+            "backgroundColor": "#3629B7",
             "borderRadius": 16,
+            "height": 46,
             "justifyContent": "center",
             "minHeight": 44,
             "opacity": 1,
-            "paddingVertical": 0,
-            "width": "100%",
+            "paddingHorizontal": 18,
           }
         }
+        testID="otp-resend"
       >
         <View
           style={
@@ -720,9 +676,9 @@ exports[`ConfirmForm matches snapshot when loading 1`] = `
       accessibilityRole="button"
       accessibilityState={
         {
-          "busy": true,
+          "busy": false,
           "checked": undefined,
-          "disabled": true,
+          "disabled": false,
           "expanded": undefined,
           "selected": undefined,
         }
@@ -737,7 +693,7 @@ exports[`ConfirmForm matches snapshot when loading 1`] = `
       }
       accessible={true}
       collapsable={false}
-      focusable={false}
+      focusable={true}
       onClick={[Function]}
       onResponderGrant={[Function]}
       onResponderMove={[Function]}
@@ -752,16 +708,38 @@ exports[`ConfirmForm matches snapshot when loading 1`] = `
           "borderRadius": 16,
           "justifyContent": "center",
           "minHeight": 44,
-          "opacity": 0.5,
+          "opacity": 1,
           "width": "100%",
         }
       }
     >
-      <ActivityIndicator
-        color="#FFFFFF"
-        size="small"
-        testID="spinner"
-      />
+      <View
+        style={
+          {
+            "alignItems": "center",
+            "flexDirection": "row",
+          }
+        }
+      >
+        <Text
+          style={
+            [
+              {
+                "color": "#FFFFFF",
+                "fontFamily": "Poppins-Medium",
+                "fontWeight": "500",
+              },
+              {
+                "fontSize": 16,
+                "lineHeight": 24,
+              },
+              undefined,
+            ]
+          }
+        >
+          Confirm
+        </Text>
+      </View>
     </View>
   </View>
 </View>
@@ -813,11 +791,7 @@ exports[`ConfirmForm matches snapshot with default props 1`] = `
               "fontFamily": "Poppins-SemiBold",
               "fontSize": 12,
             },
-            {
-              "color": "#979797",
-              "fontWeight": "bold",
-              "marginBottom": 8,
-            },
+            undefined,
           ],
         ]
       }
@@ -851,10 +825,7 @@ exports[`ConfirmForm matches snapshot with default props 1`] = `
         }
       >
         <TextInput
-          editable={true}
-          name="from"
-          onBlur={[Function]}
-          onChangeText={[Function]}
+          editable={false}
           placeholderTextColor="#CACACA"
           style={
             [
@@ -867,12 +838,12 @@ exports[`ConfirmForm matches snapshot with default props 1`] = `
                 "paddingLeft": 12,
               },
               {
-                "color": "#343434",
+                "color": "#CACACA",
               },
             ]
           }
           testID="text-input"
-          value=""
+          value="1223****2333"
         />
       </View>
     </View>
@@ -898,11 +869,7 @@ exports[`ConfirmForm matches snapshot with default props 1`] = `
               "fontFamily": "Poppins-SemiBold",
               "fontSize": 12,
             },
-            {
-              "color": "#979797",
-              "fontWeight": "bold",
-              "marginBottom": 8,
-            },
+            undefined,
           ],
         ]
       }
@@ -936,10 +903,7 @@ exports[`ConfirmForm matches snapshot with default props 1`] = `
         }
       >
         <TextInput
-          editable={true}
-          name="to"
-          onBlur={[Function]}
-          onChangeText={[Function]}
+          editable={false}
           placeholderTextColor="#CACACA"
           style={
             [
@@ -952,12 +916,12 @@ exports[`ConfirmForm matches snapshot with default props 1`] = `
                 "paddingLeft": 12,
               },
               {
-                "color": "#343434",
+                "color": "#CACACA",
               },
             ]
           }
           testID="text-input"
-          value=""
+          value="La Lisa"
         />
       </View>
     </View>
@@ -983,11 +947,7 @@ exports[`ConfirmForm matches snapshot with default props 1`] = `
               "fontFamily": "Poppins-SemiBold",
               "fontSize": 12,
             },
-            {
-              "color": "#979797",
-              "fontWeight": "bold",
-              "marginBottom": 8,
-            },
+            undefined,
           ],
         ]
       }
@@ -1021,10 +981,7 @@ exports[`ConfirmForm matches snapshot with default props 1`] = `
         }
       >
         <TextInput
-          editable={true}
-          name="cardNumber"
-          onBlur={[Function]}
-          onChangeText={[Function]}
+          editable={false}
           placeholderTextColor="#CACACA"
           style={
             [
@@ -1037,12 +994,12 @@ exports[`ConfirmForm matches snapshot with default props 1`] = `
                 "paddingLeft": 12,
               },
               {
-                "color": "#343434",
+                "color": "#CACACA",
               },
             ]
           }
           testID="text-input"
-          value=""
+          value="1234567891234567"
         />
       </View>
     </View>
@@ -1068,11 +1025,7 @@ exports[`ConfirmForm matches snapshot with default props 1`] = `
               "fontFamily": "Poppins-SemiBold",
               "fontSize": 12,
             },
-            {
-              "color": "#979797",
-              "fontWeight": "bold",
-              "marginBottom": 8,
-            },
+            undefined,
           ],
         ]
       }
@@ -1106,10 +1059,7 @@ exports[`ConfirmForm matches snapshot with default props 1`] = `
         }
       >
         <TextInput
-          editable={true}
-          name="transactionFee"
-          onBlur={[Function]}
-          onChangeText={[Function]}
+          editable={false}
           placeholderTextColor="#CACACA"
           style={
             [
@@ -1122,12 +1072,12 @@ exports[`ConfirmForm matches snapshot with default props 1`] = `
                 "paddingLeft": 12,
               },
               {
-                "color": "#343434",
+                "color": "#CACACA",
               },
             ]
           }
           testID="text-input"
-          value=""
+          value="$1"
         />
       </View>
     </View>
@@ -1153,11 +1103,7 @@ exports[`ConfirmForm matches snapshot with default props 1`] = `
               "fontFamily": "Poppins-SemiBold",
               "fontSize": 12,
             },
-            {
-              "color": "#979797",
-              "fontWeight": "bold",
-              "marginBottom": 8,
-            },
+            undefined,
           ],
         ]
       }
@@ -1191,10 +1137,7 @@ exports[`ConfirmForm matches snapshot with default props 1`] = `
         }
       >
         <TextInput
-          editable={true}
-          name="content"
-          onBlur={[Function]}
-          onChangeText={[Function]}
+          editable={false}
           placeholderTextColor="#CACACA"
           style={
             [
@@ -1207,12 +1150,12 @@ exports[`ConfirmForm matches snapshot with default props 1`] = `
                 "paddingLeft": 12,
               },
               {
-                "color": "#343434",
+                "color": "#CACACA",
               },
             ]
           }
           testID="text-input"
-          value=""
+          value="La Lisa transfer"
         />
       </View>
     </View>
@@ -1238,11 +1181,7 @@ exports[`ConfirmForm matches snapshot with default props 1`] = `
               "fontFamily": "Poppins-SemiBold",
               "fontSize": 12,
             },
-            {
-              "color": "#979797",
-              "fontWeight": "bold",
-              "marginBottom": 8,
-            },
+            undefined,
           ],
         ]
       }
@@ -1276,10 +1215,7 @@ exports[`ConfirmForm matches snapshot with default props 1`] = `
         }
       >
         <TextInput
-          editable={true}
-          name="amount"
-          onBlur={[Function]}
-          onChangeText={[Function]}
+          editable={false}
           placeholderTextColor="#CACACA"
           style={
             [
@@ -1292,122 +1228,119 @@ exports[`ConfirmForm matches snapshot with default props 1`] = `
                 "paddingLeft": 12,
               },
               {
-                "color": "#343434",
+                "color": "#CACACA",
               },
             ]
           }
           testID="text-input"
-          value=""
+          value="1"
         />
       </View>
     </View>
   </View>
-  <Text
-    style={
-      [
-        {
-          "color": "#979797",
-          "fontFamily": "Poppins-SemiBold",
-          "fontSize": 12,
-        },
-        {
-          "marginTop": 16,
-        },
-      ]
-    }
-  >
-    Get OTP to verify transaction
-  </Text>
-  <View
-    style={
-      {
-        "alignItems": "flex-start",
-        "flexDirection": "row",
-        "gap": 12,
-        "justifyContent": "flex-start",
-        "marginTop": 16,
-      }
-    }
-  >
+  <View>
     <View
       style={
         {
-          "flex": 7,
-          "minWidth": 0,
+          "alignItems": "flex-end",
+          "flexDirection": "row",
+          "gap": 13,
         }
       }
     >
       <View
         style={
-          [
-            {
-              "alignItems": "center",
-              "borderColor": "#CACACA",
-              "borderRadius": 16,
-              "borderWidth": 1,
-              "flexDirection": "row",
-              "justifyContent": "space-between",
-              "paddingRight": 14,
-            },
-            "",
-            undefined,
-          ]
+          {
+            "flex": 1,
+          }
         }
       >
-        <View
+        <Text
           style={
-            {
-              "alignItems": "center",
-              "flexDirection": "row",
-            }
-          }
-        >
-          <TextInput
-            aria-label="OTP"
-            editable={true}
-            keyboardType="numeric"
-            name="otp"
-            onBlur={[Function]}
-            onChangeText={[Function]}
-            placeholder="OTP"
-            placeholderTextColor="#CACACA"
-            style={
+            [
+              {
+                "color": "#343434",
+                "fontFamily": "Poppins-Regular",
+                "fontSize": 20,
+              },
               [
                 {
-                  "alignItems": "center",
-                  "color": "#343434",
-                  "flex": 1,
-                  "fontSize": 14,
-                  "fontWeight": 500,
-                  "paddingLeft": 12,
+                  "color": "#979797",
+                  "fontFamily": "Poppins-SemiBold",
+                  "fontSize": 12,
                 },
-                {
-                  "color": "#343434",
-                },
-              ]
+                undefined,
+              ],
+            ]
+          }
+          testID="input-label"
+        >
+          Get OTP to verify transaction
+        </Text>
+        <View
+          style={
+            [
+              {
+                "alignItems": "center",
+                "borderColor": "#CACACA",
+                "borderRadius": 16,
+                "borderWidth": 1,
+                "flexDirection": "row",
+                "justifyContent": "space-between",
+                "paddingRight": 14,
+              },
+              "",
+              undefined,
+            ]
+          }
+        >
+          <View
+            style={
+              {
+                "alignItems": "center",
+                "flexDirection": "row",
+              }
             }
-            testID="text-input"
-            value=""
-          />
+          >
+            <TextInput
+              autoComplete="one-time-code"
+              editable={true}
+              keyboardType="number-pad"
+              maxLength={6}
+              onChangeText={[Function]}
+              placeholder=""
+              placeholderTextColor="#CACACA"
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "color": "#343434",
+                    "flex": 1,
+                    "fontSize": 14,
+                    "fontWeight": 500,
+                    "paddingLeft": 12,
+                  },
+                  {
+                    "color": "#343434",
+                  },
+                ]
+              }
+              testID="otp-input"
+              textContentType="oneTimeCode"
+              value=""
+            />
+          </View>
         </View>
       </View>
-    </View>
-    <View
-      style={
-        {
-          "flex": 3,
-        }
-      }
-    >
       <View
         accessibilityHint="Tap to get otp"
         accessibilityLabel="Get OTP"
         accessibilityRole="button"
         accessibilityState={
           {
-            "busy": undefined,
+            "busy": false,
             "checked": undefined,
-            "disabled": undefined,
+            "disabled": false,
             "expanded": undefined,
             "selected": undefined,
           }
@@ -1422,7 +1355,7 @@ exports[`ConfirmForm matches snapshot with default props 1`] = `
         }
         accessible={true}
         collapsable={false}
-        focusable={false}
+        focusable={true}
         onClick={[Function]}
         onResponderGrant={[Function]}
         onResponderMove={[Function]}
@@ -1433,15 +1366,16 @@ exports[`ConfirmForm matches snapshot with default props 1`] = `
         style={
           {
             "alignItems": "center",
-            "backgroundColor": "#C3BDFC",
+            "backgroundColor": "#3629B7",
             "borderRadius": 16,
+            "height": 46,
             "justifyContent": "center",
             "minHeight": 44,
             "opacity": 1,
-            "paddingVertical": 0,
-            "width": "100%",
+            "paddingHorizontal": 18,
           }
         }
+        testID="otp-resend"
       >
         <View
           style={
@@ -1487,9 +1421,9 @@ exports[`ConfirmForm matches snapshot with default props 1`] = `
       accessibilityRole="button"
       accessibilityState={
         {
-          "busy": undefined,
+          "busy": false,
           "checked": undefined,
-          "disabled": true,
+          "disabled": false,
           "expanded": undefined,
           "selected": undefined,
         }
@@ -1504,7 +1438,7 @@ exports[`ConfirmForm matches snapshot with default props 1`] = `
       }
       accessible={true}
       collapsable={false}
-      focusable={false}
+      focusable={true}
       onClick={[Function]}
       onResponderGrant={[Function]}
       onResponderMove={[Function]}
@@ -1519,7 +1453,7 @@ exports[`ConfirmForm matches snapshot with default props 1`] = `
           "borderRadius": 16,
           "justifyContent": "center",
           "minHeight": 44,
-          "opacity": 0.5,
+          "opacity": 1,
           "width": "100%",
         }
       }

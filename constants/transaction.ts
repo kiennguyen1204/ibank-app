@@ -7,3 +7,5 @@ export const TRANSACTION_TYPE = {
   ELECTRIC_BILL: 'electric bill',
   INTERNET_BILL: 'internet bill',
 };
+
+export const TRANSACTION_FREE = 1;
