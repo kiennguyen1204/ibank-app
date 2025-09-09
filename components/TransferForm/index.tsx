@@ -15,7 +15,8 @@ import { useGetCardByCardNumber } from '@/hooks';
 import { ERROR_MESSAGES } from '@/constants';
 
 // Components
-import { Input, Button } from '@/components';
+import Button from '@/components/Button';
+import Input from '@/components/Input';
 
 export interface TransferPayload {
   name: string;
