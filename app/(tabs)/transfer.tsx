@@ -84,7 +84,8 @@ const TransferScreen = () => {
             color={colors.light}
             fontFamily="semiBold"
             size="xs"
-            style={styles.cardText}>
+            style={styles.cardText}
+            numberOfLines={2}>
             Transfer via{'\n'}card number
           </TextCustom>
         </View>
@@ -136,7 +137,6 @@ const styles = StyleSheet.create({
     backgroundColor: colors.primary,
     borderRadius: 15,
     paddingLeft: 16,
-    paddingRight: 24,
     paddingVertical: 16,
     width: 120,
   },

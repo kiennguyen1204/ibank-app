@@ -1,31 +1,30 @@
 import { StyleSheet } from 'react-native';
-import { colors } from '@/themes';
+import { colors, fontFamilies } from '@/themes';
 
 export const styles = StyleSheet.create({
   tabContainer: {
     flexDirection: 'row',
     backgroundColor: colors.light,
-    paddingHorizontal: 20,
+    paddingHorizontal: 30,
     paddingVertical: 20,
-    justifyContent: 'space-around',
+    justifyContent: 'space-between',
     alignItems: 'center',
   },
   tabItem: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 23,
+    paddingHorizontal: 16,
     paddingVertical: 8,
-    borderRadius: 25,
+    borderRadius: 20,
     gap: 8,
-    minWidth: 50,
     justifyContent: 'center',
   },
   activeTab: {
     backgroundColor: colors.primary,
   },
   tabLabel: {
-    fontSize: 16,
-    fontWeight: '500',
+    fontSize: 12,
+    fontFamily: fontFamilies.regular,
     color: colors.light,
   },
 });

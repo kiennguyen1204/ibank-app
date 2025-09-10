@@ -135,14 +135,14 @@ const styles = StyleSheet.create({
   subHeader: {
     paddingTop: 60,
     paddingHorizontal: 24,
-    paddingBottom: 20,
+    paddingBottom: 40,
   },
 
   profileCard: {
     backgroundColor: colors.light,
-    borderRadius: 16,
+    borderRadius: 30,
     alignItems: 'center',
-    marginTop: -15,
+    marginTop: -30,
   },
   avatarWrap: {
     marginTop: -40,
@@ -150,17 +150,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     width: 112,
     height: 112,
-    borderRadius: 56,
-    backgroundColor: colors.light,
     alignSelf: 'center',
-    overflow: 'hidden',
-    borderWidth: 6,
-    borderColor: colors.light,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.1,
-    shadowRadius: 6,
-    elevation: 4,
   },
   name: {
     marginTop: 12,

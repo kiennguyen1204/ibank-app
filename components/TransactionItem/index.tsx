@@ -1,4 +1,5 @@
 import { View } from 'react-native';
+import { memo, useMemo } from 'react';
 
 // Components
 import TextCustom from '../Text';
@@ -50,7 +51,7 @@ const TransactionItem = ({
     return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
   };
 
-  const displayTitle = (() => {
+  const displayTitle = useMemo(() => {
     if (isIncome) {
       if (type && note) {
         return `${capitalizeFirstLetter(type)}: ${note}`;
@@ -68,7 +69,7 @@ const TransactionItem = ({
       return capitalizeFirstLetter(type);
     }
     return 'Transfer';
-  })();
+  }, [isIncome, type, note]);
 
   return (
     <View style={styles.container}>
@@ -98,4 +99,4 @@ const TransactionItem = ({
   );
 };
 
-export default TransactionItem;
+export default memo(TransactionItem);

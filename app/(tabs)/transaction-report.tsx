@@ -85,7 +85,7 @@ const TransactionReportScreen: React.FC = () => {
 const styles = StyleSheet.create({
   wrapperSubHeader: {
     backgroundColor: colors.primary,
-    paddingBottom: 40,
+    paddingBottom: 60,
     paddingTop: 28,
   },
   subHeader: {
@@ -96,9 +96,9 @@ const styles = StyleSheet.create({
 
   profileCard: {
     backgroundColor: colors.light,
-    borderRadius: 16,
+    borderRadius: 30,
     alignItems: 'center',
-    marginTop: -15,
+    marginTop: -30,
   },
 
   container: { flex: 1, backgroundColor: '#fdfdfe' },

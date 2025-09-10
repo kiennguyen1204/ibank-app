@@ -1,4 +1,10 @@
-import { View, StyleSheet } from 'react-native';
+import {
+  View,
+  StyleSheet,
+  StyleProp,
+  ViewStyle,
+  TextStyle,
+} from 'react-native';
 import Constants from 'expo-constants';
 import * as Application from 'expo-application';
 import * as Localization from 'expo-localization';
@@ -10,7 +16,7 @@ import TextCustom from '@/components/Text';
 import { SubHeader } from '@/components';
 
 // Themes
-import { colors } from '@/themes';
+import { colors, fontFamilies } from '@/themes';
 
 // Constants
 import { ROUTES } from '@/constants';
@@ -66,13 +72,15 @@ const AppInformation = () => {
           label="iBank - E-mobile Banking"
           value={appName}
           showValue={false}
+          style={styles.appRow}
+          labelStyle={styles.appLabel}
         />
         <View style={styles.divider} />
         <Row label="Date of manufacture" value={buildDateDisplay} />
         <View style={styles.divider} />
         <Row label="Version" value={String(appVersion)} />
         <View style={styles.divider} />
-        <Row label="Language" value={language} />
+        <Row label="Language" value={language} style={styles.lastRow} />
       </View>
     </LayoutScreen>
   );
@@ -82,21 +90,29 @@ const Row = ({
   label,
   value,
   showValue = true,
+  style,
+  labelStyle,
+  valueStyle,
 }: {
   label: string;
   value: string | number;
   showValue?: boolean;
+  style?: StyleProp<ViewStyle>;
+  labelStyle?: StyleProp<TextStyle>;
+  valueStyle?: StyleProp<TextStyle>;
 }) => (
-  <View style={[styles.item, showValue ? undefined : styles.centerItem]}>
+  <View style={[styles.item, showValue ? undefined : styles.centerItem, style]}>
     <TextCustom
       fontFamily="medium"
-      size="md"
-      style={showValue ? undefined : styles.centerLabel}>
+      style={[showValue ? undefined : styles.centerLabel, labelStyle]}>
       {label}
     </TextCustom>
 
     {showValue ? (
-      <TextCustom fontFamily="semiBold" size="md" color={colors.primary}>
+      <TextCustom
+        fontFamily="semiBold"
+        color={colors.primary}
+        style={valueStyle}>
         {value}
       </TextCustom>
     ) : null}
@@ -124,6 +140,17 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     paddingHorizontal: 8,
     marginTop: 18,
+  },
+  appRow: {
+    borderBottomWidth: 0,
+  },
+  appLabel: {
+    fontSize: 20,
+    textAlign: 'center',
+    fontFamily: fontFamilies.semiBold,
+  },
+  lastRow: {
+    borderBottomWidth: 0,
   },
   item: {
     paddingVertical: 18,

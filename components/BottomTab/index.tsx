@@ -55,13 +55,13 @@ const BottomTabCustom = ({
           const color = isFocused ? colors.light : colors.iconBottomTab;
           switch (route.name) {
             case 'index':
-              return <HomeIcon color={color} />;
+              return <HomeIcon width={20} height={20} color={color} />;
             case 'search':
-              return <SearchIcon color={color} />;
+              return <SearchIcon width={20} height={20} color={color} />;
             case 'messages':
-              return <MailIcon color={color} />;
+              return <MailIcon width={20} height={20} color={color} />;
             case 'setting':
-              return <SettingIcon color={color} />;
+              return <SettingIcon width={20} height={20} color={color} />;
             default:
               return null;
           }

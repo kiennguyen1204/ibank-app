@@ -209,6 +209,7 @@ const RegisterForm = ({ onSubmit, isLoading }: RegisterFormProps) => {
                   editable
                   focusable
                   inputStyle={styles.input}
+                  labelStyle={styles.label}
                 />
               )}
             />
@@ -236,6 +237,7 @@ const RegisterForm = ({ onSubmit, isLoading }: RegisterFormProps) => {
                   ref={nameInputRef}
                   error={error?.message}
                   inputStyle={styles.input}
+                  labelStyle={styles.label}
                 />
               )}
             />
@@ -270,6 +272,7 @@ const RegisterForm = ({ onSubmit, isLoading }: RegisterFormProps) => {
                   keyboardType="phone-pad"
                   error={error?.message}
                   inputStyle={styles.input}
+                  labelStyle={styles.label}
                 />
               )}
             />
@@ -304,6 +307,7 @@ const RegisterForm = ({ onSubmit, isLoading }: RegisterFormProps) => {
                   }
                   onPressIcon={handleTogglePassword}
                   inputStyle={styles.input}
+                  labelStyle={styles.label}
                 />
               )}
             />

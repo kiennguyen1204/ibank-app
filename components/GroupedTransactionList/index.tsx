@@ -1,4 +1,5 @@
 import { View, StyleSheet } from 'react-native';
+import { useMemo, useCallback } from 'react';
 import { FlashList } from '@shopify/flash-list';
 
 // Components
@@ -18,56 +19,57 @@ interface GroupedTransactionListProps {
 const GroupedTransactionList = ({
   groupedData,
 }: GroupedTransactionListProps) => {
-  const renderItem = ({
-    item,
-  }: {
-    item: { type: 'header' | 'transaction'; data: any };
-  }) => {
-    if (item.type === 'header') {
-      return (
-        <View style={styles.headerContainer}>
-          <TextCustom
-            size="sm"
-            fontFamily="semiBold"
-            style={styles.dateHeader}
-            color={colors.text.label}>
-            {item.data.label}
-          </TextCustom>
-        </View>
-      );
-    } else {
-      return (
-        <View>
-          <TransactionItem {...item.data} />
-          <View style={styles.separator} />
-        </View>
-      );
-    }
-  };
-
-  const flattenedData = groupedData.reduce(
-    (acc, group) => {
-      acc.push({ type: 'header' as const, data: group });
-
-      group.transactions.forEach(transaction => {
-        const transformedTransaction: TransactionItemProps = {
-          id: transaction.id.toString(),
-          type: transaction.type,
-          status: transaction.status,
-          amount: transaction.amount,
-          note: transaction.note,
-          date: transaction.date,
-        };
-        acc.push({
-          type: 'transaction' as const,
-          data: transformedTransaction,
-        });
-      });
-
-      return acc;
+  const renderItem = useCallback(
+    ({ item }: { item: { type: 'header' | 'transaction'; data: any } }) => {
+      if (item.type === 'header') {
+        return (
+          <View style={styles.headerContainer}>
+            <TextCustom
+              size="sm"
+              fontFamily="semiBold"
+              style={styles.dateHeader}
+              color={colors.text.label}>
+              {item.data.label}
+            </TextCustom>
+          </View>
+        );
+      } else {
+        return (
+          <View>
+            <TransactionItem {...item.data} />
+            <View style={styles.separator} />
+          </View>
+        );
+      }
     },
-    [] as Array<{ type: 'header' | 'transaction'; data: any }>,
+    [],
   );
+
+  const flattenedData = useMemo(() => {
+    return groupedData.reduce(
+      (acc, group) => {
+        acc.push({ type: 'header' as const, data: group });
+
+        group.transactions.forEach(transaction => {
+          const transformedTransaction: TransactionItemProps = {
+            id: transaction.id.toString(),
+            type: transaction.type,
+            status: transaction.status,
+            amount: transaction.amount,
+            note: transaction.note,
+            date: transaction.date,
+          };
+          acc.push({
+            type: 'transaction' as const,
+            data: transformedTransaction,
+          });
+        });
+
+        return acc;
+      },
+      [] as Array<{ type: 'header' | 'transaction'; data: any }>,
+    );
+  }, [groupedData]);
 
   return (
     <View style={styles.container}>
@@ -79,7 +81,8 @@ const GroupedTransactionList = ({
             : `transaction-${item.data.id}`
         }
         renderItem={renderItem}
-        estimatedItemSize={60}
+        getItemType={item => item.type}
+        estimatedItemSize={80}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.content}
       />
@@ -92,7 +95,6 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   content: {
-    paddingHorizontal: 16,
     paddingBottom: 20,
   },
   headerContainer: {

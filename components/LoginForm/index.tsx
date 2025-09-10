@@ -150,7 +150,7 @@ const LoginForm = ({
                   handleOnChange('email');
                   onChange(value);
                 }}
-                placeholder="Phone Number / Email"
+                placeholder="Phone number / Email"
                 aria-label="Email"
                 value={value}
                 ref={emailInputRef}
@@ -200,7 +200,7 @@ const LoginForm = ({
           </View>
         </View>
         <Link href={ROUTES.FORGOT_PASSWORD} style={styles.forgotText}>
-          Forgot your password?
+          Forgot your password ?
         </Link>
         <Button
           style={styles.signInBtn}

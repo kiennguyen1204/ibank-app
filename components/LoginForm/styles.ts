@@ -9,7 +9,7 @@ export const styles = StyleSheet.create({
   },
   headerSection: {
     backgroundColor: colors.primary,
-    paddingBottom: 40,
+    paddingBottom: 45,
   },
   subHeader: {
     color: colors.light,
@@ -24,9 +24,9 @@ export const styles = StyleSheet.create({
   card: {
     flex: 1,
     backgroundColor: '#fff',
-    borderTopLeftRadius: 24,
-    borderTopRightRadius: 24,
-    marginTop: -20,
+    borderTopLeftRadius: 30,
+    borderTopRightRadius: 30,
+    marginTop: -30,
     paddingHorizontal: 24,
     paddingTop: 32,
   },
@@ -72,6 +72,7 @@ export const styles = StyleSheet.create({
   signInBtn: {
     backgroundColor: colors.primary,
     marginBottom: 32,
+    padding: 14,
   },
   signInText: {
     color: colors.text.reversal,

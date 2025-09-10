@@ -7,7 +7,7 @@ const cardWidth = (SCREEN_WIDTH - 68) / 3 - 12;
 const styles = StyleSheet.create({
   card: {
     backgroundColor: colors.light,
-    borderRadius: 24,
+    borderRadius: 15,
     width: cardWidth,
     height: cardWidth,
     alignItems: 'center',

@@ -9,7 +9,7 @@ export const styles = StyleSheet.create({
   },
   headerSection: {
     backgroundColor: colors.primary,
-    paddingBottom: 40,
+    paddingBottom: 45,
   },
   subHeader: {
     paddingTop: 60,
@@ -22,9 +22,9 @@ export const styles = StyleSheet.create({
   card: {
     flex: 1,
     backgroundColor: '#fff',
-    borderTopLeftRadius: 24,
-    borderTopRightRadius: 24,
-    marginTop: -20,
+    borderTopLeftRadius: 30,
+    borderTopRightRadius: 30,
+    marginTop: -30,
     paddingHorizontal: 24,
     paddingTop: 32,
   },
@@ -47,7 +47,7 @@ export const styles = StyleSheet.create({
   },
 
   inputWrapper: {
-    marginBottom: 10,
+    marginBottom: 24,
   },
   input: {
     fontFamily: fontFamilies.medium,
@@ -65,9 +65,10 @@ export const styles = StyleSheet.create({
   },
   termsCheckbox: {
     marginTop: 4,
+    borderRadius: 4,
   },
   termsText: {
-    color: colors.text.primary,
+    color: colors.dark,
   },
   termsLink: {
     color: colors.primary,
@@ -94,5 +95,8 @@ export const styles = StyleSheet.create({
     fontFamily: fontFamilies.semiBold,
     fontSize: 14,
     marginLeft: 8,
+  },
+  label: {
+    marginBottom: 8,
   },
 });
