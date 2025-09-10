@@ -1,7 +1,7 @@
 import { TCustomClass } from '@/interfaces';
 import Svg, { ClipPath, Defs, G, Path, Rect } from 'react-native-svg';
 
-const HomeIcon = ({
+export const HomeIcon = ({
   width = 24,
   height = 24,
   color = '#FFFFFF',
@@ -22,5 +22,3 @@ const HomeIcon = ({
     </Svg>
   );
 };
-
-export default HomeIcon;

@@ -1,4 +1,4 @@
-import { useQuery, useMutation } from '@tanstack/react-query';
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 
 // Interfaces
 import { ITransaction, CreateTransactionPayload } from '@/interfaces';
@@ -8,6 +8,7 @@ import { ENDPOINTS, TRANSACTION_TYPE } from '@/constants';
 
 // Services
 import { get, patch, post } from '@/services';
+import { useAuthStore } from '@/stores';
 
 export const useGetTransactions = () => {
   return useQuery({
@@ -31,6 +32,10 @@ export const useGetTransactionsByCardId = (cardId: number) => {
 };
 
 export const useCreateTransaction = () => {
+  const queryClient = useQueryClient();
+
+  const [userId] = useAuthStore(state => [state.userId]);
+
   return useMutation<void, Error, CreateTransactionPayload>({
     mutationFn: async ({ fromCard, toCard, amount, note, transactionFee }) => {
       const now = new Date().toISOString();
@@ -68,6 +73,9 @@ export const useCreateTransaction = () => {
 
       await patch(`${ENDPOINTS.CARDS}/${idFromCard}`, fromCardPayload);
       await patch(`${ENDPOINTS.CARDS}/${idToCard}`, toCardPayload);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: [ENDPOINTS.CARDS, userId] });
     },
   });
 };

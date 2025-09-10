@@ -2,10 +2,10 @@ import { View, TouchableOpacity } from 'react-native';
 import { BottomTabBarProps } from '@react-navigation/bottom-tabs';
 
 // Components
-import HomeIcon from '@/components/icons/Home';
-import SearchIcon from '@/components/icons/Search';
-import MailIcon from '@/components/icons/Mail';
-import SettingIcon from '@/components/icons/Setting';
+import { HomeIcon } from '@/components/icons/HomeIcon';
+import { SearchIcon } from '@/components/icons/SearchIcon';
+import { MailIcon } from '@/components/icons/MailIcon';
+import { SettingIcon } from '@/components/icons/SettingIcon';
 import TextCustom from '@/components/Text';
 
 // Style

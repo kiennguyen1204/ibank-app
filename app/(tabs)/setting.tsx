@@ -5,7 +5,7 @@ import { router } from 'expo-router';
 import LayoutScreen from '@/components/LayoutScreen';
 import Avatar from '@/components/Avatar';
 import TextCustom from '@/components/Text';
-import ChevronRight from '@/components/icons/ChevronRight';
+import { ChevronRightIcon } from '@/components/icons/ChevronRightIcon';
 import { SubHeader } from '@/components';
 
 // Stores
@@ -77,7 +77,7 @@ const SettingScreen = () => {
           <TextCustom fontFamily="medium" size="md">
             Password
           </TextCustom>
-          <ChevronRight width={16} height={16} color={colors.text.label} />
+          <ChevronRightIcon width={16} height={16} color={colors.text.label} />
         </TouchableOpacity>
 
         <TouchableOpacity
@@ -86,7 +86,7 @@ const SettingScreen = () => {
           <TextCustom fontFamily="medium" size="md">
             Touch ID
           </TextCustom>
-          <ChevronRight width={16} height={16} color={colors.text.label} />
+          <ChevronRightIcon width={16} height={16} color={colors.text.label} />
         </TouchableOpacity>
 
         <TouchableOpacity
@@ -95,7 +95,7 @@ const SettingScreen = () => {
           <TextCustom fontFamily="medium" size="md">
             Push notification
           </TextCustom>
-          <ChevronRight width={16} height={16} color={colors.text.label} />
+          <ChevronRightIcon width={16} height={16} color={colors.text.label} />
         </TouchableOpacity>
 
         <TouchableOpacity
@@ -104,7 +104,7 @@ const SettingScreen = () => {
           <TextCustom fontFamily="medium" size="md">
             App information
           </TextCustom>
-          <ChevronRight width={16} height={16} color={colors.text.label} />
+          <ChevronRightIcon width={16} height={16} color={colors.text.label} />
         </TouchableOpacity>
 
         <TouchableOpacity

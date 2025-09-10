@@ -17,7 +17,7 @@ type Props = {
   accessibilityLabel?: string;
 };
 
-const FingerprintIcon = ({
+export const FingerprintIcon = ({
   size = 64,
   disabled = false,
   onPress,
@@ -52,5 +52,3 @@ const FingerprintIcon = ({
     </TouchableOpacity>
   );
 };
-
-export default memo(FingerprintIcon);

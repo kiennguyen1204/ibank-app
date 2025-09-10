@@ -3,7 +3,7 @@ import { TCustomClass } from '@/interfaces';
 
 interface ExpenseIconProps extends TCustomClass {}
 
-const ExpenseIcon = ({
+export const ExpenseIcon = ({
   width = 24,
   height = 24,
   color = '#fff',
@@ -13,5 +13,3 @@ const ExpenseIcon = ({
     <Path d="M12 18L15 12H9L12 18Z" fill={color} opacity="0.7" />
   </Svg>
 );
-
-export default ExpenseIcon;

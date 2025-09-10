@@ -1,7 +1,7 @@
 import Svg, { Path } from 'react-native-svg';
 import { TCustomClass } from '@/interfaces';
 
-const CreditCard = ({
+export const CreditCardIcon = ({
   width = 28,
   height = 28,
   color = '#fff',
@@ -24,5 +24,3 @@ const CreditCard = ({
     </Svg>
   );
 };
-
-export default CreditCard;

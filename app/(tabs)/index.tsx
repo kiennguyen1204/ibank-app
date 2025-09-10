@@ -14,7 +14,7 @@ import Avatar from '@/components/Avatar';
 import VirtualCard from '@/components/VirtualCard';
 import CardList from '@/components/CardList';
 import TextCustom from '@/components/Text';
-import BellIcon from '@/components/icons/Bell';
+import { BellIcon } from '@/components/icons/BellIcon';
 
 // Stores
 import { useAuthStore } from '@/stores';

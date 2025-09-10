@@ -8,8 +8,6 @@ export { default as Image } from './Image';
 export { default as Skeleton } from './Skeleton';
 export { default as Avatar } from './Avatar';
 export { default as BiometricSetupPrompt } from './BiometricSetupPrompt';
-export { default as FingerprintIcon } from './icons/FingerprintIcon';
-export { default as FaceIdIcon } from './icons/FaceIdIcon';
 export { default as Biometric } from './Biometric';
 export { default as OTPVerificationTrigger } from './OTPVerificationTrigger';
 export { default as BottomTab } from './BottomTab';
