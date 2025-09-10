@@ -1,4 +1,11 @@
 import { View, StyleSheet } from 'react-native';
+import { useLocalSearchParams, useRouter } from 'expo-router';
+
+// Themes
+import { colors } from '@/themes';
+
+// Constants
+import { IMAGES, ROUTES } from '@/constants';
 
 // Components
 import LayoutScreen from '@/components/LayoutScreen';
@@ -6,15 +13,13 @@ import Image from '@/components/Image';
 import Button from '@/components/Button';
 import TextCustom from '@/components/Text';
 
-// Themes
-import { colors } from '@/themes';
-
-// Constants
-import { IMAGES } from '@/constants';
-
 const TransferSuccessful = () => {
+  const router = useRouter();
+
+  const { amount = 0, name = '' } = useLocalSearchParams();
+
   const handleConfirm = () => {
-    // handle confirm action
+    router.push(ROUTES.HOME);
   };
 
   return (
@@ -49,7 +54,7 @@ const TransferSuccessful = () => {
 
             <TextCustom style={styles.highlight}>
               <TextCustom size="sm" fontFamily="semiBold" color={colors.error}>
-                {'$1,000'}
+                ${amount}
               </TextCustom>
               <TextCustom fontFamily="semiBold" size="sm" color={colors.dark}>
                 {' to '}
@@ -58,7 +63,7 @@ const TransferSuccessful = () => {
                 size="sm"
                 fontFamily="semiBold"
                 color={colors.primary}>
-                {'Amanda!'}
+                {name!}
               </TextCustom>
             </TextCustom>
           </View>

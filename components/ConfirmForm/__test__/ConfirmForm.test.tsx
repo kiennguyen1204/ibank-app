@@ -11,7 +11,25 @@ const props = {
   from: '1223****2333',
   content: 'La Lisa transfer',
   name: 'La Lisa',
+  transactionFee: 0.3,
 };
+
+jest.mock('@react-native-firebase/auth', () => ({
+  getAuth: jest.fn(() => ({})),
+  signInWithPhoneNumber: jest.fn(async (_auth, _phone) => ({
+    verificationId: 'test-verification-id',
+  })),
+  PhoneAuthProvider: {
+    credential: jest.fn((verificationId: string, code: string) => ({
+      providerId: 'phone',
+      verificationId,
+      code,
+    })),
+  },
+  signInWithCredential: jest.fn(async (_auth, _credential) => ({
+    user: { uid: 'uid-test' },
+  })),
+}));
 
 describe('ConfirmForm', () => {
   const mockOnConfirm = jest.fn();

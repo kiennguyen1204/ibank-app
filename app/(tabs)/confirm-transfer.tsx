@@ -1,11 +1,26 @@
 import { View, StyleSheet } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 
-// Components
-import { ConfirmForm, LayoutScreen, SubHeader } from '@/components';
-
 // Themes
 import { colors } from '@/themes';
+
+// Constants
+import { OTP_NUMBER, ROUTES, TRANSACTION_FEE } from '@/constants';
+
+// Hooks
+import {
+  useCreateTransaction,
+  useFirebasePhoneAuth,
+  useGetCardByCardNumber,
+  useGetCardsByUserId,
+} from '@/hooks';
+
+// Stores
+import { useAuthStore } from '@/stores';
+
+// Components
+import { LayoutScreen, SubHeader } from '@/components';
+import ConfirmForm from '@/components/ConfirmForm';
 
 type CardInfo = {
   cardNumber: string;
@@ -13,6 +28,7 @@ type CardInfo = {
   content: string;
   from: string;
   name: string;
+  fromUserId: string;
 };
 
 const ConfirmScreen = () => {
@@ -24,10 +40,51 @@ const ConfirmScreen = () => {
     amount = 0,
     content = '',
     name = '',
+    fromUserId,
   } = useLocalSearchParams<CardInfo>();
 
+  const { confirmOtp, sendOtp, isLoading, error = '' } = useFirebasePhoneAuth();
+  const { data: fromCard } = useGetCardsByUserId(fromUserId);
+
+  const { mutateAsync: getCardByCardNumber, isPending: isPendingCard } =
+    useGetCardByCardNumber();
+  const {
+    mutateAsync: createTransaction,
+    isPending: isPendingCreateTransaction,
+  } = useCreateTransaction();
+
+  const { user } = useAuthStore();
+
+  const { phone = '' } = user;
+
+  const handleSentOTP = () => {
+    phone && sendOtp(phone);
+  };
+
   // handle confirm transfer
-  const handleConfirm = () => {};
+  const handleConfirm = async (code: string) => {
+    if (!code || code.length < OTP_NUMBER) return;
+    const ok = await confirmOtp(code);
+
+    if (ok) {
+      const toCard = await getCardByCardNumber(cardNumber);
+
+      if (fromCard && toCard) {
+        createTransaction({
+          fromCard: fromCard[0],
+          toCard,
+          amount: Number(amount),
+          note: content,
+          transactionFee: TRANSACTION_FEE,
+        });
+
+        router.push({
+          pathname: ROUTES.TRANSFER_SUCCESSFUL,
+          params: { amount, name },
+        });
+      }
+    }
+  };
 
   const handleBack = () => router.back();
 
@@ -41,11 +98,15 @@ const ConfirmScreen = () => {
 
       <ConfirmForm
         onConfirm={handleConfirm}
+        onSentOTP={handleSentOTP}
         from={from}
+        isLoading={isLoading || isPendingCard || isPendingCreateTransaction}
+        error={error}
         cardNumber={cardNumber}
         amount={amount.toString()}
         content={content}
         name={name}
+        transactionFee={TRANSACTION_FEE}
       />
     </LayoutScreen>
   );
