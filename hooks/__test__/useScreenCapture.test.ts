@@ -68,33 +68,33 @@ describe('useScreenCapture', () => {
     expect(typeof result.current.allowScreenCapture).toBe('function');
   });
 
-  it('should handle errors gracefully', () => {
+  it('should handle errors gracefully', async () => {
     const consoleSpy = jest.spyOn(console, 'warn').mockImplementation();
     mockPreventScreenCapture.mockRejectedValue(new Error('Test error'));
 
     renderHook(() => useScreenCapture());
 
-    // Wait for async operation
-    setTimeout(() => {
-      expect(consoleSpy).toHaveBeenCalledWith(
-        'Failed to prevent initial screen capture:',
-        expect.any(Error),
-      );
-    }, 0);
+    // Wait for async operation to complete
+    await new Promise(resolve => setTimeout(resolve, 10));
+
+    expect(consoleSpy).toHaveBeenCalledWith(
+      'Failed to prevent initial screen capture:',
+      expect.any(Error),
+    );
 
     consoleSpy.mockRestore();
   });
 
-  it('should not log errors when logErrors is false', () => {
+  it('should not log errors when logErrors is false', async () => {
     const consoleSpy = jest.spyOn(console, 'warn').mockImplementation();
     mockPreventScreenCapture.mockRejectedValue(new Error('Test error'));
 
     renderHook(() => useScreenCapture({ logErrors: false }));
 
-    // Wait for async operation
-    setTimeout(() => {
-      expect(consoleSpy).not.toHaveBeenCalled();
-    }, 0);
+    // Wait for async operation to complete
+    await new Promise(resolve => setTimeout(resolve, 10));
+
+    expect(consoleSpy).not.toHaveBeenCalled();
 
     consoleSpy.mockRestore();
   });

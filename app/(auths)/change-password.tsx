@@ -15,15 +15,13 @@ import { colors } from '@/themes';
 import { useChangePassword, useCheckPhoneExists } from '@/hooks';
 
 // Components
-import {
-  SubHeader,
-  LayoutScreen,
-  Button,
-  Input,
-  Hidden,
-  Show,
-  ScreenCaptureHandler,
-} from '@/components';
+import SubHeader from '@/components/SubHeader';
+import LayoutScreen from '@/components/LayoutScreen';
+import Button from '@/components/Button';
+import Input from '@/components/Input';
+import Hidden from '@/components/icons/Hide';
+import Show from '@/components/icons/Show';
+import ScreenCaptureHandler from '@/components/ScreenCaptureHandler';
 
 type ChangePasswordPayload = {
   password: string;

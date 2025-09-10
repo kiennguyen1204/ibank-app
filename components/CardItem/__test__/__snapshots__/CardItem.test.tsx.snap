@@ -36,7 +36,7 @@ exports[`CardItem renders title and icon 1`] = `
     {
       "alignItems": "center",
       "backgroundColor": "#FFFFFF",
-      "borderRadius": 24,
+      "borderRadius": 15,
       "elevation": 2,
       "height": 215.33333333333334,
       "justifyContent": "center",

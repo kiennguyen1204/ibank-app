@@ -44,13 +44,13 @@ jest.mock('@react-native-firebase/auth', () => ({
   ),
 }));
 
-jest.mock('@/services', () => ({
+// Mock biometricAuthService
+jest.mock('@/services/biometricAuth', () => ({
   biometricAuthService: {
-    isBiometricEnabled: jest.fn().mockResolvedValue(false),
-    enableBiometric: jest.fn().mockResolvedValue(true),
-    disableBiometric: jest.fn().mockResolvedValue(undefined),
-    authenticateWithBiometric: jest.fn().mockResolvedValue({ success: false }),
-    getStoredUserData: jest.fn().mockResolvedValue({ success: false }),
+    isBiometricEnabled: jest.fn(() => Promise.resolve(false)),
+    enableBiometric: jest.fn(),
+    disableBiometric: jest.fn(),
+    authenticateWithBiometric: jest.fn(),
   },
 }));
 

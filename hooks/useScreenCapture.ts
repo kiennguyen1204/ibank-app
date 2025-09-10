@@ -21,17 +21,37 @@ export const useScreenCapture = (options: UseScreenCaptureOptions = {}) => {
     const handleAppStateChange = async (nextAppState: AppStateStatus) => {
       if (!mounted) return;
 
-      if (nextAppState === 'background' || nextAppState === 'inactive') {
-        // Always prevent screen capture when app goes to background
-        await ScreenCapture.preventScreenCaptureAsync();
-      } else if (nextAppState === 'active' && allowOnActive) {
-        // Only allow screen capture when app becomes active if explicitly enabled
-        await ScreenCapture.allowScreenCaptureAsync();
+      try {
+        if (nextAppState === 'background' || nextAppState === 'inactive') {
+          // Always prevent screen capture when app goes to background
+          await ScreenCapture.preventScreenCaptureAsync();
+        } else if (nextAppState === 'active' && allowOnActive) {
+          // Only allow screen capture when app becomes active if explicitly enabled
+          await ScreenCapture.allowScreenCaptureAsync();
+        }
+      } catch (error) {
+        if (logErrors) {
+          console.warn(
+            'Failed to handle app state change screen capture:',
+            error,
+          );
+        }
       }
     };
-    if (preventOnMount) {
-      ScreenCapture.preventScreenCaptureAsync();
-    }
+
+    const initializeScreenCapture = async () => {
+      if (preventOnMount) {
+        try {
+          await ScreenCapture.preventScreenCaptureAsync();
+        } catch (error) {
+          if (logErrors) {
+            console.warn('Failed to prevent initial screen capture:', error);
+          }
+        }
+      }
+    };
+
+    initializeScreenCapture();
 
     // Listen for app state changes
     const subscription = AppState.addEventListener(
@@ -43,17 +63,33 @@ export const useScreenCapture = (options: UseScreenCaptureOptions = {}) => {
       mounted = false;
       subscription?.remove();
       if (preventOnMount && allowOnActive) {
-        ScreenCapture.allowScreenCaptureAsync();
+        ScreenCapture.allowScreenCaptureAsync().catch(error => {
+          if (logErrors) {
+            console.warn('Failed to allow screen capture on cleanup:', error);
+          }
+        });
       }
     };
   }, [preventOnMount, allowOnActive, logErrors]);
 
   const preventScreenCapture = async () => {
-    await ScreenCapture.preventScreenCaptureAsync();
+    try {
+      await ScreenCapture.preventScreenCaptureAsync();
+    } catch (error) {
+      if (logErrors) {
+        console.warn('Failed to prevent screen capture:', error);
+      }
+    }
   };
 
   const allowScreenCapture = async () => {
-    await ScreenCapture.allowScreenCaptureAsync();
+    try {
+      await ScreenCapture.allowScreenCaptureAsync();
+    } catch (error) {
+      if (logErrors) {
+        console.warn('Failed to allow screen capture:', error);
+      }
+    }
   };
 
   return {

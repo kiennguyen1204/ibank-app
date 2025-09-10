@@ -142,7 +142,7 @@ exports[`CardList renders correctly with image and store name 1`] = `
               {
                 "alignItems": "center",
                 "backgroundColor": "#FFFFFF",
-                "borderRadius": 24,
+                "borderRadius": 15,
                 "elevation": 2,
                 "height": 215.33333333333334,
                 "justifyContent": "center",
@@ -246,7 +246,7 @@ exports[`CardList renders correctly with image and store name 1`] = `
               {
                 "alignItems": "center",
                 "backgroundColor": "#FFFFFF",
-                "borderRadius": 24,
+                "borderRadius": 15,
                 "elevation": 2,
                 "height": 215.33333333333334,
                 "justifyContent": "center",
@@ -350,7 +350,7 @@ exports[`CardList renders correctly with image and store name 1`] = `
               {
                 "alignItems": "center",
                 "backgroundColor": "#FFFFFF",
-                "borderRadius": 24,
+                "borderRadius": 15,
                 "elevation": 2,
                 "height": 215.33333333333334,
                 "justifyContent": "center",
@@ -476,7 +476,7 @@ exports[`CardList renders correctly with image and store name 1`] = `
               {
                 "alignItems": "center",
                 "backgroundColor": "#FFFFFF",
-                "borderRadius": 24,
+                "borderRadius": 15,
                 "elevation": 2,
                 "height": 215.33333333333334,
                 "justifyContent": "center",
@@ -580,7 +580,7 @@ exports[`CardList renders correctly with image and store name 1`] = `
               {
                 "alignItems": "center",
                 "backgroundColor": "#FFFFFF",
-                "borderRadius": 24,
+                "borderRadius": 15,
                 "elevation": 2,
                 "height": 215.33333333333334,
                 "justifyContent": "center",
@@ -684,7 +684,7 @@ exports[`CardList renders correctly with image and store name 1`] = `
               {
                 "alignItems": "center",
                 "backgroundColor": "#FFFFFF",
-                "borderRadius": 24,
+                "borderRadius": 15,
                 "elevation": 2,
                 "height": 215.33333333333334,
                 "justifyContent": "center",
@@ -810,7 +810,7 @@ exports[`CardList renders correctly with image and store name 1`] = `
               {
                 "alignItems": "center",
                 "backgroundColor": "#FFFFFF",
-                "borderRadius": 24,
+                "borderRadius": 15,
                 "elevation": 2,
                 "height": 215.33333333333334,
                 "justifyContent": "center",
@@ -914,7 +914,7 @@ exports[`CardList renders correctly with image and store name 1`] = `
               {
                 "alignItems": "center",
                 "backgroundColor": "#FFFFFF",
-                "borderRadius": 24,
+                "borderRadius": 15,
                 "elevation": 2,
                 "height": 215.33333333333334,
                 "justifyContent": "center",
@@ -1018,7 +1018,7 @@ exports[`CardList renders correctly with image and store name 1`] = `
               {
                 "alignItems": "center",
                 "backgroundColor": "#FFFFFF",
-                "borderRadius": 24,
+                "borderRadius": 15,
                 "elevation": 2,
                 "height": 215.33333333333334,
                 "justifyContent": "center",
