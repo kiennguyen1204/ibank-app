@@ -3,7 +3,7 @@ import { TCustomClass } from '@/interfaces';
 
 interface IncomeIconProps extends TCustomClass {}
 
-const IncomeIcon = ({
+export const IncomeIcon = ({
   width = 24,
   height = 24,
   color = '#fff',
@@ -13,5 +13,3 @@ const IncomeIcon = ({
     <Path d="M12 6L9 12H15L12 6Z" fill={color} opacity="0.7" />
   </Svg>
 );
-
-export default IncomeIcon;

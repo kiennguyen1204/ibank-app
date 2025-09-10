@@ -17,7 +17,7 @@ type Props = {
   accessibilityLabel?: string;
 };
 
-const FaceIdIcon = ({
+export const FaceIdIcon = ({
   size = 64,
   disabled = false,
   onPress,
@@ -54,5 +54,3 @@ const FaceIdIcon = ({
     </TouchableOpacity>
   );
 };
-
-export default memo(FaceIdIcon);

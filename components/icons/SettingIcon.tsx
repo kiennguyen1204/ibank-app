@@ -1,7 +1,7 @@
 import { TCustomClass } from '@/interfaces';
 import Svg, { ClipPath, Defs, G, Path, Rect } from 'react-native-svg';
 
-const SettingIcon = ({
+export const SettingIcon = ({
   width = 24,
   height = 24,
   color = '#FFFFFF',
@@ -32,5 +32,3 @@ const SettingIcon = ({
     </Svg>
   );
 };
-
-export default SettingIcon;

@@ -1,7 +1,7 @@
 import { TCustomClass } from '@/interfaces';
 import Svg, { Path } from 'react-native-svg';
 
-const SearchIcon = ({
+export const SearchIcon = ({
   width = 24,
   height = 24,
   color = '#FFFFFF',
@@ -23,5 +23,3 @@ const SearchIcon = ({
     </Svg>
   );
 };
-
-export default SearchIcon;

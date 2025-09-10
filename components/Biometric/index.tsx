@@ -1,11 +1,10 @@
 import { StyleProp, View, ViewStyle, TouchableOpacity } from 'react-native';
 
 // Components
-import FingerprintIcon from '../icons/FingerprintIcon';
-import FaceIdIcon from '../icons/FaceIdIcon';
 
 // Hooks
 import { useBiometric } from '@/hooks';
+import { FaceIdIcon, FingerprintIcon } from '../icons';
 
 export type Mode = 'fingerprint' | 'face';
 

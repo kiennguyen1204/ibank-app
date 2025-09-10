@@ -11,9 +11,9 @@ import { colors } from '@/themes';
 import Button from '@/components/Button';
 import Biometric from '@/components/Biometric';
 import BiometricSetupPrompt from '../BiometricSetupPrompt';
-import Hidden from '@/components/icons/Hide';
+import { HiddenIcon } from '@/components/icons/HideIcon';
 import Input from '@/components/Input';
-import Show from '@/components/icons/Show';
+import { ShowIcon } from '@/components/icons/ShowIcon';
 
 import TextCustom from '../Text';
 
@@ -204,9 +204,9 @@ const LoginForm = ({
                     error={error?.message}
                     rightIcon={
                       passwordVisible ? (
-                        <Hidden color={colors.icon} />
+                        <HiddenIcon color={colors.icon} />
                       ) : (
-                        <Show color={colors.icon} />
+                        <ShowIcon color={colors.icon} />
                       )
                     }
                     onPressIcon={handleTogglePassword}

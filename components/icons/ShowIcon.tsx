@@ -1,7 +1,11 @@
 import { TCustomClass } from '@/interfaces';
 import Svg, { Path } from 'react-native-svg';
 
-const Show = ({ width = 20, height = 20, color = '#ffffff' }: TCustomClass) => (
+export const ShowIcon = ({
+  width = 20,
+  height = 20,
+  color = '#ffffff',
+}: TCustomClass) => (
   <Svg
     testID="show-icon"
     width={width}
@@ -24,5 +28,3 @@ const Show = ({ width = 20, height = 20, color = '#ffffff' }: TCustomClass) => (
     />
   </Svg>
 );
-
-export default Show;

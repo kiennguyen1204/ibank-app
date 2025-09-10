@@ -2,7 +2,7 @@ import Svg, { Path } from 'react-native-svg';
 
 import { TCustomClass } from '@/interfaces';
 
-const BellIcon = ({
+export const BellIcon = ({
   width = 20,
   height = 20,
   color = '#FFFFFF',
@@ -18,5 +18,3 @@ const BellIcon = ({
     />
   </Svg>
 );
-
-export default BellIcon;

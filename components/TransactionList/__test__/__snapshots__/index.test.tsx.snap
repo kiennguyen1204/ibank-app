@@ -24,6 +24,7 @@ exports[`TransactionList renders all transaction items 1`] = `
         {
           "amount": 1200,
           "color": "#FF5A5F",
+          "date": "2024-10-01",
           "icon": "wallet",
           "id": "1",
           "status": "Successfully",
@@ -33,6 +34,7 @@ exports[`TransactionList renders all transaction items 1`] = `
         {
           "amount": 480,
           "color": "#2196F3",
+          "date": "2024-10-02",
           "icon": "wallet",
           "id": "2",
           "status": "Successfully",
@@ -42,6 +44,7 @@ exports[`TransactionList renders all transaction items 1`] = `
         {
           "amount": 500,
           "color": "#FFB300",
+          "date": "2024-10-03",
           "icon": "wallet",
           "id": "3",
           "status": "Successfully",
@@ -51,6 +54,7 @@ exports[`TransactionList renders all transaction items 1`] = `
         {
           "amount": 100,
           "color": "#26C6DA",
+          "date": "2024-10-04",
           "icon": "wallet",
           "id": "4",
           "status": "Successfully",

@@ -2,7 +2,7 @@ import Svg, { Path } from 'react-native-svg';
 
 import { TCustomClass } from '@/interfaces';
 
-const ChevronLeft = ({
+export const ChevronLeftIcon = ({
   width = 20,
   height = 20,
   color = '#FFFFFF',
@@ -16,5 +16,3 @@ const ChevronLeft = ({
     />
   </Svg>
 );
-
-export default ChevronLeft;

@@ -9,10 +9,10 @@ import { colors } from '@/themes';
 
 // Components
 import Button from '@/components/Button';
-import Hidden from '@/components/icons/Hide';
+import { HiddenIcon } from '@/components/icons/HideIcon';
 import Input from '@/components/Input';
 import SubHeader from '@/components/SubHeader';
-import Show from '@/components/icons/Show';
+import { ShowIcon } from '@/components/icons/ShowIcon';
 
 import TextCustom from '@/components/Text';
 
@@ -300,9 +300,9 @@ const RegisterForm = ({ onSubmit, isLoading }: RegisterFormProps) => {
                   error={error?.message}
                   rightIcon={
                     passwordVisible ? (
-                      <Hidden color={colors.icon} />
+                      <HiddenIcon color={colors.icon} />
                     ) : (
-                      <Show color={colors.icon} />
+                      <ShowIcon color={colors.icon} />
                     )
                   }
                   onPressIcon={handleTogglePassword}
