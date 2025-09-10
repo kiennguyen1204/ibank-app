@@ -21,6 +21,7 @@ import {
   SubHeader,
   TransferForm,
   TextCustom,
+  ScreenCaptureHandler,
 } from '@/components';
 import { TransferPayload } from '@/components/TransferForm';
 
@@ -57,41 +58,43 @@ const TransferScreen = () => {
     <LayoutScreen
       accessibilityLabel="Transfer Screen"
       safeAreaStyle={styles.container}>
-      <View style={styles.headerSection}>
-        <SubHeader title="Transfer" onBackPress={handleBack} />
-      </View>
-      <View style={styles.accountSection}>
-        <Input
-          value={formattedCardNumber}
-          editable={false}
-          label="Account"
-          isDisable
-        />
-        <TextCustom size="xs" style={styles.balance}>
-          Available balance: {balance}$
-        </TextCustom>
-      </View>
-      <View style={styles.transactionTypeSection}>
-        <TextCustom
-          color={colors.text.label}
-          size="xs"
-          fontFamily="semiBold"
-          style={styles.sectionTitle}>
-          Type transaction
-        </TextCustom>
-        <View style={styles.transferTypeCard}>
-          <CreditCardIcon />
-          <TextCustom
-            color={colors.light}
-            fontFamily="semiBold"
-            size="xs"
-            style={styles.cardText}
-            numberOfLines={2}>
-            Transfer via{'\n'}card number
+      <ScreenCaptureHandler style={{ flex: 1 }}>
+        <View style={styles.headerSection}>
+          <SubHeader title="Transfer" onBackPress={handleBack} />
+        </View>
+        <View style={styles.accountSection}>
+          <Input
+            value={formattedCardNumber}
+            editable={false}
+            label="Account"
+            isDisable
+          />
+          <TextCustom size="xs" style={styles.balance}>
+            Available balance: {balance}$
           </TextCustom>
         </View>
-      </View>
-      <TransferForm onSubmit={handleSubmit} balance={balance} />
+        <View style={styles.transactionTypeSection}>
+          <TextCustom
+            color={colors.text.label}
+            size="xs"
+            fontFamily="semiBold"
+            style={styles.sectionTitle}>
+            Type transaction
+          </TextCustom>
+          <View style={styles.transferTypeCard}>
+            <CreditCardIcon />
+            <TextCustom
+              color={colors.light}
+              fontFamily="semiBold"
+              size="xs"
+              style={styles.cardText}
+              numberOfLines={2}>
+              Transfer via{'\n'}card number
+            </TextCustom>
+          </View>
+        </View>
+        <TransferForm onSubmit={handleSubmit} balance={balance} />
+      </ScreenCaptureHandler>
     </LayoutScreen>
   );
 };

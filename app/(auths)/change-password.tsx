@@ -22,6 +22,7 @@ import {
   Input,
   Hidden,
   Show,
+  ScreenCaptureHandler,
 } from '@/components';
 
 type ChangePasswordPayload = {
@@ -114,79 +115,39 @@ const ChangePasswordScreen = () => {
 
   return (
     <LayoutScreen accessibilityLabel="Change password screen">
-      <View style={styles.container}>
-        <SubHeader title="Change password" onBackPress={goBack} />
+      <ScreenCaptureHandler style={{ flex: 1 }}>
+        <View style={styles.container}>
+          <SubHeader title="Change password" onBackPress={goBack} />
 
-        <View style={styles.otpWrapper}>
-          <Controller
-            name="password"
-            control={control}
-            rules={{
-              required: ERROR_MESSAGES.FIELD_REQUIRED('Password'),
-              minLength: {
-                value: 8,
-                message: ERROR_MESSAGES.PASSWORD_TOO_LONG,
-              },
-              pattern: {
-                value: REGEX.PASSWORD,
-                message: ERROR_MESSAGES.INVALID_PASSWORD,
-              },
-              validate: (value: string) => {
-                const confirm = watch('confirmPassword');
-
-                if (confirm && confirm !== value) {
-                  setError('confirmPassword', {
-                    type: 'manual',
-                    message: ERROR_MESSAGES.PASSWORD_NOT_MATCH,
-                  });
-
-                  return true;
-                } else {
-                  clearErrors('confirmPassword');
-
-                  return true;
-                }
-              },
-            }}
-            render={({
-              field: { onChange, value, ...rest },
-              fieldState: { error },
-            }) => (
-              <Input
-                {...rest}
-                onChangeText={(val: string) => {
-                  handleOnChange('password');
-                  onChange(val);
-                }}
-                label="Type your new password"
-                aria-label="Password"
-                value={value}
-                secureTextEntry={!passwordVisible}
-                rightIcon={
-                  passwordVisible ? (
-                    <Hidden color={colors.icon} />
-                  ) : (
-                    <Show color={colors.icon} />
-                  )
-                }
-                onPressIcon={handleTogglePassword}
-                autoCapitalize="none"
-                error={error?.message}
-                editable
-                focusable
-              />
-            )}
-          />
-
-          <View style={styles.confirmPassword}>
+          <View style={styles.otpWrapper}>
             <Controller
-              name="confirmPassword"
+              name="password"
               control={control}
               rules={{
-                required: ERROR_MESSAGES.FIELD_REQUIRED('Confirm Password'),
+                required: ERROR_MESSAGES.FIELD_REQUIRED('Password'),
+                minLength: {
+                  value: 8,
+                  message: ERROR_MESSAGES.PASSWORD_TOO_LONG,
+                },
+                pattern: {
+                  value: REGEX.PASSWORD,
+                  message: ERROR_MESSAGES.INVALID_PASSWORD,
+                },
                 validate: (value: string) => {
-                  if (watch('password') !== value)
-                    return ERROR_MESSAGES.PASSWORD_NOT_MATCH;
+                  const confirm = watch('confirmPassword');
+
+                  if (confirm && confirm !== value) {
+                    setError('confirmPassword', {
+                      type: 'manual',
+                      message: ERROR_MESSAGES.PASSWORD_NOT_MATCH,
+                    });
+
+                    return true;
+                  } else {
+                    clearErrors('confirmPassword');
+
+                    return true;
+                  }
                 },
               }}
               render={({
@@ -199,18 +160,18 @@ const ChangePasswordScreen = () => {
                     handleOnChange('password');
                     onChange(val);
                   }}
-                  label="Confirm password"
-                  aria-label="confirmPassword"
+                  label="Type your new password"
+                  aria-label="Password"
                   value={value}
-                  secureTextEntry={!confirmPasswordVisible}
+                  secureTextEntry={!passwordVisible}
                   rightIcon={
-                    confirmPasswordVisible ? (
+                    passwordVisible ? (
                       <Hidden color={colors.icon} />
                     ) : (
                       <Show color={colors.icon} />
                     )
                   }
-                  onPressIcon={handleToggleConfirmPassword}
+                  onPressIcon={handleTogglePassword}
                   autoCapitalize="none"
                   error={error?.message}
                   editable
@@ -218,16 +179,58 @@ const ChangePasswordScreen = () => {
                 />
               )}
             />
-          </View>
 
-          <Button
-            style={styles.btn}
-            onPress={handleSubmit(onSubmit)}
-            title="Change password"
-            disabled={isDisableSubmit}
-          />
+            <View style={styles.confirmPassword}>
+              <Controller
+                name="confirmPassword"
+                control={control}
+                rules={{
+                  required: ERROR_MESSAGES.FIELD_REQUIRED('Confirm Password'),
+                  validate: (value: string) => {
+                    if (watch('password') !== value)
+                      return ERROR_MESSAGES.PASSWORD_NOT_MATCH;
+                  },
+                }}
+                render={({
+                  field: { onChange, value, ...rest },
+                  fieldState: { error },
+                }) => (
+                  <Input
+                    {...rest}
+                    onChangeText={(val: string) => {
+                      handleOnChange('password');
+                      onChange(val);
+                    }}
+                    label="Confirm password"
+                    aria-label="confirmPassword"
+                    value={value}
+                    secureTextEntry={!confirmPasswordVisible}
+                    rightIcon={
+                      confirmPasswordVisible ? (
+                        <Hidden color={colors.icon} />
+                      ) : (
+                        <Show color={colors.icon} />
+                      )
+                    }
+                    onPressIcon={handleToggleConfirmPassword}
+                    autoCapitalize="none"
+                    error={error?.message}
+                    editable
+                    focusable
+                  />
+                )}
+              />
+            </View>
+
+            <Button
+              style={styles.btn}
+              onPress={handleSubmit(onSubmit)}
+              title="Change password"
+              disabled={isDisableSubmit}
+            />
+          </View>
         </View>
-      </View>
+      </ScreenCaptureHandler>
     </LayoutScreen>
   );
 };

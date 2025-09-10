@@ -14,10 +14,14 @@ import {
 import { biometricAuthService } from '@/services/biometricAuth';
 
 // Components
-import { LoginForm, LayoutScreen } from '@/components';
+import LoginForm from '@/components/LoginForm';
+import LayoutScreen from '@/components/LayoutScreen';
+import ScreenCaptureHandler from '@/components/ScreenCaptureHandler';
 
 // Hooks
 import { useAuthSignIn } from '@/hooks/useAuth';
+
+// Stores
 import { useAuthStore } from '@/stores';
 
 const SignInScreen = () => {
@@ -85,11 +89,13 @@ const SignInScreen = () => {
 
   return (
     <LayoutScreen accessibilityLabel="Login screen">
-      <LoginForm
-        onSubmit={handleSubmit}
-        isLoading={isPending}
-        onBiometricSuccess={handleBiometricSuccess}
-      />
+      <ScreenCaptureHandler style={{ flex: 1 }}>
+        <LoginForm
+          onSubmit={handleSubmit}
+          isLoading={isPending}
+          onBiometricSuccess={handleBiometricSuccess}
+        />
+      </ScreenCaptureHandler>
     </LayoutScreen>
   );
 };

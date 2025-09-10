@@ -23,6 +23,7 @@ import {
   Button,
   Input,
   TextCustom,
+  ScreenCaptureHandler,
 } from '@/components';
 
 type ForgotPasswordPayload = {
@@ -95,48 +96,50 @@ const ForgotPasswordScreen = () => {
 
   return (
     <LayoutScreen accessibilityLabel="Login screen">
-      <View style={styles.container}>
-        <SubHeader title="Forgot password" onBackPress={goBack} />
+      <ScreenCaptureHandler style={{ flex: 1 }}>
+        <View style={styles.container}>
+          <SubHeader title="Forgot password" onBackPress={goBack} />
 
-        <View style={styles.formWrapper}>
-          <Controller
-            name="phone"
-            control={control}
-            rules={FORGOT_PASSWORD_VALIDATION_RULES.phone}
-            render={({
-              field: { onChange, value, ...rest },
-              fieldState: { error },
-            }) => (
-              <Input
-                {...rest}
-                value={value}
-                label="Type your phone number"
-                placeholder="Phone number"
-                accessibilityLabel="Phone number"
-                keyboardType="number-pad"
-                maxLength={MAX_PHONE_NUMBER}
-                onChangeText={(v: string) => {
-                  handleOnChange('phone');
-                  onChange(formatVNPhoneDisplay(v));
-                }}
-                error={error?.message}
-              />
-            )}
-          />
+          <View style={styles.formWrapper}>
+            <Controller
+              name="phone"
+              control={control}
+              rules={FORGOT_PASSWORD_VALIDATION_RULES.phone}
+              render={({
+                field: { onChange, value, ...rest },
+                fieldState: { error },
+              }) => (
+                <Input
+                  {...rest}
+                  value={value}
+                  label="Type your phone number"
+                  placeholder="Phone number"
+                  accessibilityLabel="Phone number"
+                  keyboardType="number-pad"
+                  maxLength={MAX_PHONE_NUMBER}
+                  onChangeText={(v: string) => {
+                    handleOnChange('phone');
+                    onChange(formatVNPhoneDisplay(v));
+                  }}
+                  error={error?.message}
+                />
+              )}
+            />
 
-          <TextCustom style={styles.text}>
-            We texted you a code to verify your phone number
-          </TextCustom>
+            <TextCustom style={styles.text}>
+              We texted you a code to verify your phone number
+            </TextCustom>
 
-          <Button
-            title="Sent"
-            style={styles.button}
-            disabled={isDisableSubmit}
-            isLoading={isLoading}
-            onPress={handleSubmit(handleSentOTP)}
-          />
+            <Button
+              title="Sent"
+              style={styles.button}
+              disabled={isDisableSubmit}
+              isLoading={isLoading}
+              onPress={handleSubmit(handleSentOTP)}
+            />
+          </View>
         </View>
-      </View>
+      </ScreenCaptureHandler>
     </LayoutScreen>
   );
 };

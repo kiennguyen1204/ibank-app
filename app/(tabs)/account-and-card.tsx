@@ -17,7 +17,12 @@ import { colors, fontFamilies } from '@/themes';
 // Components
 import Button from '@/components/Button';
 import VirtualCard from '@/components/VirtualCard';
-import { Avatar, SubHeader, TextCustom } from '@/components';
+import {
+  Avatar,
+  SubHeader,
+  TextCustom,
+  ScreenCaptureHandler,
+} from '@/components';
 
 const TABS = {
   ACCOUNT: 'Account',
@@ -94,41 +99,47 @@ const AccountAndCard = () => {
 
           <View style={styles.accountInfo}>
             <View style={styles.infoRow}>
-              <TextCustom fontFamily="semiBold" color={colors.dark}>
+              <TextCustom size="base" fontFamily="semiBold" color={colors.dark}>
                 Account 1
               </TextCustom>
-              <TextCustom fontFamily="semiBold" color={colors.dark}>
+              <TextCustom size="base" fontFamily="semiBold" color={colors.dark}>
                 {cards[0]?.cardNumber}
               </TextCustom>
             </View>
 
             <View style={styles.infoRow}>
               <TextCustom
-                size="sm"
+                size="xs"
                 fontFamily="medium"
                 color={colors.text.label}>
                 Available balance
               </TextCustom>
-              <TextCustom fontFamily="semiBold" color={colors.primary}>
+              <TextCustom
+                size="xs"
+                fontFamily="semiBold"
+                color={colors.primary}>
                 ${cards[0]?.balance}
               </TextCustom>
             </View>
 
             <View style={styles.infoRow}>
               <TextCustom
-                size="sm"
+                size="xs"
                 fontFamily="medium"
                 color={colors.text.label}>
                 Branch
               </TextCustom>
-              <TextCustom fontFamily="semiBold" color={colors.primary}>
+              <TextCustom
+                size="xs"
+                fontFamily="semiBold"
+                color={colors.primary}>
                 New York
               </TextCustom>
             </View>
           </View>
         </View>
       ) : (
-        <View style={styles.content}>
+        <ScreenCaptureHandler style={styles.content}>
           {cards.length > 0 ? (
             <TouchableOpacity
               onPress={() => handlePressCard(String(cards[0].id))}
@@ -140,7 +151,7 @@ const AccountAndCard = () => {
               {ERROR_MESSAGES.NO_CARD_FOUND}
             </TextCustom>
           )}
-        </View>
+        </ScreenCaptureHandler>
       )}
     </View>
   );
@@ -160,7 +171,7 @@ const styles = StyleSheet.create({
 
   tabRow: {
     flexDirection: 'row',
-    gap: 8,
+    gap: 15,
     marginBottom: 32,
     alignItems: 'center',
     marginLeft: 4,
