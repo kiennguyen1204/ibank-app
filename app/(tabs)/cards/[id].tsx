@@ -20,7 +20,7 @@ import { formatCardNumber } from '@/utils';
 import { ERROR_MESSAGES } from '@/constants';
 
 // Components
-import { SubHeader, TextCustom } from '@/components';
+import { SubHeader, TextCustom, ScreenCaptureHandler } from '@/components';
 
 const CardDetail = () => {
   const { id } = useLocalSearchParams();
@@ -50,52 +50,82 @@ const CardDetail = () => {
       />
 
       {card ? (
-        <View style={styles.content}>
+        <ScreenCaptureHandler style={styles.content}>
           <View style={styles.infoRow}>
-            <TextCustom fontFamily="medium" color={colors.text.label}>
+            <TextCustom
+              size="base"
+              fontFamily="medium"
+              color={colors.text.label}>
               Name
             </TextCustom>
-            <TextCustom fontFamily="semiBold" color={colors.primary}>
+            <TextCustom
+              size="base"
+              fontFamily="semiBold"
+              color={colors.primary}>
               {card.name}
             </TextCustom>
           </View>
 
           <View style={styles.infoRow}>
-            <TextCustom fontFamily="medium" color={colors.text.label}>
+            <TextCustom
+              size="base"
+              fontFamily="medium"
+              color={colors.text.label}>
               Card number
             </TextCustom>
-            <TextCustom fontFamily="semiBold" color={colors.primary}>
+            <TextCustom
+              size="base"
+              fontFamily="semiBold"
+              color={colors.primary}>
               {formattedCardNumber}
             </TextCustom>
           </View>
 
           <View style={styles.infoRow}>
-            <TextCustom fontFamily="medium" color={colors.text.label}>
+            <TextCustom
+              size="base"
+              fontFamily="medium"
+              color={colors.text.label}>
               Valid from
             </TextCustom>
-            <TextCustom fontFamily="semiBold" color={colors.primary}>
+            <TextCustom
+              size="base"
+              fontFamily="semiBold"
+              color={colors.primary}>
               10/15
             </TextCustom>
           </View>
 
           <View style={styles.infoRow}>
-            <TextCustom fontFamily="medium" color={colors.text.label}>
+            <TextCustom
+              size="base"
+              fontFamily="medium"
+              color={colors.text.label}>
               Good thru
             </TextCustom>
-            <TextCustom fontFamily="semiBold" color={colors.primary}>
+            <TextCustom
+              size="base"
+              fontFamily="semiBold"
+              color={colors.primary}>
               10/20
             </TextCustom>
           </View>
 
           <View style={styles.infoRow}>
-            <TextCustom fontFamily="medium" color={colors.text.label}>
+            <TextCustom
+              size="base"
+              fontFamily="medium"
+              color={colors.text.label}>
               Available balance
             </TextCustom>
-            <TextCustom fontFamily="semiBold" color={colors.primary}>
+            <TextCustom
+              size="base"
+              fontFamily="semiBold"
+              color={colors.primary}>
               ${card.balance}
             </TextCustom>
           </View>
-        </View>
+        </ScreenCaptureHandler>
       ) : (
         <TextCustom style={styles.errorTextCustom}>
           {ERROR_MESSAGES.NO_CARD_FOUND}
@@ -128,24 +158,6 @@ const styles = StyleSheet.create({
     paddingVertical: 20,
     borderBottomWidth: 1,
     borderBottomColor: '#f0f0f0',
-  },
-
-  label: {
-    fontSize: 16,
-    color: '#898989',
-    fontWeight: '400',
-  },
-
-  value: {
-    fontSize: 16,
-    color: '#3629B7',
-    fontWeight: '600',
-  },
-
-  balanceValue: {
-    fontSize: 16,
-    color: '#3629B7',
-    fontWeight: '600',
   },
 
   errorTextCustom: {

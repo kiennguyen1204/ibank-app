@@ -21,4 +21,5 @@ export { default as RegisterForm } from './RegisterForm';
 export { default as TransferForm } from './TransferForm';
 export { default as ConfirmForm } from './ConfirmForm';
 export { default as GroupedTransactionList } from './GroupedTransactionList';
+export { ScreenCaptureHandler } from './ScreenCaptureHandler';
 export * from './icons';

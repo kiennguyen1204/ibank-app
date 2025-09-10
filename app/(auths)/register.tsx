@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import Toast from 'react-native-toast-message';
 
 // Components
-import { RegisterForm, LayoutScreen } from '@/components';
+import { RegisterForm, LayoutScreen, ScreenCaptureHandler } from '@/components';
 
 // Interfaces
 import { ISignUpFormData, SignUpPayload } from '@/interfaces';
@@ -76,7 +76,9 @@ const RegisterScreen = () => {
 
   return (
     <LayoutScreen accessibilityLabel="Register screen">
-      <RegisterForm onSubmit={handleSubmit} isLoading={isPending} />
+      <ScreenCaptureHandler style={{ flex: 1 }}>
+        <RegisterForm onSubmit={handleSubmit} isLoading={isPending} />
+      </ScreenCaptureHandler>
     </LayoutScreen>
   );
 };

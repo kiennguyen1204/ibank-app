@@ -8,6 +8,12 @@ import { TextCustom, LayoutScreen, Biometric, SubHeader } from '@/components';
 // Hooks
 import { useBiometric } from '@/hooks';
 
+// Services
+import { biometricAuthService } from '@/services';
+
+// Stores
+import { useAuthStore } from '@/stores';
+
 // Themes
 import { colors } from '@/themes';
 
@@ -15,42 +21,69 @@ import { colors } from '@/themes';
 import { BIOMETRIC_MESSAGES } from '@/constants';
 
 const ChangeBiometric = () => {
-  const { capabilities, loading, authenticate, getBiometricTypeLabel } =
-    useBiometric();
+  const { capabilities, loading, getBiometricTypeLabel } = useBiometric();
   const [isBiometricEnabled, setIsBiometricEnabled] = useState(false);
+  const { accessToken, userId, user } = useAuthStore(state => ({
+    accessToken: state.accessToken,
+    userId: state.userId,
+    user: state.user,
+  }));
 
   useEffect(() => {
-    setIsBiometricEnabled(capabilities.isAvailable);
+    const checkBiometricStatus = async () => {
+      if (capabilities.isAvailable) {
+        const isEnabled = await biometricAuthService.isBiometricEnabled();
+        setIsBiometricEnabled(isEnabled);
+      } else {
+        setIsBiometricEnabled(false);
+      }
+    };
+
+    checkBiometricStatus();
   }, [capabilities.isAvailable]);
 
-  const handleBiometricToggle = async (enabled: boolean) => {
-    if (enabled) {
-      if (capabilities.isAvailable) {
-        const result = await authenticate({
-          promptMessage: `Test ${getBiometricTypeLabel(capabilities.preferredType)} authentication`,
-        });
+  const handleEnableBiometric = async () => {
+    if (!capabilities.isAvailable) {
+      Alert.alert(
+        BIOMETRIC_MESSAGES.NOT_AVAILABLE_TITLE,
+        BIOMETRIC_MESSAGES.NOT_AVAILABLE_MESSAGE,
+      );
+      return;
+    }
 
-        if (result.success) {
-          setIsBiometricEnabled(true);
-          Alert.alert(
-            BIOMETRIC_MESSAGES.SUCCESS_TITLE,
-            BIOMETRIC_MESSAGES.AUTH_ENABLED_SUCCESS(
-              getBiometricTypeLabel(capabilities.preferredType),
-            ),
-          );
-        } else {
-          Alert.alert(
-            BIOMETRIC_MESSAGES.AUTH_FAILED_TITLE,
-            result.error || BIOMETRIC_MESSAGES.AUTH_FAILED_MESSAGE,
-          );
-        }
+    try {
+      const success = await biometricAuthService.enableBiometric(
+        accessToken,
+        userId,
+        user,
+      );
+
+      if (success) {
+        setIsBiometricEnabled(true);
+        Alert.alert(
+          BIOMETRIC_MESSAGES.SUCCESS_TITLE,
+          BIOMETRIC_MESSAGES.AUTH_ENABLED_SUCCESS(
+            getBiometricTypeLabel(capabilities.preferredType),
+          ),
+        );
       } else {
         Alert.alert(
-          BIOMETRIC_MESSAGES.NOT_AVAILABLE_TITLE,
-          BIOMETRIC_MESSAGES.NOT_AVAILABLE_MESSAGE,
+          BIOMETRIC_MESSAGES.AUTH_FAILED_TITLE,
+          BIOMETRIC_MESSAGES.AUTH_FAILED_MESSAGE,
         );
       }
-    } else {
+    } catch (error) {
+      console.error('Error enabling biometric:', error);
+      Alert.alert(
+        'Error',
+        'Failed to enable biometric authentication. Please try again.',
+      );
+    }
+  };
+
+  const handleDisableBiometric = async () => {
+    try {
+      await biometricAuthService.disableBiometric();
       setIsBiometricEnabled(false);
       Alert.alert(
         BIOMETRIC_MESSAGES.DISABLED_TITLE,
@@ -58,7 +91,18 @@ const ChangeBiometric = () => {
           getBiometricTypeLabel(capabilities.preferredType),
         ),
       );
+    } catch (error) {
+      console.error('Error disabling biometric:', error);
+      Alert.alert(
+        'Error',
+        'Failed to disable biometric authentication. Please try again.',
+      );
     }
+  };
+
+  const handleBiometricToggle = (enabled: boolean) => {
+    const action = enabled ? handleEnableBiometric : handleDisableBiometric;
+    action();
   };
 
   const renderBiometricInfo = () => {

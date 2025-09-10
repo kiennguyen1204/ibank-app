@@ -1,5 +1,5 @@
 import { Link } from 'expo-router';
-import { useRef, useState } from 'react';
+import { useRef, useState, useEffect } from 'react';
 import { View, Image } from 'react-native';
 import { useForm, Controller } from 'react-hook-form';
 import Toast from 'react-native-toast-message';
@@ -22,6 +22,9 @@ import { ERROR_MESSAGES, REGEX, ROUTES, SUCCESS_MESSAGES } from '@/constants';
 
 // Hooks
 import { useBiometric } from '@/hooks';
+
+// Services
+import { biometricAuthService } from '@/services';
 
 // Styles
 import { styles } from './styles';
@@ -63,7 +66,22 @@ const LoginForm = ({
   onBiometricSuccess,
 }: LoginFormProps) => {
   const [passwordVisible, setPasswordVisible] = useState<boolean>(false);
+  const [isBiometricEnabled, setIsBiometricEnabled] = useState<boolean>(false);
   const { capabilities } = useBiometric();
+
+  // Check if biometric is enabled in user settings
+  useEffect(() => {
+    const checkBiometricStatus = async () => {
+      if (capabilities.isAvailable) {
+        const isEnabled = await biometricAuthService.isBiometricEnabled();
+        setIsBiometricEnabled(isEnabled);
+      } else {
+        setIsBiometricEnabled(false);
+      }
+    };
+
+    checkBiometricStatus();
+  }, [capabilities.isAvailable]);
 
   const {
     control,
@@ -211,7 +229,7 @@ const LoginForm = ({
           textStyle={styles.signInText}
         />
         <View style={styles.fingerprintContainer}>
-          {capabilities.isAvailable ? (
+          {capabilities.isAvailable && isBiometricEnabled ? (
             <Biometric
               autoDetectMode={true}
               onAuthSuccess={handleBiometricSuccess}
