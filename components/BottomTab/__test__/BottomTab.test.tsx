@@ -4,42 +4,53 @@ import { BottomTabBarProps } from '@react-navigation/bottom-tabs';
 import BottomTab from '../index';
 
 // Mock the icon components
-jest.mock('@/components/icons/Home', () => {
+jest.mock('@/components/icons/HomeIcon', () => {
   const { View } = require('react-native');
-  return function HomeIcon({ color }: { color: string }) {
-    return (
-      <View testID="home-icon" accessibilityLabel={`Home icon ${color}`} />
-    );
+  return {
+    HomeIcon: function HomeIcon({ color }: { color: string }) {
+      return (
+        <View testID="home-icon" accessibilityLabel={`Home icon ${color}`} />
+      );
+    },
   };
 });
 
-jest.mock('@/components/icons/Search', () => {
+jest.mock('@/components/icons/SearchIcon', () => {
   const { View } = require('react-native');
-  return function SearchIcon({ color }: { color: string }) {
-    return (
-      <View testID="search-icon" accessibilityLabel={`Search icon ${color}`} />
-    );
+  return {
+    SearchIcon: function SearchIcon({ color }: { color: string }) {
+      return (
+        <View
+          testID="search-icon"
+          accessibilityLabel={`Search icon ${color}`}
+        />
+      );
+    },
   };
 });
 
-jest.mock('@/components/icons/Mail', () => {
+jest.mock('@/components/icons/MailIcon', () => {
   const { View } = require('react-native');
-  return function MailIcon({ color }: { color: string }) {
-    return (
-      <View testID="mail-icon" accessibilityLabel={`Mail icon ${color}`} />
-    );
+  return {
+    MailIcon: function MailIcon({ color }: { color: string }) {
+      return (
+        <View testID="mail-icon" accessibilityLabel={`Mail icon ${color}`} />
+      );
+    },
   };
 });
 
-jest.mock('@/components/icons/Setting', () => {
+jest.mock('@/components/icons/SettingIcon', () => {
   const { View } = require('react-native');
-  return function SettingIcon({ color }: { color: string }) {
-    return (
-      <View
-        testID="setting-icon"
-        accessibilityLabel={`Setting icon ${color}`}
-      />
-    );
+  return {
+    SettingIcon: function SettingIcon({ color }: { color: string }) {
+      return (
+        <View
+          testID="setting-icon"
+          accessibilityLabel={`Setting icon ${color}`}
+        />
+      );
+    },
   };
 });
 
