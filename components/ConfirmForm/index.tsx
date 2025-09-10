@@ -1,4 +1,5 @@
 import { View } from 'react-native';
+import { useState } from 'react';
 
 // Styles
 import { styles } from './styles';
@@ -6,8 +7,8 @@ import { styles } from './styles';
 // Themes
 import { colors } from '@/themes';
 
-// Constants
-import { TRANSACTION_FREE } from '@/constants';
+// Hooks
+import { useFirebasePhoneAuth } from '@/hooks';
 
 // Components
 import Input from '@/components/Input';
@@ -16,24 +17,38 @@ import TextCustom from '../Text';
 import OTPVerificationTrigger from '../OTPVerificationTrigger';
 
 interface ConfirmFormProps {
-  onConfirm: () => void;
+  error: string | null;
   isLoading?: boolean;
   cardNumber: string;
   amount: string;
   content: string;
   name: string;
   from: string;
+  transactionFee: number;
+  onConfirm: (code: string) => void;
+  onSentOTP: () => void;
 }
 
 const ConfirmForm = ({
-  onConfirm,
   isLoading,
   cardNumber,
+  error,
   amount,
   from,
   content,
   name,
+  transactionFee,
+  onConfirm,
+  onSentOTP,
 }: ConfirmFormProps) => {
+  const { sending } = useFirebasePhoneAuth();
+
+  const [code, setCode] = useState<string>('');
+
+  const handleConfirm = () => {
+    onConfirm(code);
+  };
+
   return (
     <View style={styles.container}>
       <TextCustom
@@ -57,7 +72,7 @@ const ConfirmForm = ({
 
       <View style={styles.inputWrapper}>
         <Input
-          value={`$${TRANSACTION_FREE.toString()}`}
+          value={`$${transactionFee.toString()}`}
           label="Transaction fee"
           isDisable
         />
@@ -74,18 +89,23 @@ const ConfirmForm = ({
       <View>
         <OTPVerificationTrigger
           label="Get OTP to verify transaction"
-          // TODO: handle later
-          value=""
-          onResend={() => null}
-          onChangeText={() => null}
+          value={code}
+          onResend={onSentOTP}
+          onChangeText={setCode}
+          disabledResend={sending}
         />
+        {!!error && (
+          <TextCustom size="xs" style={styles.error}>
+            {error}
+          </TextCustom>
+        )}
       </View>
 
       {/* Button Section */}
       <View style={styles.buttonSection}>
         <Button
           title="Confirm"
-          onPress={onConfirm}
+          onPress={handleConfirm}
           style={styles.confirmButton}
           isLoading={isLoading}
         />

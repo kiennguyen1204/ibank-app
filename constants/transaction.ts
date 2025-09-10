@@ -8,4 +8,4 @@ export const TRANSACTION_TYPE = {
   INTERNET_BILL: 'internet bill',
 };
 
-export const TRANSACTION_FREE = 1;
+export const TRANSACTION_FEE = 0.3;
