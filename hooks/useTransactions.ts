@@ -1,7 +1,13 @@
 import { useQuery, useMutation } from '@tanstack/react-query';
+
+// Interfaces
 import { ITransaction, CreateTransactionPayload } from '@/interfaces';
-import { ENDPOINTS } from '@/constants';
-import { get, post } from '@/services';
+
+// Constants
+import { ENDPOINTS, TRANSACTION_TYPE } from '@/constants';
+
+// Services
+import { get, patch, post } from '@/services';
 
 export const useGetTransactions = () => {
   return useQuery({
@@ -25,9 +31,43 @@ export const useGetTransactionsByCardId = (cardId: number) => {
 };
 
 export const useCreateTransaction = () => {
-  return useMutation<ITransaction, Error, CreateTransactionPayload>({
-    mutationFn: async (payload: CreateTransactionPayload) => {
-      return await post(ENDPOINTS.TRANSACTIONS, payload);
+  return useMutation<void, Error, CreateTransactionPayload>({
+    mutationFn: async ({ fromCard, toCard, amount, note, transactionFee }) => {
+      const now = new Date().toISOString();
+
+      const { balance: fromBalance, id: idFromCard } = fromCard;
+      const { balance: toBalance, id: idToCard } = toCard;
+
+      const fromCardPayload = {
+        balance: fromBalance - amount - transactionFee,
+      };
+
+      const toCardPayload = {
+        balance: toBalance + amount,
+      };
+
+      const fromTransaction = {
+        cardId: idFromCard,
+        status: 'successfully',
+        amount: -amount - transactionFee,
+        type: TRANSACTION_TYPE.TRANSFER,
+        date: now,
+        note,
+      };
+
+      const toTransaction = {
+        cardId: idToCard,
+        amount,
+        type: TRANSACTION_TYPE.INCOME,
+        date: now,
+        note,
+      };
+
+      await post(ENDPOINTS.TRANSACTIONS, fromTransaction);
+      await post(ENDPOINTS.TRANSACTIONS, toTransaction);
+
+      await patch(`${ENDPOINTS.CARDS}/${idFromCard}`, fromCardPayload);
+      await patch(`${ENDPOINTS.CARDS}/${idToCard}`, toCardPayload);
     },
   });
 };

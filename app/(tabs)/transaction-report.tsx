@@ -1,18 +1,10 @@
-import {
-  View,
-  StyleSheet,
-  SafeAreaView,
-  ActivityIndicator,
-} from 'react-native';
+import { View, StyleSheet, ActivityIndicator } from 'react-native';
 import { router } from 'expo-router';
 
-// Components
-import VirtualCard from '@/components/VirtualCard';
-import TextCustom from '@/components/Text';
-import { SubHeader, GroupedTransactionList, LayoutScreen } from '@/components';
-
 // Hooks
-import { useGetTransactions, useGetCardsByUserId } from '@/hooks';
+import { useGetCardsByUserId, useGetTransactionsByCardId } from '@/hooks';
+
+// Stores
 import { useAuthStore } from '@/stores';
 
 // Utils
@@ -20,15 +12,26 @@ import { groupTransactionsByDate } from '@/utils';
 
 // Themes
 import { colors } from '@/themes';
+
+// Constants
 import { ROUTES } from '@/constants';
+
+// Components
+import VirtualCard from '@/components/VirtualCard';
+import TextCustom from '@/components/Text';
+import { SubHeader, GroupedTransactionList, LayoutScreen } from '@/components';
 
 const TransactionReportScreen: React.FC = () => {
   const { userId } = useAuthStore();
-  const { data: userCards } = useGetCardsByUserId(userId);
-  const { data: transactions = [], isLoading } = useGetTransactions();
+  const { data: cards = [] } = useGetCardsByUserId(userId);
 
   // Get the first card for display
-  const cardData = userCards?.[0];
+  const card = cards?.[0];
+  const { id: cardId } = card || {};
+
+  // Only fetch transactions for the specific card
+  const { data: transactions = [], isLoading } =
+    useGetTransactionsByCardId(cardId);
 
   const handleBack = () => {
     router.push(ROUTES.HOME);
@@ -50,9 +53,9 @@ const TransactionReportScreen: React.FC = () => {
         />
       </View>
       <View style={styles.profileCard}>
-        {cardData && (
+        {card && (
           <View style={styles.cardStack}>
-            <VirtualCard data={cardData} />
+            <VirtualCard data={card} />
           </View>
         )}
       </View>

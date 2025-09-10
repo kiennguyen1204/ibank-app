@@ -21,6 +21,11 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.primary,
   },
 
+  error: {
+    marginTop: 12,
+    color: colors.error,
+  },
+
   getOtpButtonWrapper: {
     flex: 3,
   },

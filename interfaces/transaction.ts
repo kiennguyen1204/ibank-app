@@ -1,3 +1,5 @@
+import { ICard } from './card';
+
 export interface ITransaction {
   id: number;
   cardId: number;
@@ -11,8 +13,9 @@ export interface ITransaction {
 export type TransactionType = 'income' | 'expense';
 
 export interface CreateTransactionPayload {
-  cardId: number;
+  fromCard: ICard;
+  toCard: ICard;
   amount: number;
-  type: TransactionType;
-  note?: string;
+  note: string;
+  transactionFee: number;
 }

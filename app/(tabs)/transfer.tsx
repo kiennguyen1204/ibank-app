@@ -46,6 +46,7 @@ const TransferScreen = () => {
         content,
         name,
         from: formattedCardNumber,
+        fromUserId: userId,
       },
     });
   };
