@@ -7,7 +7,7 @@ import { StyleSheet, View } from 'react-native';
 import { colors } from '@/themes';
 
 // Components
-import { TextCustom } from '@/components';
+import TextCustom from '@/components/Text';
 
 const NetworkStatusBanner = () => {
   const [isOffline, setIsOffline] = useState<boolean>(false);

@@ -1,7 +1,6 @@
 // metro.config.js
 const path = require('path');
 const { getDefaultConfig } = require('expo/metro-config');
-const withStorybook = require('@storybook/react-native/metro/withStorybook');
 
 const projectRoot = __dirname;
 
@@ -21,7 +20,4 @@ config.transformer.minifierConfig = {
   },
 };
 
-module.exports = withStorybook(config, {
-  enabled: true,
-  configPath: path.resolve(projectRoot, './.storybook'),
-});
+module.exports = config;

@@ -19,8 +19,8 @@ import SubHeader from '@/components/SubHeader';
 import LayoutScreen from '@/components/LayoutScreen';
 import Button from '@/components/Button';
 import Input from '@/components/Input';
-import Hidden from '@/components/icons/Hide';
-import Show from '@/components/icons/Show';
+import { HideIcon } from '@/components/icons/HideIcon';
+import { ShowIcon } from '@/components/icons/ShowIcon';
 import ScreenCaptureHandler from '@/components/ScreenCaptureHandler';
 
 type ChangePasswordPayload = {
@@ -164,9 +164,9 @@ const ChangePasswordScreen = () => {
                   secureTextEntry={!passwordVisible}
                   rightIcon={
                     passwordVisible ? (
-                      <Hidden color={colors.icon} />
+                      <HideIcon color={colors.icon} />
                     ) : (
-                      <Show color={colors.icon} />
+                      <ShowIcon color={colors.icon} />
                     )
                   }
                   onPressIcon={handleTogglePassword}
@@ -205,9 +205,9 @@ const ChangePasswordScreen = () => {
                     secureTextEntry={!confirmPasswordVisible}
                     rightIcon={
                       confirmPasswordVisible ? (
-                        <Hidden color={colors.icon} />
+                        <HideIcon color={colors.icon} />
                       ) : (
-                        <Show color={colors.icon} />
+                        <ShowIcon color={colors.icon} />
                       )
                     }
                     onPressIcon={handleToggleConfirmPassword}

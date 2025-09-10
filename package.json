@@ -85,9 +85,9 @@
     "@expo/config": "^11.0.13",
     "@expo/config-types": "^53.0.5",
     "@react-native-community/cli": "^19.1.0",
-    "@storybook/addon-ondevice-actions": "8.6.2",
-    "@storybook/addon-ondevice-controls": "8.6.2",
-    "@storybook/react-native": "8.6.2",
+    "@storybook/addon-ondevice-actions": "^7.6.20",
+    "@storybook/addon-ondevice-controls": "^7.6.20",
+    "@storybook/react-native": "^7.6.20",
     "@testing-library/jest-native": "^5.4.3",
     "@testing-library/react-native": "^12.5.0",
     "@types/jest": "^29.5.14",
@@ -106,7 +106,6 @@
     "lint-staged": "15.2.2",
     "patch-package": "^8.0.0",
     "prettier": "3.2.5",
-    "storybook": "9.0.15",
     "typescript": "~5.8.3"
   },
   "private": true

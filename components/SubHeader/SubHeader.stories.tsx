@@ -3,7 +3,7 @@ import { View } from 'react-native';
 import SubHeader from './index';
 
 export default {
-  title: 'Components/SubHeader',
+  title: 'components/SubHeader',
   component: SubHeader,
 };
 

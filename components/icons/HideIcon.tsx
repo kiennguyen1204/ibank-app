@@ -2,7 +2,7 @@ import Svg, { Path } from 'react-native-svg';
 
 import { TCustomClass } from '@/interfaces';
 
-export const HiddenIcon = ({
+export const HideIcon = ({
   width = 20,
   height = 20,
   color = '#ffffff',

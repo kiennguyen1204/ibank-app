@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { CardList } from '@/components';
+import CardList from './index';
 import { mockCardList } from '@/mocks/mockCardList';
 
 const meta: Meta<typeof CardList> = {

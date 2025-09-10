@@ -12,7 +12,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { STALE_TIME } from '@/constants';
 
 // Components
-import { NetworkStatusBanner } from '@/components';
+import NetworkStatusBanner from '@/components/NetworkStatusBanner';
 
 preventAutoHideAsync();
 
