@@ -7,7 +7,7 @@ import TextCustom from '../Text';
 import TransactionItem, { TransactionItemProps } from '../TransactionItem';
 
 // Utils
-import { GroupedTransaction } from '@/utils/dateHelpers';
+import { GroupedTransaction } from '@/utils';
 
 // Themes
 import { colors } from '@/themes';
