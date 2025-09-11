@@ -20,4 +20,5 @@ export { default as TransferForm } from './TransferForm';
 export { default as ConfirmForm } from './ConfirmForm';
 export { default as GroupedTransactionList } from './GroupedTransactionList';
 export { default as ScreenCaptureHandler } from './ScreenCaptureHandler';
+export { default as AppOverlay } from './AppOverlay';
 export * from './icons';
