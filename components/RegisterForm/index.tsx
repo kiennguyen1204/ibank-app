@@ -9,7 +9,7 @@ import { colors } from '@/themes';
 
 // Components
 import Button from '@/components/Button';
-import { HiddenIcon } from '@/components/icons/HideIcon';
+import { HideIcon } from '@/components/icons/HideIcon';
 import Input from '@/components/Input';
 import SubHeader from '@/components/SubHeader';
 import { ShowIcon } from '@/components/icons/ShowIcon';
@@ -300,7 +300,7 @@ const RegisterForm = ({ onSubmit, isLoading }: RegisterFormProps) => {
                   error={error?.message}
                   rightIcon={
                     passwordVisible ? (
-                      <HiddenIcon color={colors.icon} />
+                      <HideIcon color={colors.icon} />
                     ) : (
                       <ShowIcon color={colors.icon} />
                     )
