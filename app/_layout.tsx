@@ -13,6 +13,7 @@ import { STALE_TIME } from '@/constants';
 
 // Components
 import NetworkStatusBanner from '@/components/NetworkStatusBanner';
+import AppOverlay from '@/components/AppOverlay';
 
 preventAutoHideAsync();
 
@@ -87,6 +88,7 @@ export default function RootLayout() {
         <StatusBar style="auto" />
         <NetworkStatusBanner />
         <Toast />
+        <AppOverlay />
       </SafeAreaView>
     </QueryClientProvider>
   );
