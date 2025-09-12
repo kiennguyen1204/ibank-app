@@ -79,6 +79,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
         NSFaceIDUsageDescription:
           'This app uses Face ID for secure and convenient authentication.',
       },
+      googleServicesFile: './GoogleService-Info.plist',
     },
     android: {
       adaptiveIcon: {
