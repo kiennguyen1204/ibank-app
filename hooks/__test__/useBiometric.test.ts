@@ -21,6 +21,11 @@ const mockLocalAuth = LocalAuthentication as jest.Mocked<
 describe('useBiometric', () => {
   beforeEach(() => {
     jest.clearAllMocks();
+    jest.useRealTimers();
+  });
+
+  afterEach(() => {
+    jest.useRealTimers();
   });
 
   it('should initialize with correct capabilities when biometric is available', async () => {

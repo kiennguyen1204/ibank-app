@@ -4,6 +4,9 @@ import Constants from 'expo-constants';
 // Utils
 import { getErrorMessageFromApi } from '@/utils';
 
+// SSL Pinning Service
+import sslPinningService from './sslPinning';
+
 // Helper function for fetch
 const fetchApi = async <T>(
   endpoint: string,
@@ -14,16 +17,25 @@ const fetchApi = async <T>(
   const url = `${baseUrl}${endpoint}`;
 
   try {
-    const response = await globalThis.fetch(url, options);
-
-    if (!response.ok) {
-      const errorMessage = await response.text();
-      throw new Error(errorMessage);
+    // Initialize SSL pinning if not already done
+    if (!sslPinningService.isInitialized()) {
+      sslPinningService.initializeSSLPinning();
     }
 
-    const data = (await response.json()) as T;
+    const { data, status } = await sslPinningService.secureRequest<T>(
+      url,
+      options,
+    );
+
+    if (status < 200 || status >= 300) {
+      throw new Error(`Request failed with status ${status}`);
+    }
+
     return data;
   } catch (error) {
+    // Log the original error for debugging
+    console.error('API Request Error:', error);
+
     const errorMessage: string = getErrorMessageFromApi(error);
     throw new Error(errorMessage);
   }

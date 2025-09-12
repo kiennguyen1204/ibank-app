@@ -15,6 +15,9 @@ import { STALE_TIME } from '@/constants';
 import NetworkStatusBanner from '@/components/NetworkStatusBanner';
 import AppOverlay from '@/components/AppOverlay';
 
+// Services
+import { SSLPinningService } from '@/services';
+
 preventAutoHideAsync();
 
 const storybookEnabled = process.env.EXPO_PUBLIC_STORYBOOK_ENABLED === 'true';
@@ -44,6 +47,9 @@ export default function RootLayout() {
 
   useEffect(() => {
     async function prepare() {
+      // Initialize SSL Pinning for secure API calls
+      SSLPinningService.initializeSSLPinning();
+
       await loadAsync({
         'Poppins-Light': require('../assets/fonts/Poppins-Light.ttf'),
         'Poppins-Regular': require('../assets/fonts/Poppins-Regular.ttf'),
