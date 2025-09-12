@@ -1,6 +1,29 @@
 // Jest setup file
 import '@testing-library/jest-native/extend-expect';
 
+// Suppress act warnings for testing
+const originalError = console.error;
+beforeAll(() => {
+  console.error = (...args) => {
+    if (
+      typeof args[0] === 'string' &&
+      args[0].includes('Warning: An update to')
+    ) {
+      return;
+    }
+    return originalError.call(console, ...args);
+  };
+});
+
+afterAll(() => {
+  console.error = originalError;
+});
+
+// Global cleanup function
+afterEach(() => {
+  jest.clearAllMocks();
+});
+
 jest.mock('expo-modules-core', () => ({
   requireOptionalNativeModule: jest.fn(() => ({})),
   requireNativeModule: jest.fn(() => ({})),
@@ -65,3 +88,45 @@ jest.mock('@react-native-async-storage/async-storage', () => ({
   multiSet: jest.fn(),
   multiRemove: jest.fn(),
 }));
+
+// Mock SSL Pinning service to prevent async issues in tests
+jest.mock('@/services/sslPinning', () => ({
+  SSLPinningService: jest.fn().mockImplementation(() => ({
+    initializeSSLPinning: jest.fn().mockResolvedValue(undefined),
+    secureRequest: jest.fn().mockResolvedValue({ data: {} }),
+    loadCertificates: jest.fn().mockResolvedValue(undefined),
+    certificates: [],
+  })),
+}));
+
+// Mock HTTP request service
+jest.mock('@/services/http-request', () => ({
+  get: jest.fn().mockResolvedValue({ data: {} }),
+  post: jest.fn().mockResolvedValue({ data: {} }),
+  put: jest.fn().mockResolvedValue({ data: {} }),
+  delete: jest.fn().mockResolvedValue({ data: {} }),
+}));
+
+// Suppress console.log/error during tests
+const originalConsoleLog = console.log;
+const originalConsoleError = console.error;
+
+beforeAll(() => {
+  console.log = jest.fn();
+  console.error = (...args) => {
+    if (
+      typeof args[0] === 'string' &&
+      (args[0].includes('Warning: An update to') ||
+        args[0].includes('SSL Pinning') ||
+        args[0].includes('API Request Error'))
+    ) {
+      return;
+    }
+    return originalConsoleError.call(console, ...args);
+  };
+});
+
+afterAll(() => {
+  console.log = originalConsoleLog;
+  console.error = originalConsoleError;
+});

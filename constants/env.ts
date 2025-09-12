@@ -1,3 +1,6 @@
 export const PROCESS_ENV = {
   EXPO_PUBLIC_API_URL: process.env.EXPO_PUBLIC_API_URL || '',
+  EXPO_PUBLIC_SSL_HOSTNAME: process.env.EXPO_PUBLIC_SSL_HOSTNAME || '',
+  EXPO_PUBLIC_SSL_CERT_1: process.env.EXPO_PUBLIC_SSL_CERT_1 || '',
+  EXPO_PUBLIC_SSL_CERT_2: process.env.EXPO_PUBLIC_SSL_CERT_2 || '',
 };

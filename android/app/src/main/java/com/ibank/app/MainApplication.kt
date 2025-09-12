@@ -14,6 +14,7 @@ import com.facebook.react.soloader.OpenSourceMergedSoMapping
 import com.facebook.soloader.SoLoader
 
 import expo.modules.ApplicationLifecycleDispatcher
+import com.facebook.react.modules.network.OkHttpClientProvider
 import expo.modules.ReactNativeHostWrapper
 
 class MainApplication : Application(), ReactApplication {
@@ -47,6 +48,9 @@ class MainApplication : Application(), ReactApplication {
       // If you opted-in for the New Architecture, we load the native entry point for this app.
       load()
     }
+    // Initialize SSL Pinning for network security
+    OkHttpClientProvider.setOkHttpClientFactory(SSLPinningFactory())
+
     ApplicationLifecycleDispatcher.onApplicationCreate(this)
   }
 

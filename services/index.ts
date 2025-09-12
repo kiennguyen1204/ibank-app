@@ -1,2 +1,3 @@
 export * from './http-request';
-export * from './biometricAuth';
+export { biometricAuthService } from './biometricAuth';
+export { default as SSLPinningService } from './sslPinning';

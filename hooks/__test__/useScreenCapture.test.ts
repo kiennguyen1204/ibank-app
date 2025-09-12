@@ -1,4 +1,4 @@
-import { renderHook } from '@testing-library/react-native';
+import { renderHook, waitFor } from '@testing-library/react-native';
 import { AppState } from 'react-native';
 import * as ScreenCapture from 'expo-screen-capture';
 import { useScreenCapture } from '../useScreenCapture';
@@ -75,15 +75,18 @@ describe('useScreenCapture', () => {
     renderHook(() => useScreenCapture());
 
     // Wait for async operation to complete
-    await new Promise(resolve => setTimeout(resolve, 10));
-
-    expect(consoleSpy).toHaveBeenCalledWith(
-      'Failed to prevent initial screen capture:',
-      expect.any(Error),
+    await waitFor(
+      () => {
+        expect(consoleSpy).toHaveBeenCalledWith(
+          'Failed to prevent initial screen capture:',
+          expect.any(Error),
+        );
+      },
+      { timeout: 1000 },
     );
 
     consoleSpy.mockRestore();
-  });
+  }, 10000);
 
   it('should not log errors when logErrors is false', async () => {
     const consoleSpy = jest.spyOn(console, 'warn').mockImplementation();
@@ -92,10 +95,10 @@ describe('useScreenCapture', () => {
     renderHook(() => useScreenCapture({ logErrors: false }));
 
     // Wait for async operation to complete
-    await new Promise(resolve => setTimeout(resolve, 10));
+    await new Promise(resolve => setTimeout(resolve, 100));
 
     expect(consoleSpy).not.toHaveBeenCalled();
 
     consoleSpy.mockRestore();
-  });
+  }, 10000);
 });

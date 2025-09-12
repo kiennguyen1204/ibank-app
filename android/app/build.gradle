@@ -94,7 +94,17 @@ android {
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
         versionName "1.0.0"
+
+        // SSL Pinning configuration from environment variables
+        buildConfigField "String", "SSL_HOSTNAME", "\"${System.getenv('EXPO_PUBLIC_SSL_HOSTNAME') ?: 'i-bank-database.onrender.com'}\""
+        buildConfigField "String", "SSL_CERT_1", "\"${System.getenv('EXPO_PUBLIC_SSL_CERT_1') ?: ''}\""
+        buildConfigField "String", "SSL_CERT_2", "\"${System.getenv('EXPO_PUBLIC_SSL_CERT_2') ?: ''}\""
     }
+
+    buildFeatures {
+        buildConfig true
+    }
+
     signingConfigs {
         debug {
             storeFile file('debug.keystore')
