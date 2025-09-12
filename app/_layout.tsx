@@ -1,4 +1,4 @@
-import { DevSettings, SafeAreaView } from 'react-native';
+import { DevSettings, SafeAreaView, NativeModules } from 'react-native';
 import { Stack } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { loadAsync } from 'expo-font';
@@ -18,6 +18,9 @@ import AppOverlay from '@/components/AppOverlay';
 // Services
 import { SSLPinningService } from '@/services';
 
+// Utils
+import { isIOS } from '@/utils';
+
 preventAutoHideAsync();
 
 const storybookEnabled = process.env.EXPO_PUBLIC_STORYBOOK_ENABLED === 'true';
@@ -31,6 +34,8 @@ const queryClient = new QueryClient({
   },
 });
 
+const { AntiDebugging } = NativeModules;
+
 export default function RootLayout() {
   const [appIsReady, setAppIsReady] = useState(false);
   const [showStorybook, setShowStorybook] = useState(false);
@@ -43,6 +48,10 @@ export default function RootLayout() {
         setShowStorybook(prev => !prev);
       });
     }
+  }, []);
+
+  useEffect(() => {
+    !isIOS() && AntiDebugging.checkDebugger();
   }, []);
 
   useEffect(() => {

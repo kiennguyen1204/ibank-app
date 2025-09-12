@@ -12,6 +12,7 @@ import com.facebook.react.defaults.DefaultNewArchitectureEntryPoint.load
 import com.facebook.react.defaults.DefaultReactNativeHost
 import com.facebook.react.soloader.OpenSourceMergedSoMapping
 import com.facebook.soloader.SoLoader
+import com.ibank.app.antidebug.AntiDebuggingPackage
 
 import expo.modules.ApplicationLifecycleDispatcher
 import com.facebook.react.modules.network.OkHttpClientProvider
@@ -26,6 +27,7 @@ class MainApplication : Application(), ReactApplication {
             val packages = PackageList(this).packages
             // Packages that cannot be autolinked yet can be added manually here, for example:
             // packages.add(MyReactNativePackage())
+            packages.add(AntiDebuggingPackage())
             return packages
           }
 
