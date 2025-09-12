@@ -81,7 +81,7 @@ yarn-error.log
 # Expo
 .expo/
 dist/
-
+.jso/
 expo-env.d.ts
 
 # EAS
