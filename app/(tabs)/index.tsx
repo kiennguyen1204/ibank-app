@@ -2,30 +2,30 @@ import { View, StyleSheet, TouchableOpacity, FlatList } from 'react-native';
 import { useMemo, useCallback } from 'react';
 import { router } from 'expo-router';
 
-// Mocks
-import { mockCardList } from '@/mocks/mockCardList';
-import { CARD_TYPES } from '@/mocks/mockCardTypes';
-
 // Themes
 import { colors } from '@/themes';
 
-// Components
-import Avatar from '@/components/Avatar';
-import VirtualCard from '@/components/VirtualCard';
-import CardList from '@/components/CardList';
-import TextCustom from '@/components/Text';
-import { BellIcon } from '@/components/icons/BellIcon';
+// Interfaces
+import { ICard } from '@/interfaces';
 
 // Stores
 import { useAuthStore } from '@/stores';
 
 // Constants
-import { LIST_ITEM_TYPES, ROUTES } from '@/constants';
+import { LIST_ITEM_TYPES, MENU, MENU_OPTIONS, ROUTES } from '@/constants';
 
 // Hooks
 import { useGetCardsByUserId } from '@/hooks';
 
-// Utils
+// Components
+import {
+  Avatar,
+  Skeleton,
+  VirtualCard,
+  CardList,
+  TextCustom,
+} from '@/components';
+import { BellIcon } from '@/components/icons/BellIcon';
 
 interface ListItem {
   key: string;
@@ -35,52 +35,16 @@ interface ListItem {
 const HomeScreen = () => {
   const { user, userId } = useAuthStore();
 
-  const { data: userCards } = useGetCardsByUserId(userId);
+  const { data: cardsData, isLoading } = useGetCardsByUserId(userId);
 
-  const data: ListItem[] = useMemo(
-    () => [
-      { key: LIST_ITEM_TYPES.VIRTUAL_CARD, type: LIST_ITEM_TYPES.VIRTUAL_CARD },
-      { key: LIST_ITEM_TYPES.CARD_LIST, type: LIST_ITEM_TYPES.CARD_LIST },
-    ],
-    [],
-  );
-
-  const userCardData = useMemo(() => {
-    const cardData = userCards?.[0];
-    if (cardData) {
-      return {
-        id: cardData.id,
-        name: cardData.name,
-        cardType: cardData.cardType,
-        cardNumber: cardData.cardNumber,
-        balance: cardData.balance,
-      };
-    }
-
-    return {
-      id: user?.id ? parseInt(user.id) : 1,
-      name: user?.name || 'User',
-      cardType: CARD_TYPES.PREMIUM,
-      cardNumber: '0000000000000000',
-      balance: 0,
-    };
-  }, [userCards, user?.id, user?.name]);
+  const card = cardsData?.[0] as ICard;
 
   const cardListData = useMemo(
     () =>
-      mockCardList.map(i => ({
+      MENU.map(i => ({
         ...i,
         onPress: () => {
-          if (i.key === 'transfer') {
-            router.push(ROUTES.TRANSFER);
-          }
-
-          if (i.key === 'transaction') {
-            router.push(ROUTES.TRANSACTION_REPORT);
-          }
-          if (i.key === 'account') {
-            router.push(ROUTES.ACCOUNT_AND_CARD);
-          }
+          i.path && router.push(i.path);
         },
       })),
     [],
@@ -95,7 +59,7 @@ const HomeScreen = () => {
               <TouchableOpacity
                 activeOpacity={0.9}
                 onPress={() => router.push(ROUTES.ACCOUNT_AND_CARD)}>
-                <VirtualCard data={userCardData} />
+                <VirtualCard data={card} />
               </TouchableOpacity>
             </View>
           );
@@ -113,7 +77,7 @@ const HomeScreen = () => {
           return null;
       }
     },
-    [userCardData, cardListData],
+    [card, cardListData],
   );
 
   const keyExtractor = useCallback((item: ListItem) => item.key, []);
@@ -140,18 +104,31 @@ const HomeScreen = () => {
       </View>
 
       <View style={styles.panel}>
-        <FlatList
-          data={data}
-          renderItem={renderItem}
-          keyExtractor={keyExtractor}
-          style={styles.scrollView}
-          contentContainerStyle={styles.scrollContent}
-          showsVerticalScrollIndicator={false}
-          removeClippedSubviews={true}
-          maxToRenderPerBatch={10}
-          windowSize={10}
-          initialNumToRender={2}
-        />
+        {isLoading ? (
+          <View style={styles.skeleton}>
+            <Skeleton style={{ height: 200 }} />
+
+            <View style={styles.skeletonWrapper}>
+              <Skeleton style={styles.skeletonItem} lines={3} />
+            </View>
+            <View style={styles.skeletonWrapper}>
+              <Skeleton style={styles.skeletonItem} lines={3} />
+            </View>
+          </View>
+        ) : (
+          <FlatList
+            data={MENU_OPTIONS}
+            renderItem={renderItem}
+            keyExtractor={keyExtractor}
+            style={styles.scrollView}
+            contentContainerStyle={styles.scrollContent}
+            showsVerticalScrollIndicator={false}
+            removeClippedSubviews={true}
+            maxToRenderPerBatch={10}
+            windowSize={10}
+            initialNumToRender={2}
+          />
+        )}
       </View>
     </View>
   );
@@ -160,8 +137,9 @@ const HomeScreen = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fdfdfe',
+    backgroundColor: colors.background.body,
   },
+
   header: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -171,8 +149,16 @@ const styles = StyleSheet.create({
     paddingBottom: 30,
     backgroundColor: colors.primary,
   },
-  headerLeft: { flexDirection: 'row', alignItems: 'center' },
-  greeting: { paddingVertical: 30, marginLeft: 20 },
+
+  headerLeft: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+
+  greeting: {
+    paddingVertical: 30,
+    marginLeft: 20,
+  },
 
   bell: {
     width: 36,
@@ -180,6 +166,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+
   badge: {
     position: 'absolute',
     right: 4,
@@ -190,9 +177,26 @@ const styles = StyleSheet.create({
     backgroundColor: colors.notificationNumber,
   },
 
+  skeletonWrapper: {
+    flexDirection: 'row',
+    gap: 7,
+    justifyContent: 'center',
+  },
+
+  skeletonItem: {
+    width: 100,
+  },
+
+  skeleton: {
+    gap: 20,
+    padding: 24,
+    marginTop: 20,
+  },
+
   scrollView: {
     flex: 1,
   },
+
   scrollContent: {
     flexGrow: 1,
     paddingTop: 20,
@@ -203,9 +207,12 @@ const styles = StyleSheet.create({
     marginTop: -30,
     borderTopLeftRadius: 30,
     borderTopRightRadius: 30,
-    backgroundColor: '#fdfdfe',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 8 },
+    backgroundColor: colors.background.body,
+    shadowColor: colors.black,
+    shadowOffset: {
+      width: 0,
+      height: 8,
+    },
     shadowOpacity: 0.06,
     shadowRadius: 14,
     elevation: 4,
@@ -218,6 +225,7 @@ const styles = StyleSheet.create({
     marginBottom: 8,
     overflow: 'visible',
   },
+
   cardList: {
     paddingHorizontal: 18,
     paddingTop: 18,

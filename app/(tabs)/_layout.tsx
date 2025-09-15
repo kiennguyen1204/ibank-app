@@ -11,7 +11,7 @@ import {
 } from '@/utils';
 
 // Components
-import { BottomTab } from '@/components';
+import BottomTab from '@/components/BottomTab';
 
 const TabLayout = () => {
   const router = useRouter();
@@ -62,18 +62,6 @@ const TabLayout = () => {
         name="setting"
         options={{
           title: 'Setting',
-        }}
-      />
-      <Tabs.Screen
-        name="transfer"
-        options={{
-          tabBarButton: () => null,
-        }}
-      />
-      <Tabs.Screen
-        name="confirm-transfer"
-        options={{
-          tabBarButton: () => null,
         }}
       />
     </Tabs>

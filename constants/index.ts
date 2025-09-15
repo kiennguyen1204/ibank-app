@@ -12,3 +12,4 @@ export * from './listItemTypes';
 export * from './phone-number';
 export * from './transaction';
 export * from './notification';
+export * from './menu';

@@ -1,11 +1,13 @@
 import { View, FlatList, ListRenderItemInfo } from 'react-native';
 import styles from './styles';
 import CardItem from '../CardItem';
+import { Href } from 'expo-router';
 
 export interface CardListItem {
   key: string;
   icon: string;
   title: string;
+  path?: Href;
   onPress?: () => void;
 }
 

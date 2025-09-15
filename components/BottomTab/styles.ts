@@ -6,18 +6,15 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     backgroundColor: colors.light,
     paddingHorizontal: 30,
-    paddingVertical: 20,
+    paddingVertical: 15,
     justifyContent: 'space-between',
     alignItems: 'center',
   },
   tabItem: {
     flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: 16,
+    paddingHorizontal: 4,
     paddingVertical: 8,
     borderRadius: 20,
-    gap: 8,
-    justifyContent: 'center',
   },
   activeTab: {
     backgroundColor: colors.primary,
@@ -26,5 +23,15 @@ export const styles = StyleSheet.create({
     fontSize: 12,
     fontFamily: fontFamilies.regular,
     color: colors.light,
+  },
+
+  pill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 18,
+    paddingVertical: 10,
+    borderRadius: 999,
+    backgroundColor: colors.primary,
+    gap: 8,
   },
 });
