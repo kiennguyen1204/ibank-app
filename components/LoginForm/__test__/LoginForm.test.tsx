@@ -136,7 +136,7 @@ describe('LoginForm', () => {
     render(<LoginForm onSubmit={mockOnSubmit} />);
 
     // The component should render successfully
-    expect(screen.getByPlaceholderText('Phone number / Email')).toBeTruthy();
+    expect(screen.getByPlaceholderText('Email')).toBeTruthy();
     expect(screen.getByPlaceholderText('Password')).toBeTruthy();
   });
 
@@ -145,13 +145,13 @@ describe('LoginForm', () => {
     render(<LoginForm onSubmit={mockOnSubmit} />);
 
     // The component should render successfully
-    expect(screen.getByPlaceholderText('Phone number / Email')).toBeTruthy();
+    expect(screen.getByPlaceholderText('Email')).toBeTruthy();
   });
 
   it('should accept and validate phone number input', async () => {
     render(<LoginForm onSubmit={mockOnSubmit} />);
 
-    const usernameInput = screen.getByPlaceholderText('Phone number / Email');
+    const usernameInput = screen.getByPlaceholderText('Email');
 
     // Test with valid phone number
     fireEvent.changeText(usernameInput, '+1234567890');
@@ -164,7 +164,7 @@ describe('LoginForm', () => {
     render(<LoginForm onSubmit={mockOnSubmit} />);
 
     // Check that the component renders without errors
-    expect(screen.getByPlaceholderText('Phone number / Email')).toBeTruthy();
+    expect(screen.getByPlaceholderText('Email')).toBeTruthy();
     expect(screen.getByPlaceholderText('Password')).toBeTruthy();
   });
 
@@ -208,7 +208,7 @@ describe('LoginForm', () => {
     render(<LoginForm onSubmit={mockOnSubmit} />);
 
     // The component should render without errors
-    expect(screen.getByPlaceholderText('Phone number / Email')).toBeTruthy();
+    expect(screen.getByPlaceholderText('Email')).toBeTruthy();
     expect(screen.getByPlaceholderText('Password')).toBeTruthy();
   });
 
@@ -216,14 +216,14 @@ describe('LoginForm', () => {
     render(<LoginForm onSubmit={mockOnSubmit} />);
 
     // The component should render without errors
-    expect(screen.getByPlaceholderText('Phone number / Email')).toBeTruthy();
+    expect(screen.getByPlaceholderText('Email')).toBeTruthy();
   });
 
   it('should render biometric component when available', () => {
     render(<LoginForm onSubmit={mockOnSubmit} />);
 
     // The component should render successfully with biometric features
-    expect(screen.getByPlaceholderText('Phone number / Email')).toBeTruthy();
+    expect(screen.getByPlaceholderText('Email')).toBeTruthy();
     expect(screen.getByPlaceholderText('Password')).toBeTruthy();
   });
 
@@ -231,7 +231,7 @@ describe('LoginForm', () => {
     render(<LoginForm onSubmit={mockOnSubmit} />);
 
     // The component should render successfully
-    expect(screen.getByPlaceholderText('Phone number / Email')).toBeTruthy();
+    expect(screen.getByPlaceholderText('Email')).toBeTruthy();
     expect(screen.getByPlaceholderText('Password')).toBeTruthy();
   });
 
@@ -239,7 +239,7 @@ describe('LoginForm', () => {
     render(<LoginForm onSubmit={mockOnSubmit} />);
 
     // The component should render and the biometric success handler should be available
-    expect(screen.getByPlaceholderText('Phone number / Email')).toBeTruthy();
+    expect(screen.getByPlaceholderText('Email')).toBeTruthy();
     expect(screen.getByPlaceholderText('Password')).toBeTruthy();
   });
 
@@ -247,14 +247,14 @@ describe('LoginForm', () => {
     render(<LoginForm onSubmit={mockOnSubmit} />);
 
     // The component should render and the biometric error handler should be available
-    expect(screen.getByPlaceholderText('Phone number / Email')).toBeTruthy();
+    expect(screen.getByPlaceholderText('Email')).toBeTruthy();
   });
 
   it('should initialize biometric state properly', () => {
     render(<LoginForm onSubmit={mockOnSubmit} />);
 
     // The component should render with biometric state initialized
-    expect(screen.getByPlaceholderText('Phone number / Email')).toBeTruthy();
+    expect(screen.getByPlaceholderText('Email')).toBeTruthy();
     expect(screen.getByPlaceholderText('Password')).toBeTruthy();
   });
 

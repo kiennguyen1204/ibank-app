@@ -58,29 +58,31 @@ const AppInformation = () => {
     <LayoutScreen
       accessibilityLabel="App information screen"
       scrollable={false}>
-      <View style={styles.header}>
-        <SubHeader
-          title="App information"
-          onBackPress={handleBack}
-          style={styles.subHeader}
-          titleColor={colors.light}
-        />
-      </View>
+      <View>
+        <View style={styles.header}>
+          <SubHeader
+            title="App information"
+            onBackPress={handleBack}
+            style={styles.subHeader}
+            titleColor={colors.dark}
+          />
+        </View>
 
-      <View style={styles.panel}>
-        <Row
-          label="iBank - E-mobile Banking"
-          value={appName}
-          showValue={false}
-          style={styles.appRow}
-          labelStyle={styles.appLabel}
-        />
-        <View style={styles.divider} />
-        <Row label="Date of manufacture" value={buildDateDisplay} />
-        <View style={styles.divider} />
-        <Row label="Version" value={String(appVersion)} />
-        <View style={styles.divider} />
-        <Row label="Language" value={language} style={styles.lastRow} />
+        <View style={styles.panel}>
+          <Row
+            label="iBank - E-mobile Banking"
+            value={appName}
+            showValue={false}
+            style={styles.appRow}
+            labelStyle={styles.appLabel}
+          />
+          <View style={styles.divider} />
+          <Row label="Date of manufacture" value={buildDateDisplay} />
+          <View style={styles.divider} />
+          <Row label="Version" value={String(appVersion)} />
+          <View style={styles.divider} />
+          <Row label="Language" value={language} style={styles.lastRow} />
+        </View>
       </View>
     </LayoutScreen>
   );
@@ -104,6 +106,7 @@ const Row = ({
   <View style={[styles.item, showValue ? undefined : styles.centerItem, style]}>
     <TextCustom
       fontFamily="medium"
+      size="base"
       style={[showValue ? undefined : styles.centerLabel, labelStyle]}>
       {label}
     </TextCustom>
@@ -111,6 +114,7 @@ const Row = ({
     {showValue ? (
       <TextCustom
         fontFamily="semiBold"
+        size="base"
         color={colors.primary}
         style={valueStyle}>
         {value}
@@ -123,10 +127,9 @@ export default AppInformation;
 
 const styles = StyleSheet.create({
   header: {
-    backgroundColor: colors.primary,
-    paddingBottom: 40,
     paddingTop: 28,
   },
+
   subHeader: {
     paddingTop: 60,
     paddingHorizontal: 24,
@@ -134,11 +137,10 @@ const styles = StyleSheet.create({
   },
 
   panel: {
-    backgroundColor: '#fff',
+    backgroundColor: colors.light,
     marginHorizontal: 12,
     borderRadius: 16,
-    paddingVertical: 8,
-    paddingHorizontal: 8,
+    padding: 8,
     marginTop: 18,
   },
   appRow: {

@@ -63,7 +63,7 @@ const SettingScreen = () => {
 
         <TextCustom
           fontFamily="semiBold"
-          size="lg"
+          size="base"
           color={colors.primary}
           style={styles.name}>
           {user?.name || 'User'}
@@ -74,7 +74,7 @@ const SettingScreen = () => {
         <TouchableOpacity
           style={[styles.item, styles.borderStyle]}
           onPress={() => onPressItem('password')}>
-          <TextCustom fontFamily="medium" size="md">
+          <TextCustom fontFamily="medium" size="base">
             Password
           </TextCustom>
           <ChevronRightIcon width={16} height={16} color={colors.text.label} />
@@ -83,7 +83,7 @@ const SettingScreen = () => {
         <TouchableOpacity
           style={[styles.item, styles.borderStyle]}
           onPress={() => onPressItem('touch')}>
-          <TextCustom fontFamily="medium" size="md">
+          <TextCustom fontFamily="medium" size="base">
             Touch ID
           </TextCustom>
           <ChevronRightIcon width={16} height={16} color={colors.text.label} />
@@ -92,7 +92,7 @@ const SettingScreen = () => {
         <TouchableOpacity
           style={[styles.item, styles.borderStyle]}
           onPress={() => onPressItem('push')}>
-          <TextCustom fontFamily="medium" size="md">
+          <TextCustom fontFamily="medium" size="base">
             Push notification
           </TextCustom>
           <ChevronRightIcon width={16} height={16} color={colors.text.label} />
@@ -101,7 +101,7 @@ const SettingScreen = () => {
         <TouchableOpacity
           style={[styles.item, styles.borderStyle]}
           onPress={() => onPressItem('app')}>
-          <TextCustom fontFamily="medium" size="md">
+          <TextCustom fontFamily="medium" size="base">
             App information
           </TextCustom>
           <ChevronRightIcon width={16} height={16} color={colors.text.label} />
@@ -110,7 +110,7 @@ const SettingScreen = () => {
         <TouchableOpacity
           style={styles.item}
           onPress={() => onPressItem('logout')}>
-          <TextCustom fontFamily="medium" size="md" style={styles.logoutText}>
+          <TextCustom fontFamily="medium" size="base" style={styles.logoutText}>
             Logout
           </TextCustom>
         </TouchableOpacity>
@@ -154,6 +154,7 @@ const styles = StyleSheet.create({
   },
   name: {
     marginTop: 12,
+    lineHeight: 24,
   },
   panel: {
     backgroundColor: colors.light,
