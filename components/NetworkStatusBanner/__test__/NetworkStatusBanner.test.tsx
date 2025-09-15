@@ -1,27 +1,12 @@
 import NetworkStatusBanner from '..';
 import { render } from 'test-utils';
 
-jest.mock('expo-image', () => ({
-  Image: 'Image',
+// Mock NetInfo
+jest.mock('@react-native-community/netinfo', () => ({
+  addEventListener: jest.fn(() => () => {}),
 }));
 
-jest.mock('@react-native-firebase/auth', () => ({
-  getAuth: jest.fn(() => ({})),
-  signInWithPhoneNumber: jest.fn(async (_auth, _phone) => ({
-    verificationId: 'test-verification-id',
-  })),
-  PhoneAuthProvider: {
-    credential: jest.fn((verificationId: string, code: string) => ({
-      providerId: 'phone',
-      verificationId,
-      code,
-    })),
-  },
-  signInWithCredential: jest.fn(async (_auth, _credential) => ({
-    user: { uid: 'uid-test' },
-  })),
-}));
-
+// Mock TanStack Query onlineManager
 jest.mock('@tanstack/react-query', () => {
   const actual = jest.requireActual('@tanstack/react-query');
   return {
@@ -33,7 +18,12 @@ jest.mock('@tanstack/react-query', () => {
 });
 
 describe('NetworkStatusBanner', () => {
-  it('should match snapshot with default props', () => {
+  it('should render component without crashing', () => {
+    const result = render(<NetworkStatusBanner />);
+    expect(result).toBeTruthy();
+  });
+
+  it('should match snapshot', () => {
     const tree = render(<NetworkStatusBanner />).toJSON();
     expect(tree).toMatchSnapshot();
   });

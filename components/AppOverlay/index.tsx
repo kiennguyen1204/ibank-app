@@ -62,6 +62,7 @@ const AppOverlay = () => {
           resizeMode="contain"
           accessible
           accessibilityLabel="App logo"
+          testID="app-overlay-logo"
         />
       </View>
     </Animated.View>
