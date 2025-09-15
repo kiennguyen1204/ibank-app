@@ -1,5 +1,6 @@
 import { isDevice } from 'expo-device';
 import { openSettings } from 'expo-linking';
+import * as Notifications from 'expo-notifications';
 import {
   AndroidImportance,
   getPermissionsAsync,
@@ -18,6 +19,7 @@ export const registerForPushNotificationsAsync = async () => {
       importance: AndroidImportance.MAX,
       vibrationPattern: [0, 250, 250, 250],
       lightColor: '#FF231F7C',
+      lockscreenVisibility: Notifications.AndroidNotificationVisibility.PUBLIC,
     });
   }
 
@@ -32,7 +34,8 @@ export const registerForPushNotificationsAsync = async () => {
 export const setupNotificationHandler = () => {
   setNotificationHandler({
     handleNotification: async () => ({
-      shouldPlaySound: false,
+      shouldPlaySound: true,
+      shouldShowAlert: true,
       shouldSetBadge: false,
       shouldShowBanner: true,
       shouldShowList: true,

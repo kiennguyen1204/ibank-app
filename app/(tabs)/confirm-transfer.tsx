@@ -92,8 +92,8 @@ const ConfirmScreen = () => {
         await checkAndRequestNotificationPermission();
 
         scheduleNotification(
-          'Add product successfully',
-          `Click to see product details: ${name}`,
+          'Transfer transaction successfully',
+          `Click to see transaction report for ${name}`,
           NOTIFICATION_ACTION_KEYS.HANDLE_DEEPLINKING,
           { url: 'transaction-report' },
         );
