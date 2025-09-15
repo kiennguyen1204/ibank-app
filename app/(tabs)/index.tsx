@@ -5,9 +5,6 @@ import { router } from 'expo-router';
 // Themes
 import { colors } from '@/themes';
 
-// Interfaces
-import { ICard } from '@/interfaces';
-
 // Stores
 import { useAuthStore } from '@/stores';
 
@@ -37,7 +34,7 @@ const HomeScreen = () => {
 
   const { data: cardsData, isLoading } = useGetCardsByUserId(userId);
 
-  const card = cardsData?.[0] as ICard;
+  const card = cardsData?.[0];
 
   const cardListData = useMemo(
     () =>
