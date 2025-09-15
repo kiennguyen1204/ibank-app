@@ -116,7 +116,8 @@ beforeAll(() => {
   console.error = (...args) => {
     if (
       typeof args[0] === 'string' &&
-      (args[0].includes('Warning: An update to') ||
+      (args[0].includes('An update to') ||
+        args[0].includes('Warning: An update to') ||
         args[0].includes('SSL Pinning') ||
         args[0].includes('API Request Error'))
     ) {

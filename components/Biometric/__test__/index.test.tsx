@@ -57,4 +57,56 @@ describe('Biometric', () => {
     const { getByTestId } = render(<Biometric autoDetectMode={true} />);
     expect(getByTestId('faceid-icon')).toBeTruthy();
   });
+
+  describe('Touch functionality', () => {
+    it('renders TouchableOpacity when onPress is provided', () => {
+      const onPress = jest.fn();
+      const { getByTestId } = render(
+        <Biometric onPress={onPress} autoDetectMode={false} />,
+      );
+      expect(getByTestId('biometric-touchable')).toBeTruthy();
+    });
+
+    it('renders TouchableOpacity when onAuthSuccess is provided', () => {
+      const onAuthSuccess = jest.fn();
+      const { getByTestId } = render(
+        <Biometric onAuthSuccess={onAuthSuccess} autoDetectMode={false} />,
+      );
+      expect(getByTestId('biometric-touchable')).toBeTruthy();
+    });
+  });
+});
+
+describe('Props handling', () => {
+  it('uses defaultMode when mode is not provided and autoDetectMode is false', () => {
+    mockUseBiometric.capabilities.preferredType = null;
+
+    const { getByTestId } = render(
+      <Biometric defaultMode="face" autoDetectMode={false} />,
+    );
+
+    expect(getByTestId('faceid-icon')).toBeTruthy();
+  });
+
+  it('prioritizes mode over defaultMode when provided', () => {
+    const { getByTestId } = render(
+      <Biometric
+        mode="face"
+        defaultMode="fingerprint"
+        autoDetectMode={false}
+      />,
+    );
+
+    expect(getByTestId('faceid-icon')).toBeTruthy();
+  });
+
+  it('prioritizes autoDetectMode over explicit mode when autoDetectMode is true', () => {
+    mockUseBiometric.capabilities.preferredType = 'face';
+
+    const { getByTestId } = render(
+      <Biometric mode="fingerprint" autoDetectMode={true} />,
+    );
+
+    expect(getByTestId('faceid-icon')).toBeTruthy();
+  });
 });
