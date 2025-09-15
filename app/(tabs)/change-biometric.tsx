@@ -18,7 +18,7 @@ import { useAuthStore } from '@/stores';
 import { colors } from '@/themes';
 
 // Constants
-import { BIOMETRIC_MESSAGES } from '@/constants';
+import { BIOMETRIC_MESSAGES, ROUTES } from '@/constants';
 
 const ChangeBiometric = () => {
   const { capabilities, loading, getBiometricTypeLabel } = useBiometric();
@@ -139,7 +139,7 @@ const ChangeBiometric = () => {
     );
   };
 
-  const handleBack = () => router.back();
+  const handleBack = () => router.push(ROUTES.SETTING);
 
   return (
     <LayoutScreen accessibilityLabel="Change Biometric Screen">
