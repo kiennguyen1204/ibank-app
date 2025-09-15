@@ -72,6 +72,7 @@ exports[`OTPVerificationTrigger matches snapshot (stable via mocked primitives) 
                   "fontSize": 14,
                   "fontWeight": 500,
                   "paddingLeft": 12,
+                  "paddingVertical": 12,
                 },
                 {
                   "color": "#343434",

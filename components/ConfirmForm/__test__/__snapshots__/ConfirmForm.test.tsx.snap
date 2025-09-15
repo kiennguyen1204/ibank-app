@@ -91,6 +91,7 @@ exports[`ConfirmForm matches snapshot when loading 1`] = `
                 "fontSize": 14,
                 "fontWeight": 500,
                 "paddingLeft": 12,
+                "paddingVertical": 12,
               },
               {
                 "color": "#CACACA",
@@ -169,6 +170,7 @@ exports[`ConfirmForm matches snapshot when loading 1`] = `
                 "fontSize": 14,
                 "fontWeight": 500,
                 "paddingLeft": 12,
+                "paddingVertical": 12,
               },
               {
                 "color": "#CACACA",
@@ -247,6 +249,7 @@ exports[`ConfirmForm matches snapshot when loading 1`] = `
                 "fontSize": 14,
                 "fontWeight": 500,
                 "paddingLeft": 12,
+                "paddingVertical": 12,
               },
               {
                 "color": "#CACACA",
@@ -325,6 +328,7 @@ exports[`ConfirmForm matches snapshot when loading 1`] = `
                 "fontSize": 14,
                 "fontWeight": 500,
                 "paddingLeft": 12,
+                "paddingVertical": 12,
               },
               {
                 "color": "#CACACA",
@@ -403,6 +407,7 @@ exports[`ConfirmForm matches snapshot when loading 1`] = `
                 "fontSize": 14,
                 "fontWeight": 500,
                 "paddingLeft": 12,
+                "paddingVertical": 12,
               },
               {
                 "color": "#CACACA",
@@ -481,6 +486,7 @@ exports[`ConfirmForm matches snapshot when loading 1`] = `
                 "fontSize": 14,
                 "fontWeight": 500,
                 "paddingLeft": 12,
+                "paddingVertical": 12,
               },
               {
                 "color": "#CACACA",
@@ -574,6 +580,7 @@ exports[`ConfirmForm matches snapshot when loading 1`] = `
                     "fontSize": 14,
                     "fontWeight": 500,
                     "paddingLeft": 12,
+                    "paddingVertical": 12,
                   },
                   {
                     "color": "#343434",
@@ -836,6 +843,7 @@ exports[`ConfirmForm matches snapshot with default props 1`] = `
                 "fontSize": 14,
                 "fontWeight": 500,
                 "paddingLeft": 12,
+                "paddingVertical": 12,
               },
               {
                 "color": "#CACACA",
@@ -914,6 +922,7 @@ exports[`ConfirmForm matches snapshot with default props 1`] = `
                 "fontSize": 14,
                 "fontWeight": 500,
                 "paddingLeft": 12,
+                "paddingVertical": 12,
               },
               {
                 "color": "#CACACA",
@@ -992,6 +1001,7 @@ exports[`ConfirmForm matches snapshot with default props 1`] = `
                 "fontSize": 14,
                 "fontWeight": 500,
                 "paddingLeft": 12,
+                "paddingVertical": 12,
               },
               {
                 "color": "#CACACA",
@@ -1070,6 +1080,7 @@ exports[`ConfirmForm matches snapshot with default props 1`] = `
                 "fontSize": 14,
                 "fontWeight": 500,
                 "paddingLeft": 12,
+                "paddingVertical": 12,
               },
               {
                 "color": "#CACACA",
@@ -1148,6 +1159,7 @@ exports[`ConfirmForm matches snapshot with default props 1`] = `
                 "fontSize": 14,
                 "fontWeight": 500,
                 "paddingLeft": 12,
+                "paddingVertical": 12,
               },
               {
                 "color": "#CACACA",
@@ -1226,6 +1238,7 @@ exports[`ConfirmForm matches snapshot with default props 1`] = `
                 "fontSize": 14,
                 "fontWeight": 500,
                 "paddingLeft": 12,
+                "paddingVertical": 12,
               },
               {
                 "color": "#CACACA",
@@ -1319,6 +1332,7 @@ exports[`ConfirmForm matches snapshot with default props 1`] = `
                     "fontSize": 14,
                     "fontWeight": 500,
                     "paddingLeft": 12,
+                    "paddingVertical": 12,
                   },
                   {
                     "color": "#343434",

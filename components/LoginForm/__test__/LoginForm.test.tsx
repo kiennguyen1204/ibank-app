@@ -72,7 +72,7 @@ describe('LoginForm', () => {
   it('should call onSubmit with correct data when form is valid', async () => {
     render(<LoginForm onSubmit={mockOnSubmit} />);
 
-    const usernameInput = screen.getByPlaceholderText('Phone number / Email');
+    const usernameInput = screen.getByPlaceholderText('Email');
     const passwordInput = screen.getByPlaceholderText('Password');
     const loginButton = screen.getByLabelText('Sign in');
 
@@ -100,7 +100,7 @@ describe('LoginForm', () => {
 
   it('should show email validation error for invalid email', async () => {
     render(<LoginForm onSubmit={mockOnSubmit} />);
-    const usernameInput = screen.getByPlaceholderText('Phone number / Email');
+    const usernameInput = screen.getByPlaceholderText('Email');
 
     await act(async () => {
       fireEvent.changeText(usernameInput, '!!invalid');
@@ -116,7 +116,7 @@ describe('LoginForm', () => {
   it('should not call onSubmit when form is invalid', async () => {
     render(<LoginForm onSubmit={mockOnSubmit} />);
 
-    const usernameInput = screen.getByPlaceholderText('Phone number / Email');
+    const usernameInput = screen.getByPlaceholderText('Email');
     const passwordInput = screen.getByPlaceholderText('Password');
     const loginButton = screen.getByLabelText('Sign in');
 

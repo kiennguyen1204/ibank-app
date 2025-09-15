@@ -5,7 +5,12 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { colors } from '@/themes';
 
 // Constants
-import { OTP_NUMBER, ROUTES, TRANSACTION_FEE } from '@/constants';
+import {
+  NOTIFICATION_ACTION_KEYS,
+  OTP_NUMBER,
+  ROUTES,
+  TRANSACTION_FEE,
+} from '@/constants';
 
 // Hooks
 import {
@@ -17,6 +22,12 @@ import {
 
 // Stores
 import { useAuthStore } from '@/stores';
+
+// Utils
+import {
+  checkAndRequestNotificationPermission,
+  scheduleNotification,
+} from '@/utils';
 
 // Components
 import { LayoutScreen, SubHeader } from '@/components';
@@ -77,6 +88,15 @@ const ConfirmScreen = () => {
           note: content,
           transactionFee: TRANSACTION_FEE,
         });
+
+        await checkAndRequestNotificationPermission();
+
+        scheduleNotification(
+          'Transfer transaction successfully',
+          `Click to see transaction report for ${name}`,
+          NOTIFICATION_ACTION_KEYS.HANDLE_DEEPLINKING,
+          { url: 'transaction-report' },
+        );
 
         router.push({
           pathname: ROUTES.TRANSFER_SUCCESSFUL,

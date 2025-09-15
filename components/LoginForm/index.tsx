@@ -168,7 +168,7 @@ const LoginForm = ({
                   handleOnChange('email');
                   onChange(value);
                 }}
-                placeholder="Phone number / Email"
+                placeholder="Email"
                 aria-label="Email"
                 value={value}
                 ref={emailInputRef}
@@ -176,7 +176,6 @@ const LoginForm = ({
                 error={error?.message}
                 editable
                 focusable
-                inputStyle={styles.input}
               />
             )}
           />
@@ -210,7 +209,6 @@ const LoginForm = ({
                       )
                     }
                     onPressIcon={handleTogglePassword}
-                    inputStyle={styles.input}
                   />
                 </View>
               )}
