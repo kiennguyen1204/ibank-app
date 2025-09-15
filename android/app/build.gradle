@@ -66,7 +66,12 @@ react {
 /**
  * Set this to true to Run Proguard on Release builds to minify the Java bytecode.
  */
-def enableProguardInReleaseBuilds = (findProperty('android.enableProguardInReleaseBuilds') ?: false).toBoolean()
+def enableProguardInReleaseBuilds = (findProperty('android.enableProguardInReleaseBuilds') ?: true).toBoolean()
+
+/**
+ * Enable R8 full mode for enhanced obfuscation
+ */
+def enableR8FullMode = (findProperty('android.enableR8.fullMode') ?: true).toBoolean()
 
 /**
  * The preferred build flavor of JavaScriptCore (JSC)
@@ -116,15 +121,49 @@ android {
     buildTypes {
         debug {
             signingConfig signingConfigs.debug
+            // Disable obfuscation in debug builds for easier debugging
+            minifyEnabled false
+            shrinkResources false
+            debuggable true
         }
         release {
             // Caution! In production, you need to generate your own keystore file.
             // see https://reactnative.dev/docs/signed-apk-android.
             signingConfig signingConfigs.debug
-            shrinkResources (findProperty('android.enableShrinkResourcesInReleaseBuilds')?.toBoolean() ?: false)
+
+            // Enable comprehensive obfuscation and optimization for release builds
             minifyEnabled enableProguardInReleaseBuilds
-            proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
+            shrinkResources (findProperty('android.enableShrinkResourcesInReleaseBuilds')?.toBoolean() ?: true)
+
+            // ProGuard/R8 configuration files
+            proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
+
+            // Additional optimizations
             crunchPngs (findProperty('android.enablePngCrunchInReleaseBuilds')?.toBoolean() ?: true)
+
+            // Disable debugging in release builds
+            debuggable false
+            jniDebuggable false
+            renderscriptDebuggable false
+
+            // Enable ZIP alignment for better performance
+            zipAlignEnabled true
+
+            // Bundle configuration for obfuscation
+            bundle {
+                language {
+                    // Remove unused language resources
+                    enableSplit true
+                }
+                density {
+                    // Remove unused density resources
+                    enableSplit true
+                }
+                abi {
+                    // Remove unused ABI resources
+                    enableSplit true
+                }
+            }
         }
     }
     packagingOptions {
