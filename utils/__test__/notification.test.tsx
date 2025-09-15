@@ -88,9 +88,10 @@ describe('Notification Utilities', () => {
       const result = await handler.handleNotification();
 
       expect(result).toEqual({
-        shouldPlaySound: false,
+        shouldPlaySound: true,
         shouldSetBadge: false,
         shouldShowBanner: true,
+        shouldShowAlert: true,
         shouldShowList: true,
       });
     });

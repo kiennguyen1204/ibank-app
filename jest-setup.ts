@@ -147,5 +147,6 @@ jest.mock('expo-notifications', () => ({
   setNotificationChannelAsync: jest.fn(),
   setNotificationHandler: jest.fn(),
   scheduleNotificationAsync: jest.fn(),
+  AndroidNotificationVisibility: { SECRET: -1, PRIVATE: 0, PUBLIC: 1 },
   // Add any other exports you use
 }));
