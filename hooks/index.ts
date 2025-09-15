@@ -4,3 +4,4 @@ export * from './useTransactions';
 export * from './useBiometric';
 export * from './useScreenCapture';
 export * from './useAppState';
+export * from './useScreenFocus';

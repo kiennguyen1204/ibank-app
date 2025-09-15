@@ -10,11 +10,11 @@ import { formatCardNumber } from '@/utils';
 import { SCREEN_WIDTH } from '@/constants/dimensions';
 
 export interface VirtualCardProps {
-  data: Omit<ICard, 'userId'> | ICard;
+  data?: Omit<ICard, 'userId'> | ICard;
 }
 
 const VirtualCard = ({ data }: VirtualCardProps) => {
-  const { name = '', cardType = '', cardNumber = '', balance = 0 } = data;
+  const { name = '', cardType = '', cardNumber = '', balance = 0 } = data || {};
 
   const formattedCardNumber = formatCardNumber(cardNumber);
 

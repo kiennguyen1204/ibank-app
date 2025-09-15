@@ -1,5 +1,5 @@
 import { View } from 'react-native';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useForm, Controller } from 'react-hook-form';
 
 // Styles
@@ -26,25 +26,42 @@ export interface TransferPayload {
 }
 
 interface TransferFormProps {
-  onSubmit: (data: TransferPayload) => void;
   isLoading?: boolean;
   balance: number;
+  isResetOnMount?: boolean;
+  onSubmit: (data: TransferPayload) => void;
 }
 
+const FORM_DEFAULT_VALUES = {
+  name: '',
+  cardNumber: '',
+  amount: '',
+  content: '',
+};
 const REQUIRE_FIELDS = ['cardNumber', 'amount', 'content'];
 
-const TransferForm = ({ onSubmit, isLoading, balance }: TransferFormProps) => {
+const TransferForm = ({
+  isLoading,
+  balance,
+  isResetOnMount,
+  onSubmit,
+}: TransferFormProps) => {
   const {
     control,
     handleSubmit,
     setError,
     clearErrors,
+    reset,
     formState: { dirtyFields, errors },
   } = useForm<TransferPayload>({
     mode: 'onBlur',
     reValidateMode: 'onBlur',
-    defaultValues: { name: '', cardNumber: '', amount: '', content: '' },
+    defaultValues: FORM_DEFAULT_VALUES,
   });
+
+  useEffect(() => {
+    isResetOnMount && reset(FORM_DEFAULT_VALUES);
+  }, [isResetOnMount]);
 
   const [cardNameExist, setNameCardExits] = useState<string>('');
 

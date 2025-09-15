@@ -1,4 +1,4 @@
-import { router } from 'expo-router';
+import { router, useFocusEffect, useNavigation } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
 // Themes
@@ -11,7 +11,7 @@ import { useAuthStore } from '@/stores';
 import { formatCardNumber } from '@/utils';
 
 // Hooks
-import { useGetCardsByUserId } from '@/hooks';
+import { useGetCardsByUserId, useScreenFocus } from '@/hooks';
 
 // Components
 import {
@@ -31,6 +31,8 @@ import { ROUTES } from '@/constants';
 const TransferScreen = () => {
   const { userId } = useAuthStore();
   const { data: card = [], isLoading } = useGetCardsByUserId(userId);
+
+  const isFocused = useScreenFocus();
 
   const { cardNumber: account = '', balance = 0 } = card[0];
 
@@ -97,6 +99,7 @@ const TransferScreen = () => {
           onSubmit={handleSubmit}
           balance={balance}
           isLoading={isLoading}
+          isResetOnMount={isFocused}
         />
       </ScreenCaptureHandler>
     </LayoutScreen>
