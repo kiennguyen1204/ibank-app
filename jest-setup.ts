@@ -130,3 +130,22 @@ afterAll(() => {
   console.log = originalConsoleLog;
   console.error = originalConsoleError;
 });
+
+jest.mock('expo-notifications', () => ({
+  __esModule: true,
+  AndroidImportance: {
+    MAX: 4,
+    HIGH: 3,
+    DEFAULT: 2,
+    LOW: 1,
+    MIN: 0,
+    NONE: -1000,
+    UNSPECIFIED: -1000,
+  },
+  getPermissionsAsync: jest.fn(),
+  requestPermissionsAsync: jest.fn(),
+  setNotificationChannelAsync: jest.fn(),
+  setNotificationHandler: jest.fn(),
+  scheduleNotificationAsync: jest.fn(),
+  // Add any other exports you use
+}));

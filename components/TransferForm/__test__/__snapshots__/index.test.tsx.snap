@@ -96,6 +96,7 @@ exports[`TransferForm matches snapshot when loading 1`] = `
                 "fontSize": 14,
                 "fontWeight": 500,
                 "paddingLeft": 12,
+                "paddingVertical": 12,
               },
               {
                 "color": "#343434",
@@ -184,6 +185,7 @@ exports[`TransferForm matches snapshot when loading 1`] = `
                 "fontSize": 14,
                 "fontWeight": 500,
                 "paddingLeft": 12,
+                "paddingVertical": 12,
               },
               {
                 "color": "#343434",
@@ -271,6 +273,7 @@ exports[`TransferForm matches snapshot when loading 1`] = `
                 "fontSize": 14,
                 "fontWeight": 500,
                 "paddingLeft": 12,
+                "paddingVertical": 12,
               },
               {
                 "color": "#343434",
@@ -440,6 +443,7 @@ exports[`TransferForm matches snapshot with default props 1`] = `
                 "fontSize": 14,
                 "fontWeight": 500,
                 "paddingLeft": 12,
+                "paddingVertical": 12,
               },
               {
                 "color": "#343434",
@@ -528,6 +532,7 @@ exports[`TransferForm matches snapshot with default props 1`] = `
                 "fontSize": 14,
                 "fontWeight": 500,
                 "paddingLeft": 12,
+                "paddingVertical": 12,
               },
               {
                 "color": "#343434",
@@ -615,6 +620,7 @@ exports[`TransferForm matches snapshot with default props 1`] = `
                 "fontSize": 14,
                 "fontWeight": 500,
                 "paddingLeft": 12,
+                "paddingVertical": 12,
               },
               {
                 "color": "#343434",
