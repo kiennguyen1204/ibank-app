@@ -30,7 +30,7 @@ import { ROUTES } from '@/constants';
 
 const TransferScreen = () => {
   const { userId } = useAuthStore();
-  const { data: card = [] } = useGetCardsByUserId(userId);
+  const { data: card = [], isLoading } = useGetCardsByUserId(userId);
 
   const { cardNumber: account = '', balance = 0 } = card[0];
 
@@ -93,7 +93,11 @@ const TransferScreen = () => {
             </TextCustom>
           </View>
         </View>
-        <TransferForm onSubmit={handleSubmit} balance={balance} />
+        <TransferForm
+          onSubmit={handleSubmit}
+          balance={balance}
+          isLoading={isLoading}
+        />
       </ScreenCaptureHandler>
     </LayoutScreen>
   );

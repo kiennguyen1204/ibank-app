@@ -1,4 +1,4 @@
-import { router } from 'expo-router';
+import { useRouter } from 'expo-router';
 import Toast from 'react-native-toast-message';
 
 // Interfaces
@@ -26,6 +26,8 @@ import { useAuthStore } from '@/stores';
 
 const SignInScreen = () => {
   const { mutate: login, isPending } = useAuthSignIn();
+
+  const router = useRouter();
 
   const handleSubmit = (values: SignInPayload) => {
     login(values, {

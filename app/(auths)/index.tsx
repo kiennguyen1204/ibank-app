@@ -1,20 +1,50 @@
 import { View, StyleSheet, Image } from 'react-native';
-import { router } from 'expo-router';
+import * as Notifications from 'expo-notifications';
+import { useEffect } from 'react';
+import { useRouter } from 'expo-router';
+
+// Utils
+import {
+  registerForPushNotificationsAsync,
+  setupNotificationHandler,
+} from '@/utils';
+
+// Stores
+import { useBootstrapsStore } from '@/stores';
 
 // Themes
 import { colors } from '@/themes';
 
 // Constants
-import { ROUTES } from '@/constants/routes';
-
-// Stores
-import { useBootstrapsStore } from '@/stores';
+import { NOTIFICATION_ACTION_KEYS, ROUTES } from '@/constants';
 
 // Components
 import { Button, TextCustom } from '@/components';
 
 const GetStartedScreen = () => {
   const setFirstLoad = useBootstrapsStore(state => state.setIsFirstLoad);
+
+  const router = useRouter();
+  const isFirstLoad = useBootstrapsStore(state => state.isFirstLoad);
+
+  useEffect(() => {
+    if (isFirstLoad) {
+      registerForPushNotificationsAsync();
+      setupNotificationHandler();
+
+      const subscription =
+        Notifications.addNotificationResponseReceivedListener(response => {
+          const { actionType, actionData } =
+            response.notification.request.content.data;
+          if (actionType === NOTIFICATION_ACTION_KEYS.HANDLE_DEEPLINKING) {
+            const url = (actionData as unknown as any).url;
+            router.push(url);
+          }
+        });
+
+      return () => subscription.remove();
+    }
+  }, [isFirstLoad]);
 
   const handleGetStarted = () => {
     setFirstLoad(false);
