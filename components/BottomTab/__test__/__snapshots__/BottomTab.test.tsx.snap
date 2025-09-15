@@ -39,26 +39,27 @@ exports[`BottomTabCustom Edge Cases matches snapshot 1`] = `
     onStartShouldSetResponder={[Function]}
     style={
       {
-        "backgroundColor": "#3629B7",
         "opacity": 1,
         "padding": 10,
       }
     }
   >
-    <View
-      accessibilityLabel="Home icon #FFFFFF"
-      testID="home-icon"
-    />
-    <Text
-      style={
-        {
-          "color": "#FFFFFF",
+    <View>
+      <View
+        accessibilityLabel="Home icon #FFFFFF"
+        testID="home-icon"
+      />
+      <Text
+        style={
+          {
+            "color": "#FFFFFF",
+          }
         }
-      }
-      testID="text-custom"
-    >
-      Home
-    </Text>
+        testID="text-custom"
+      >
+        Home
+      </Text>
+    </View>
   </View>
   <View
     accessibilityRole="button"

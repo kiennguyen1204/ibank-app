@@ -1,5 +1,6 @@
 import { View, TouchableOpacity } from 'react-native';
 import { BottomTabBarProps } from '@react-navigation/bottom-tabs';
+import { usePathname } from 'expo-router';
 
 // Components
 import { HomeIcon } from '@/components/icons/HomeIcon';
@@ -8,35 +9,48 @@ import { MailIcon } from '@/components/icons/MailIcon';
 import { SettingIcon } from '@/components/icons/SettingIcon';
 import TextCustom from '@/components/Text';
 
-// Style
+// Style & Theme
 import { styles } from './styles';
-
-// Themes
 import { colors } from '@/themes';
+
+const HIDE_SEGMENTS = [
+  'transfer',
+  'confirm-transfer',
+  'transfer-successful',
+  'app-information',
+  'change-password',
+  'change-biometric',
+  'change-push-notification',
+  'transaction-report',
+  'account-and-card',
+  'cards', // cover dynamic route: cards/[id]
+];
+
+const isHiddenSegment = (pathname: string) =>
+  HIDE_SEGMENTS.some(seg => pathname.includes(seg));
+
+const isHiddenRouteName = (name: string) =>
+  HIDE_SEGMENTS.includes(name) || name.startsWith('cards');
 
 const BottomTabCustom = ({
   state,
   descriptors,
   navigation,
 }: Readonly<BottomTabBarProps>) => {
+  const pathname = usePathname();
+
+  if (isHiddenSegment(pathname)) return null;
+
+  const visibleRoutes = state.routes.filter(r => !isHiddenRouteName(r.name));
+
   return (
     <View style={styles.tabContainer}>
-      {state.routes.map((route, index) => {
+      {visibleRoutes.map(route => {
         const { options } = descriptors[route.key];
         const label = options.tabBarLabel ?? options.title ?? route.name;
 
-        const isFocused = state.index === index;
-
-        if (route.name === 'transfer') return null;
-        if (route.name === 'confirm-transfer') return null;
-        if (route.name === 'transfer-successful') return null;
-        if (route.name === 'app-information') return null;
-        if (route.name === 'change-password') return null;
-        if (route.name === 'change-biometric') return null;
-        if (route.name === 'change-push-notification') return null;
-        if (route.name === 'transaction-report') return null;
-        if (route.name === 'account-and-card') return null;
-        if (route.name === 'cards/[id]') return null;
+        const focusedKey = state.routes[state.index]?.key;
+        const isFocused = focusedKey === route.key;
 
         const onPress = () => {
           const event = navigation.emit({
@@ -44,24 +58,23 @@ const BottomTabCustom = ({
             target: route.key,
             canPreventDefault: true,
           });
-
           if (!isFocused && !event.defaultPrevented) {
-            navigation.navigate(route.name);
+            navigation.navigate(route.name as never);
           }
         };
 
-        // Get the appropriate icon
+        const color = isFocused ? colors.light : colors.iconBottomTab;
+
         const getIcon = () => {
-          const color = isFocused ? colors.light : colors.iconBottomTab;
           switch (route.name) {
             case 'index':
-              return <HomeIcon width={20} height={20} color={color} />;
+              return <HomeIcon color={color} />;
             case 'search':
-              return <SearchIcon width={20} height={20} color={color} />;
+              return <SearchIcon color={color} />;
             case 'messages':
-              return <MailIcon width={20} height={20} color={color} />;
+              return <MailIcon color={color} />;
             case 'setting':
-              return <SettingIcon width={20} height={20} color={color} />;
+              return <SettingIcon color={color} />;
             default:
               return null;
           }
@@ -70,16 +83,20 @@ const BottomTabCustom = ({
         return (
           <TouchableOpacity
             key={route.key}
+            onPress={onPress}
             accessibilityRole="button"
             accessibilityState={isFocused ? { selected: true } : {}}
             accessibilityLabel={options.tabBarAccessibilityLabel}
-            onPress={onPress}
-            style={[styles.tabItem, isFocused && styles.activeTab]}>
-            {getIcon()}
-            {isFocused && (
-              <TextCustom style={styles.tabLabel}>
-                {typeof label === 'string' ? label : route.name}
-              </TextCustom>
+            style={styles.tabItem}>
+            {isFocused ? (
+              <View style={styles.pill}>
+                {getIcon()}
+                <TextCustom style={styles.tabLabel}>
+                  {typeof label === 'string' ? label : route.name}
+                </TextCustom>
+              </View>
+            ) : (
+              getIcon()
             )}
           </TouchableOpacity>
         );

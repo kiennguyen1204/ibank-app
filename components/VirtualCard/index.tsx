@@ -14,10 +14,13 @@ export interface VirtualCardProps {
 }
 
 const VirtualCard = ({ data }: VirtualCardProps) => {
-  const { name, cardType, cardNumber, balance } = data;
+  const { name = '', cardType = '', cardNumber = '', balance = 0 } = data;
+
   const formattedCardNumber = formatCardNumber(cardNumber);
+
   const cardWidth = SCREEN_WIDTH * 0.9;
   const cardHeight = cardWidth / (375 / 281);
+
   return (
     <Svg
       width={cardWidth}

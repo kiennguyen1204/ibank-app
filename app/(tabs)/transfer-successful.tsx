@@ -19,7 +19,7 @@ const TransferSuccessful = () => {
   const { amount = 0, name = '' } = useLocalSearchParams();
 
   const handleConfirm = () => {
-    router.push(ROUTES.HOME);
+    router.replace(ROUTES.HOME);
   };
 
   return (
