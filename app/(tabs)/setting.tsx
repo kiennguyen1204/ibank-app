@@ -10,9 +10,6 @@ import { ROUTES } from '@/constants';
 // Themes
 import { colors } from '@/themes';
 
-// Utils
-import { isIOS } from '@/utils';
-
 // Components
 import {
   SubHeader,
@@ -138,7 +135,7 @@ const styles = StyleSheet.create({
   },
 
   subHeader: {
-    paddingTop: !isIOS() ? 60 : 10,
+    paddingTop: 60,
     paddingHorizontal: 24,
     paddingBottom: 40,
   },

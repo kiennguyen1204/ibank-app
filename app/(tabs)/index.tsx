@@ -14,9 +14,6 @@ import { LIST_ITEM_TYPES, MENU, MENU_OPTIONS, ROUTES } from '@/constants';
 // Hooks
 import { useGetCardsByUserId } from '@/hooks';
 
-// Utils
-import { isIOS } from '@/utils';
-
 // Components
 import {
   Avatar,
@@ -145,7 +142,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: 18,
-    paddingTop: isIOS() ? 5 : 50,
+    paddingTop: 50,
     paddingBottom: 30,
     backgroundColor: colors.primary,
   },

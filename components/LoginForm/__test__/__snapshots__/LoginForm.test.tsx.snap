@@ -40,7 +40,7 @@ exports[`LoginForm should match snapshot when loading 1`] = `
   <View
     style={
       {
-        "backgroundColor": "#fff",
+        "backgroundColor": "#FFFFFF",
         "borderTopLeftRadius": 30,
         "borderTopRightRadius": 30,
         "flex": 1,
@@ -526,7 +526,7 @@ exports[`LoginForm should match snapshot with default props 1`] = `
   <View
     style={
       {
-        "backgroundColor": "#fff",
+        "backgroundColor": "#FFFFFF",
         "borderTopLeftRadius": 30,
         "borderTopRightRadius": 30,
         "flex": 1,

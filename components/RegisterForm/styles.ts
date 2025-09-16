@@ -1,7 +1,6 @@
 import { StyleSheet } from 'react-native';
 
 import { colors, fontFamilies } from '@/themes';
-import { isIOS } from '@/utils';
 
 export const styles = StyleSheet.create({
   container: {
@@ -13,7 +12,7 @@ export const styles = StyleSheet.create({
     paddingBottom: 45,
   },
   subHeader: {
-    paddingTop: isIOS() ? 10 : 60,
+    paddingTop: 60,
     paddingHorizontal: 24,
   },
   headerContainer: {
@@ -22,7 +21,7 @@ export const styles = StyleSheet.create({
   },
   card: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: colors.light,
     borderTopLeftRadius: 30,
     borderTopRightRadius: 30,
     marginTop: -30,

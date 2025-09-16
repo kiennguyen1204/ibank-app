@@ -15,6 +15,7 @@ exports[`Input Component matches snapshot with a label 1`] = `
             "color": "#979797",
             "fontFamily": "Poppins-SemiBold",
             "fontSize": 12,
+            "paddingBottom": 8,
           },
           undefined,
         ],
