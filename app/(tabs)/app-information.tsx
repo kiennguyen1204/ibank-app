@@ -1,3 +1,7 @@
+import Constants from 'expo-constants';
+import * as Application from 'expo-application';
+import * as Localization from 'expo-localization';
+import { router } from 'expo-router';
 import {
   View,
   StyleSheet,
@@ -5,21 +9,18 @@ import {
   ViewStyle,
   TextStyle,
 } from 'react-native';
-import Constants from 'expo-constants';
-import * as Application from 'expo-application';
-import * as Localization from 'expo-localization';
-import { router } from 'expo-router';
 
 // Components
-import LayoutScreen from '@/components/LayoutScreen';
-import TextCustom from '@/components/Text';
-import { SubHeader } from '@/components';
+import { LayoutScreen, TextCustom, SubHeader } from '@/components';
 
 // Themes
 import { colors, fontFamilies } from '@/themes';
 
 // Constants
 import { ROUTES } from '@/constants';
+
+// Utils
+import { isIOS } from '@/utils';
 
 const AppInformation = () => {
   const handleBack = () => {
@@ -58,24 +59,19 @@ const AppInformation = () => {
     <LayoutScreen
       accessibilityLabel="App information screen"
       scrollable={false}>
-      <View>
+      <View style={styles.container}>
         <View style={styles.header}>
           <SubHeader
             title="App information"
             onBackPress={handleBack}
-            style={styles.subHeader}
             titleColor={colors.dark}
           />
         </View>
 
         <View style={styles.panel}>
-          <Row
-            label="iBank - E-mobile Banking"
-            value={appName}
-            showValue={false}
-            style={styles.appRow}
-            labelStyle={styles.appLabel}
-          />
+          <TextCustom style={styles.appLabel}>
+            iBank - E-mobile Banking
+          </TextCustom>
           <View style={styles.divider} />
           <Row label="Date of manufacture" value={buildDateDisplay} />
           <View style={styles.divider} />
@@ -91,85 +87,68 @@ const AppInformation = () => {
 const Row = ({
   label,
   value,
-  showValue = true,
   style,
-  labelStyle,
-  valueStyle,
 }: {
   label: string;
   value: string | number;
-  showValue?: boolean;
   style?: StyleProp<ViewStyle>;
-  labelStyle?: StyleProp<TextStyle>;
-  valueStyle?: StyleProp<TextStyle>;
 }) => (
-  <View style={[styles.item, showValue ? undefined : styles.centerItem, style]}>
-    <TextCustom
-      fontFamily="medium"
-      size="base"
-      style={[showValue ? undefined : styles.centerLabel, labelStyle]}>
+  <View style={[styles.item, style]}>
+    <TextCustom fontFamily="medium" size="base">
       {label}
     </TextCustom>
 
-    {showValue ? (
-      <TextCustom
-        fontFamily="semiBold"
-        size="base"
-        color={colors.primary}
-        style={valueStyle}>
-        {value}
-      </TextCustom>
-    ) : null}
+    <TextCustom fontFamily="semiBold" size="base" color={colors.primary}>
+      {value}
+    </TextCustom>
   </View>
 );
 
 export default AppInformation;
 
 const styles = StyleSheet.create({
-  header: {
-    paddingTop: 28,
+  container: {
+    paddingHorizontal: 24,
   },
 
-  subHeader: {
-    paddingTop: 60,
-    paddingHorizontal: 24,
-    paddingBottom: 20,
+  header: {
+    paddingTop: isIOS() ? 0 : 35,
   },
 
   panel: {
     backgroundColor: colors.light,
-    marginHorizontal: 12,
     borderRadius: 16,
-    padding: 8,
     marginTop: 18,
   },
+
   appRow: {
     borderBottomWidth: 0,
   },
+
   appLabel: {
     fontSize: 20,
+    marginVertical: 20,
     textAlign: 'center',
     fontFamily: fontFamilies.semiBold,
   },
+
   lastRow: {
     borderBottomWidth: 0,
   },
+
   item: {
     paddingVertical: 18,
-    paddingHorizontal: 12,
-    borderBottomColor: '#f0f0f0',
+    borderBottomColor: colors.divider,
     borderBottomWidth: 1,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
   },
+
   centerItem: {
     justifyContent: 'center',
   },
-  centerLabel: {
-    textAlign: 'center',
-    width: '100%',
-  },
+
   divider: {
     height: 0,
   },

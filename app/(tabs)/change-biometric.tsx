@@ -2,12 +2,6 @@ import { View, StyleSheet, Switch, Alert } from 'react-native';
 import { useState, useEffect } from 'react';
 import { router } from 'expo-router';
 
-// Components
-import { TextCustom, LayoutScreen, Biometric, SubHeader } from '@/components';
-
-// Hooks
-import { useBiometric } from '@/hooks';
-
 // Services
 import { biometricAuthService } from '@/services';
 
@@ -19,6 +13,12 @@ import { colors } from '@/themes';
 
 // Constants
 import { BIOMETRIC_MESSAGES, ROUTES } from '@/constants';
+
+// Hooks
+import { useBiometric } from '@/hooks';
+
+// Components
+import { TextCustom, LayoutScreen, Biometric, SubHeader } from '@/components';
 
 const ChangeBiometric = () => {
   const { capabilities, loading, getBiometricTypeLabel } = useBiometric();
@@ -209,32 +209,30 @@ const styles = StyleSheet.create({
     paddingBottom: 40,
     paddingTop: 28,
   },
+
   subHeader: {
     paddingTop: 60,
     paddingHorizontal: 24,
     paddingBottom: 20,
   },
+
   container: {
     flex: 1,
     backgroundColor: colors.light,
     padding: 24,
   },
-  title: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    marginBottom: 32,
-    textAlign: 'center',
-    color: colors.text.primary,
-  },
+
   biometricPreview: {
     alignItems: 'center',
     marginBottom: 32,
   },
+
   biometricLabel: {
     marginTop: 12,
     fontSize: 16,
     color: colors.text.primary,
   },
+
   switchContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -245,11 +243,13 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     marginBottom: 24,
   },
+
   switchLabel: {
     flex: 1,
     fontSize: 16,
     color: colors.text.primary,
   },
+
   infoContainer: {
     backgroundColor: colors.primary,
     padding: 16,
@@ -261,12 +261,14 @@ const styles = StyleSheet.create({
     marginBottom: 12,
     color: colors.text.primary,
   },
+
   infoText: {
     fontSize: 14,
     marginBottom: 8,
     color: colors.text.description,
     lineHeight: 20,
   },
+
   warningText: {
     fontSize: 14,
     color: colors.error,
