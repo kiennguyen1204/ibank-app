@@ -17,9 +17,13 @@ import { colors } from '@/themes';
 import { ROUTES } from '@/constants';
 
 // Components
-import VirtualCard from '@/components/VirtualCard';
 import TextCustom from '@/components/Text';
-import { SubHeader, GroupedTransactionList, LayoutScreen } from '@/components';
+import {
+  SubHeader,
+  GroupedTransactionList,
+  LayoutScreen,
+  VirtualCard,
+} from '@/components';
 
 const TransactionReportScreen: React.FC = () => {
   const { userId } = useAuthStore();
@@ -103,17 +107,10 @@ const styles = StyleSheet.create({
     marginTop: -30,
   },
 
-  container: { flex: 1, backgroundColor: '#fdfdfe' },
-  header: {
-    flexDirection: 'row',
+  cardStack: {
     alignItems: 'center',
-    paddingHorizontal: 18,
-    paddingTop: 24,
-    paddingBottom: 18,
-    backgroundColor: '#fff',
+    marginTop: -120,
   },
-  title: { flex: 1, textAlign: 'center', fontSize: 20 },
-  cardStack: { alignItems: 'center', marginTop: -120 },
 
   panel: {
     flex: 1,
@@ -124,13 +121,13 @@ const styles = StyleSheet.create({
     paddingHorizontal: 8,
   },
 
-  listHeader: { marginBottom: 8, marginLeft: 16 },
   loadingContainer: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
     paddingTop: 40,
   },
+
   noDataContainer: {
     flex: 1,
     justifyContent: 'center',

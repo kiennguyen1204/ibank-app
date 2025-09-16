@@ -12,7 +12,7 @@ import {
 import { KEYBOARD_BEHAVIOR } from '@/constants';
 
 // Utils
-import { getKeyboardVerticalOffset } from '@/utils';
+import { getKeyboardVerticalOffset, isIOS } from '@/utils';
 
 // Styles
 import { styles } from './style';
@@ -37,14 +37,41 @@ const LayoutScreen = ({
   scrollViewStyle,
   contentContainerStyle,
   keyboardVerticalOffset,
-  behavior = KEYBOARD_BEHAVIOR,
+  behavior = isIOS() ? 'padding' : KEYBOARD_BEHAVIOR,
   accessibilityLabel,
   scrollable = true,
   onDismiss,
 }: LayoutScreenProps) => {
   const kvOffset = getKeyboardVerticalOffset(0, keyboardVerticalOffset ?? 20);
 
-  return (
+  return isIOS() ? (
+    <SafeAreaView style={[styles.safeArea, safeAreaStyle]}>
+      <KeyboardAvoidingView
+        style={[styles.container, keyboardAvoidingStyle]}
+        behavior={behavior}
+        keyboardVerticalOffset={kvOffset}
+        accessible
+        accessibilityLabel={accessibilityLabel}>
+        {scrollable ? (
+          <ScrollView
+            contentContainerStyle={[styles.flexGrow, contentContainerStyle]}
+            keyboardShouldPersistTaps="handled"
+            showsVerticalScrollIndicator={false}
+            style={[styles.scroll, scrollViewStyle]}
+            accessible
+            accessibilityLabel={
+              accessibilityLabel
+                ? `${accessibilityLabel} container`
+                : 'content container'
+            }>
+            {children}
+          </ScrollView>
+        ) : (
+          children
+        )}
+      </KeyboardAvoidingView>
+    </SafeAreaView>
+  ) : (
     <TouchableWithoutFeedback
       onPress={() => {
         Keyboard.dismiss();

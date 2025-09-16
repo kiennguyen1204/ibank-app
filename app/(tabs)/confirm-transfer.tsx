@@ -144,9 +144,11 @@ const styles = StyleSheet.create({
   transactionTypeSection: {
     marginBottom: 32,
   },
+
   sectionTitle: {
     marginBottom: 16,
   },
+
   transferTypeCard: {
     backgroundColor: colors.primary,
     borderRadius: 15,
@@ -155,8 +157,10 @@ const styles = StyleSheet.create({
     alignItems: 'flex-start',
     width: 150,
   },
+
   cardText: {
     marginTop: 10,
   },
 });
+
 export default ConfirmScreen;
