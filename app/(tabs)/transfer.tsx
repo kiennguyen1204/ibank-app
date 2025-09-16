@@ -1,4 +1,4 @@
-import { router, useFocusEffect, useNavigation } from 'expo-router';
+import { router } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
 // Themes
@@ -8,7 +8,7 @@ import { colors, fontFamilies } from '@/themes';
 import { useAuthStore } from '@/stores';
 
 // Utils
-import { formatCardNumber } from '@/utils';
+import { formatCardNumber, isIOS } from '@/utils';
 
 // Hooks
 import { useGetCardsByUserId, useScreenFocus } from '@/hooks';
@@ -57,10 +57,8 @@ const TransferScreen = () => {
   const handleBack = () => router.back();
 
   return (
-    <LayoutScreen
-      accessibilityLabel="Transfer Screen"
-      safeAreaStyle={styles.container}>
-      <ScreenCaptureHandler style={{ flex: 1 }}>
+    <LayoutScreen accessibilityLabel="Transfer Screen">
+      <ScreenCaptureHandler style={{ flex: 1, paddingHorizontal: 24 }}>
         <View style={styles.headerSection}>
           <SubHeader title="Transfer" onBackPress={handleBack} />
         </View>
@@ -107,16 +105,12 @@ const TransferScreen = () => {
 };
 
 const styles = StyleSheet.create({
-  container: {
-    padding: 16,
-  },
-
   accountSection: {
     marginBottom: 24,
   },
 
   headerSection: {
-    paddingTop: 50,
+    paddingTop: isIOS() ? 0 : 35,
     paddingBottom: 20,
   },
 

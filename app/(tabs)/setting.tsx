@@ -1,13 +1,6 @@
 import { View, StyleSheet, TouchableOpacity } from 'react-native';
 import { router } from 'expo-router';
 
-// Components
-import LayoutScreen from '@/components/LayoutScreen';
-import Avatar from '@/components/Avatar';
-import TextCustom from '@/components/Text';
-import { ChevronRightIcon } from '@/components/icons/ChevronRightIcon';
-import { SubHeader } from '@/components';
-
 // Stores
 import { useAuthStore } from '@/stores';
 
@@ -16,6 +9,18 @@ import { ROUTES } from '@/constants';
 
 // Themes
 import { colors } from '@/themes';
+
+// Utils
+import { isIOS } from '@/utils';
+
+// Components
+import {
+  SubHeader,
+  TextCustom,
+  Avatar,
+  LayoutScreen,
+  ChevronRightIcon,
+} from '@/components';
 
 const SettingScreen = () => {
   const { user, clearAuth } = useAuthStore();
@@ -125,15 +130,15 @@ const styles = StyleSheet.create({
   header: {
     backgroundColor: colors.primary,
     paddingBottom: 40,
-    paddingTop: 28,
   },
 
   headerTitle: {
     marginLeft: 12,
     fontSize: 20,
   },
+
   subHeader: {
-    paddingTop: 60,
+    paddingTop: !isIOS() ? 60 : 10,
     paddingHorizontal: 24,
     paddingBottom: 40,
   },
@@ -144,6 +149,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginTop: -30,
   },
+
   avatarWrap: {
     marginTop: -40,
     alignItems: 'center',
@@ -152,10 +158,12 @@ const styles = StyleSheet.create({
     height: 112,
     alignSelf: 'center',
   },
+
   name: {
     marginTop: 12,
     lineHeight: 24,
   },
+
   panel: {
     backgroundColor: colors.light,
     marginHorizontal: 12,
@@ -163,6 +171,7 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     paddingHorizontal: 8,
   },
+
   item: {
     paddingVertical: 18,
     paddingHorizontal: 12,
@@ -172,10 +181,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
   },
+
   borderStyle: {
     borderBottomWidth: 1,
     borderBottomColor: colors.divider,
   },
+
   logoutText: {
     color: colors.primary,
   },

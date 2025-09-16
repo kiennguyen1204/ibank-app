@@ -42,7 +42,7 @@ const styles = StyleSheet.create({
     right: 0,
     width: '100%',
     height: 60,
-    backgroundColor: colors.primary,
+    backgroundColor: colors.error,
     justifyContent: 'center',
     alignItems: 'center',
     zIndex: 999999,

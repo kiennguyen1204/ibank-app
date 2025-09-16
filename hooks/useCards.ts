@@ -31,6 +31,16 @@ export const useGetCardsByUserId = (
   });
 };
 
+export const useGetCardById = (id: string, enabled: boolean = true) => {
+  return useQuery<ICard, Error>({
+    queryKey: [ENDPOINTS.CARDS, id],
+    queryFn: async () => {
+      return await get<ICard>(`${ENDPOINTS.CARDS}/${id}`);
+    },
+    enabled: enabled && !!id,
+  });
+};
+
 export const useGetCardByCardNumber = () => {
   return useMutation({
     mutationFn: async (cardNumber: string) => {
