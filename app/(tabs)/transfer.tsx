@@ -8,10 +8,13 @@ import { colors, fontFamilies } from '@/themes';
 import { useAuthStore } from '@/stores';
 
 // Utils
-import { formatCardNumber, isIOS } from '@/utils';
+import { formatCardNumber } from '@/utils';
 
 // Hooks
 import { useGetCardsByUserId, useScreenFocus } from '@/hooks';
+
+// Constants
+import { ROUTES } from '@/constants';
 
 // Components
 import {
@@ -25,16 +28,13 @@ import {
 } from '@/components';
 import { TransferPayload } from '@/components/TransferForm';
 
-// Constants
-import { ROUTES } from '@/constants';
-
 const TransferScreen = () => {
   const { userId } = useAuthStore();
   const { data: card = [], isLoading } = useGetCardsByUserId(userId);
 
   const isFocused = useScreenFocus();
 
-  const { cardNumber: account = '', balance = 0 } = card[0];
+  const { cardNumber: account = '', balance = 0 } = card[0] || {};
 
   const formattedCardNumber = formatCardNumber(account);
 
@@ -110,7 +110,7 @@ const styles = StyleSheet.create({
   },
 
   headerSection: {
-    paddingTop: isIOS() ? 0 : 35,
+    paddingTop: 35,
     paddingBottom: 20,
   },
 

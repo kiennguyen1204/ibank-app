@@ -2,13 +2,7 @@ import Constants from 'expo-constants';
 import * as Application from 'expo-application';
 import * as Localization from 'expo-localization';
 import { router } from 'expo-router';
-import {
-  View,
-  StyleSheet,
-  StyleProp,
-  ViewStyle,
-  TextStyle,
-} from 'react-native';
+import { View, StyleSheet, StyleProp, ViewStyle } from 'react-native';
 
 // Components
 import { LayoutScreen, TextCustom, SubHeader } from '@/components';
@@ -18,9 +12,6 @@ import { colors, fontFamilies } from '@/themes';
 
 // Constants
 import { ROUTES } from '@/constants';
-
-// Utils
-import { isIOS } from '@/utils';
 
 const AppInformation = () => {
   const handleBack = () => {
@@ -112,7 +103,7 @@ const styles = StyleSheet.create({
   },
 
   header: {
-    paddingTop: isIOS() ? 0 : 35,
+    paddingTop: 35,
   },
 
   panel: {

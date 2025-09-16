@@ -21,6 +21,7 @@ exports[`OTPVerificationTrigger matches snapshot (stable via mocked primitives) 
                 "color": "#979797",
                 "fontFamily": "Poppins-SemiBold",
                 "fontSize": 12,
+                "paddingBottom": 8,
               },
               undefined,
             ],

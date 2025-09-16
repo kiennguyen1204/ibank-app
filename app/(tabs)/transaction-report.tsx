@@ -8,7 +8,7 @@ import { useGetCardsByUserId, useGetTransactionsByCardId } from '@/hooks';
 import { useAuthStore } from '@/stores';
 
 // Utils
-import { groupTransactionsByDate, isIOS } from '@/utils';
+import { groupTransactionsByDate } from '@/utils';
 
 // Themes
 import { colors } from '@/themes';
@@ -95,7 +95,7 @@ const styles = StyleSheet.create({
     paddingBottom: 60,
   },
   subHeader: {
-    paddingTop: !isIOS() ? 60 : 10,
+    paddingTop: 60,
     paddingHorizontal: 24,
     paddingBottom: 80,
   },

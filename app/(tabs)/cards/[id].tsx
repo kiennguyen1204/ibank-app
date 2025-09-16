@@ -8,7 +8,7 @@ import { useGetCardById } from '@/hooks';
 import { colors } from '@/themes';
 
 // Utils
-import { formatCardNumber, isIOS } from '@/utils';
+import { formatCardNumber } from '@/utils';
 
 //  Constants
 import { ERROR_MESSAGES } from '@/constants';
@@ -137,6 +137,7 @@ const CardDetail = () => {
     </View>
   );
 };
+
 const styles = StyleSheet.create({
   container: {
     flex: 1,
@@ -145,7 +146,7 @@ const styles = StyleSheet.create({
   },
 
   subHeader: {
-    paddingTop: !isIOS() ? 60 : 10,
+    paddingTop: 60,
   },
 
   content: {

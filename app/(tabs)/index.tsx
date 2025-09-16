@@ -14,9 +14,6 @@ import { LIST_ITEM_TYPES, MENU, MENU_OPTIONS, ROUTES } from '@/constants';
 // Hooks
 import { useGetCardsByUserId } from '@/hooks';
 
-// Utils
-import { isIOS } from '@/utils';
-
 // Components
 import {
   Avatar,
@@ -35,9 +32,9 @@ interface ListItem {
 const HomeScreen = () => {
   const { user, userId } = useAuthStore();
 
-  const { data: cardsData, isLoading } = useGetCardsByUserId(userId);
+  const { data: cardsData = [], isLoading } = useGetCardsByUserId(userId);
 
-  const card = cardsData?.[0];
+  const card = cardsData?.[0] || {};
 
   const cardListData = useMemo(
     () =>
@@ -145,7 +142,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: 18,
-    paddingTop: isIOS() ? 5 : 50,
+    paddingTop: 50,
     paddingBottom: 30,
     backgroundColor: colors.primary,
   },

@@ -1,4 +1,4 @@
-import { DevSettings, SafeAreaView, NativeModules } from 'react-native';
+import { DevSettings, NativeModules } from 'react-native';
 import { Stack } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { loadAsync } from 'expo-font';
@@ -94,17 +94,15 @@ export default function RootLayout() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <SafeAreaView style={{ flex: 1 }}>
-        <Stack
-          screenOptions={{
-            headerShown: false,
-          }}
-        />
-        <StatusBar style="auto" />
-        <NetworkStatusBanner />
-        <Toast />
-        <AppOverlay />
-      </SafeAreaView>
+      <Stack
+        screenOptions={{
+          headerShown: false,
+        }}
+      />
+      <StatusBar style="auto" />
+      <NetworkStatusBanner />
+      <Toast />
+      <AppOverlay />
     </QueryClientProvider>
   );
 }

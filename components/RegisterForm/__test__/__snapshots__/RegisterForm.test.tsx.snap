@@ -151,7 +151,7 @@ exports[`RegisterForm should match snapshot when loading 1`] = `
   <View
     style={
       {
-        "backgroundColor": "#fff",
+        "backgroundColor": "#FFFFFF",
         "borderTopLeftRadius": 30,
         "borderTopRightRadius": 30,
         "flex": 1,
@@ -249,10 +249,9 @@ exports[`RegisterForm should match snapshot when loading 1`] = `
                   "color": "#979797",
                   "fontFamily": "Poppins-SemiBold",
                   "fontSize": 12,
+                  "paddingBottom": 8,
                 },
-                {
-                  "marginBottom": 8,
-                },
+                undefined,
               ],
             ]
           }
@@ -337,10 +336,9 @@ exports[`RegisterForm should match snapshot when loading 1`] = `
                   "color": "#979797",
                   "fontFamily": "Poppins-SemiBold",
                   "fontSize": 12,
+                  "paddingBottom": 8,
                 },
-                {
-                  "marginBottom": 8,
-                },
+                undefined,
               ],
             ]
           }
@@ -423,10 +421,9 @@ exports[`RegisterForm should match snapshot when loading 1`] = `
                   "color": "#979797",
                   "fontFamily": "Poppins-SemiBold",
                   "fontSize": 12,
+                  "paddingBottom": 8,
                 },
-                {
-                  "marginBottom": 8,
-                },
+                undefined,
               ],
             ]
           }
@@ -511,10 +508,9 @@ exports[`RegisterForm should match snapshot when loading 1`] = `
                   "color": "#979797",
                   "fontFamily": "Poppins-SemiBold",
                   "fontSize": 12,
+                  "paddingBottom": 8,
                 },
-                {
-                  "marginBottom": 8,
-                },
+                undefined,
               ],
             ]
           }
@@ -1028,7 +1024,7 @@ exports[`RegisterForm should match snapshot with default props 1`] = `
   <View
     style={
       {
-        "backgroundColor": "#fff",
+        "backgroundColor": "#FFFFFF",
         "borderTopLeftRadius": 30,
         "borderTopRightRadius": 30,
         "flex": 1,
@@ -1126,10 +1122,9 @@ exports[`RegisterForm should match snapshot with default props 1`] = `
                   "color": "#979797",
                   "fontFamily": "Poppins-SemiBold",
                   "fontSize": 12,
+                  "paddingBottom": 8,
                 },
-                {
-                  "marginBottom": 8,
-                },
+                undefined,
               ],
             ]
           }
@@ -1214,10 +1209,9 @@ exports[`RegisterForm should match snapshot with default props 1`] = `
                   "color": "#979797",
                   "fontFamily": "Poppins-SemiBold",
                   "fontSize": 12,
+                  "paddingBottom": 8,
                 },
-                {
-                  "marginBottom": 8,
-                },
+                undefined,
               ],
             ]
           }
@@ -1300,10 +1294,9 @@ exports[`RegisterForm should match snapshot with default props 1`] = `
                   "color": "#979797",
                   "fontFamily": "Poppins-SemiBold",
                   "fontSize": 12,
+                  "paddingBottom": 8,
                 },
-                {
-                  "marginBottom": 8,
-                },
+                undefined,
               ],
             ]
           }
@@ -1388,10 +1381,9 @@ exports[`RegisterForm should match snapshot with default props 1`] = `
                   "color": "#979797",
                   "fontFamily": "Poppins-SemiBold",
                   "fontSize": 12,
+                  "paddingBottom": 8,
                 },
-                {
-                  "marginBottom": 8,
-                },
+                undefined,
               ],
             ]
           }

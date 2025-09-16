@@ -91,7 +91,7 @@ const SignInScreen = () => {
 
   return (
     <LayoutScreen accessibilityLabel="Login screen">
-      <ScreenCaptureHandler style={{ flex: 1 }}>
+      <ScreenCaptureHandler>
         <LoginForm
           onSubmit={handleSubmit}
           isLoading={isPending}

@@ -14,9 +14,6 @@ import { ERROR_MESSAGES, ROUTES } from '@/constants';
 // Themes
 import { colors, fontFamilies } from '@/themes';
 
-// Utils
-import { isIOS } from '@/utils';
-
 // Components
 import {
   Avatar,
@@ -41,8 +38,8 @@ const AccountAndCard = () => {
   const { user, userId } = useAuthStore();
   const { data: cards = [] } = useGetCardsByUserId(userId);
 
-  const { cardNumber = '', balance = 0 } = cards[0];
-  const { name = '', avatar = '' } = user;
+  const { cardNumber = '', balance = 0 } = cards[0] || {};
+  const { name = '', avatar = '' } = user || {};
 
   const [activeTab, setActiveTab] = useState<(typeof TABS)[keyof typeof TABS]>(
     TABS.ACCOUNT,
@@ -158,7 +155,7 @@ const styles = StyleSheet.create({
   },
 
   subHeader: {
-    paddingTop: isIOS() ? 10 : 60,
+    paddingTop: 60,
   },
 
   tabRow: {

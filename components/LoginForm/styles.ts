@@ -23,7 +23,7 @@ export const styles = StyleSheet.create({
   },
   card: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: colors.light,
     borderTopLeftRadius: 30,
     borderTopRightRadius: 30,
     marginTop: -30,

@@ -40,12 +40,9 @@ exports[`TransferForm matches snapshot when loading 1`] = `
               "color": "#979797",
               "fontFamily": "Poppins-SemiBold",
               "fontSize": 12,
+              "paddingBottom": 8,
             },
-            {
-              "color": "#979797",
-              "fontWeight": "bold",
-              "marginBottom": 8,
-            },
+            undefined,
           ],
         ]
       }
@@ -129,12 +126,9 @@ exports[`TransferForm matches snapshot when loading 1`] = `
               "color": "#979797",
               "fontFamily": "Poppins-SemiBold",
               "fontSize": 12,
+              "paddingBottom": 8,
             },
-            {
-              "color": "#979797",
-              "fontWeight": "bold",
-              "marginBottom": 8,
-            },
+            undefined,
           ],
         ]
       }
@@ -218,12 +212,9 @@ exports[`TransferForm matches snapshot when loading 1`] = `
               "color": "#979797",
               "fontFamily": "Poppins-SemiBold",
               "fontSize": 12,
+              "paddingBottom": 8,
             },
-            {
-              "color": "#979797",
-              "fontWeight": "bold",
-              "marginBottom": 8,
-            },
+            undefined,
           ],
         ]
       }
@@ -387,12 +378,9 @@ exports[`TransferForm matches snapshot with default props 1`] = `
               "color": "#979797",
               "fontFamily": "Poppins-SemiBold",
               "fontSize": 12,
+              "paddingBottom": 8,
             },
-            {
-              "color": "#979797",
-              "fontWeight": "bold",
-              "marginBottom": 8,
-            },
+            undefined,
           ],
         ]
       }
@@ -476,12 +464,9 @@ exports[`TransferForm matches snapshot with default props 1`] = `
               "color": "#979797",
               "fontFamily": "Poppins-SemiBold",
               "fontSize": 12,
+              "paddingBottom": 8,
             },
-            {
-              "color": "#979797",
-              "fontWeight": "bold",
-              "marginBottom": 8,
-            },
+            undefined,
           ],
         ]
       }
@@ -565,12 +550,9 @@ exports[`TransferForm matches snapshot with default props 1`] = `
               "color": "#979797",
               "fontFamily": "Poppins-SemiBold",
               "fontSize": 12,
+              "paddingBottom": 8,
             },
-            {
-              "color": "#979797",
-              "fontWeight": "bold",
-              "marginBottom": 8,
-            },
+            undefined,
           ],
         ]
       }

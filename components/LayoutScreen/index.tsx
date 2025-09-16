@@ -45,32 +45,30 @@ const LayoutScreen = ({
   const kvOffset = getKeyboardVerticalOffset(0, keyboardVerticalOffset ?? 20);
 
   return isIOS() ? (
-    <SafeAreaView style={[styles.safeArea, safeAreaStyle]}>
-      <KeyboardAvoidingView
-        style={[styles.container, keyboardAvoidingStyle]}
-        behavior={behavior}
-        keyboardVerticalOffset={kvOffset}
-        accessible
-        accessibilityLabel={accessibilityLabel}>
-        {scrollable ? (
-          <ScrollView
-            contentContainerStyle={[styles.flexGrow, contentContainerStyle]}
-            keyboardShouldPersistTaps="handled"
-            showsVerticalScrollIndicator={false}
-            style={[styles.scroll, scrollViewStyle]}
-            accessible
-            accessibilityLabel={
-              accessibilityLabel
-                ? `${accessibilityLabel} container`
-                : 'content container'
-            }>
-            {children}
-          </ScrollView>
-        ) : (
-          children
-        )}
-      </KeyboardAvoidingView>
-    </SafeAreaView>
+    <KeyboardAvoidingView
+      style={[styles.container, keyboardAvoidingStyle]}
+      behavior={behavior}
+      keyboardVerticalOffset={kvOffset}
+      accessible
+      accessibilityLabel={accessibilityLabel}>
+      {scrollable ? (
+        <ScrollView
+          contentContainerStyle={[styles.flexGrow, contentContainerStyle]}
+          keyboardShouldPersistTaps="handled"
+          showsVerticalScrollIndicator={false}
+          style={[styles.scroll, scrollViewStyle]}
+          accessible
+          accessibilityLabel={
+            accessibilityLabel
+              ? `${accessibilityLabel} container`
+              : 'content container'
+          }>
+          {children}
+        </ScrollView>
+      ) : (
+        children
+      )}
+    </KeyboardAvoidingView>
   ) : (
     <TouchableWithoutFeedback
       onPress={() => {
