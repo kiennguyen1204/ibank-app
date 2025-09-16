@@ -17,7 +17,13 @@ import { ShowIcon } from '@/components/icons/ShowIcon';
 import TextCustom from '@/components/Text';
 
 // Constants
-import { ERROR_MESSAGES, MAX_PHONE_NUMBER, REGEX, ROUTES } from '@/constants';
+import {
+  ERROR_MESSAGES,
+  MAX_PHONE_NUMBER,
+  REGEX,
+  ROUTES,
+  IMAGES,
+} from '@/constants';
 
 // Styles
 import { styles } from './styles';
@@ -178,10 +184,7 @@ const RegisterForm = ({ onSubmit, isLoading }: RegisterFormProps) => {
         </View>
 
         <View style={styles.lockContainer}>
-          <Image
-            source={{ uri: 'illustration_mobile' }}
-            style={styles.lockIcon}
-          />
+          <Image source={IMAGES.ILLUSTRATION_MOBILE} style={styles.lockIcon} />
         </View>
 
         <View style={styles.inputContainer}>

@@ -18,7 +18,13 @@ import { ShowIcon } from '@/components/icons/ShowIcon';
 import TextCustom from '../Text';
 
 // Constants
-import { ERROR_MESSAGES, REGEX, ROUTES, SUCCESS_MESSAGES } from '@/constants';
+import {
+  ERROR_MESSAGES,
+  REGEX,
+  ROUTES,
+  SUCCESS_MESSAGES,
+  IMAGES,
+} from '@/constants';
 
 // Hooks
 import { useBiometric } from '@/hooks';
@@ -151,7 +157,7 @@ const LoginForm = ({
           </TextCustom>
         </View>
         <View style={styles.lockContainer}>
-          <Image source={{ uri: 'illustration' }} style={styles.lockIcon} />
+          <Image source={IMAGES.ILLUSTRATION} style={styles.lockIcon} />
         </View>
         <View style={styles.inputContainer}>
           <Controller

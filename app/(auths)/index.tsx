@@ -15,8 +15,7 @@ import { useBootstrapsStore } from '@/stores';
 // Themes
 import { colors } from '@/themes';
 
-// Constants
-import { NOTIFICATION_ACTION_KEYS, ROUTES } from '@/constants';
+import { IMAGES, NOTIFICATION_ACTION_KEYS, ROUTES } from '@/constants';
 
 // Components
 import { Button, TextCustom } from '@/components';
@@ -56,7 +55,7 @@ const GetStartedScreen = () => {
       <View style={styles.content}>
         <View style={styles.iconContainer}>
           <Image
-            source={{ uri: 'logo' }}
+            source={IMAGES.LOGO}
             style={styles.logo}
             resizeMode="contain"
           />

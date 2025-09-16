@@ -8,6 +8,9 @@ import { useAppState } from '@/hooks';
 // Themes
 import { colors } from '@/themes';
 
+// Constants
+import { IMAGES } from '@/constants';
+
 const AppOverlay = () => {
   const { isActive } = useAppState();
   const opacity = useRef(new Animated.Value(isActive ? 0 : 1)).current;
@@ -57,7 +60,7 @@ const AppOverlay = () => {
     <Animated.View pointerEvents="none" style={[styles.cover, { opacity }]}>
       <View>
         <Image
-          source={{ uri: 'logo' }}
+          source={IMAGES.LOGO}
           style={styles.logo}
           resizeMode="contain"
           accessible
