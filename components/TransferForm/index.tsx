@@ -154,8 +154,6 @@ const TransferForm = ({
               value={value}
               keyboardType="numeric"
               error={error?.message}
-              inputStyle={styles.input}
-              labelStyle={styles.label}
             />
           )}
         />
@@ -169,8 +167,6 @@ const TransferForm = ({
             isDisable
             value={cardNameExist}
             label="Name"
-            inputStyle={styles.input}
-            labelStyle={styles.label}
           />
         </View>
       )}
@@ -197,8 +193,6 @@ const TransferForm = ({
               value={value ? `$${value}` : ''}
               keyboardType="numeric"
               error={error?.message}
-              inputStyle={styles.input}
-              labelStyle={styles.label}
             />
           )}
         />
@@ -224,8 +218,6 @@ const TransferForm = ({
               aria-label="Content"
               value={value}
               error={error?.message}
-              inputStyle={styles.input}
-              labelStyle={styles.label}
             />
           )}
         />

@@ -7,6 +7,7 @@ export const styles = StyleSheet.create({
     fontSize: fontSizes.xs,
     color: colors.text.label,
     fontFamily: fontFamilies.semiBold,
+    paddingBottom: 8,
   },
 
   input: {

@@ -2,6 +2,9 @@ import { StyleSheet } from 'react-native';
 
 import { colors, fontFamilies } from '@/themes';
 
+// Utils
+import { isIOS } from '@/utils';
+
 export const styles = StyleSheet.create({
   container: {
     flex: 1,
@@ -13,7 +16,7 @@ export const styles = StyleSheet.create({
   },
   subHeader: {
     color: colors.light,
-    paddingTop: 60,
+    paddingTop: isIOS() ? 10 : 60,
     fontFamily: fontFamilies.semiBold,
     paddingHorizontal: 24,
   },

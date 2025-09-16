@@ -34,7 +34,7 @@ const TransferScreen = () => {
 
   const isFocused = useScreenFocus();
 
-  const { cardNumber: account = '', balance = 0 } = card[0];
+  const { cardNumber: account = '', balance = 0 } = card[0] || {};
 
   const formattedCardNumber = formatCardNumber(account);
 

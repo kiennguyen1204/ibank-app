@@ -35,9 +35,9 @@ interface ListItem {
 const HomeScreen = () => {
   const { user, userId } = useAuthStore();
 
-  const { data: cardsData, isLoading } = useGetCardsByUserId(userId);
+  const { data: cardsData = [], isLoading } = useGetCardsByUserId(userId);
 
-  const card = cardsData?.[0];
+  const card = cardsData?.[0] || {};
 
   const cardListData = useMemo(
     () =>
