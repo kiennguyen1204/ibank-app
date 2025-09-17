@@ -76,6 +76,9 @@ export const useCreateTransaction = () => {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: [ENDPOINTS.CARDS, userId] });
+      queryClient.invalidateQueries({
+        queryKey: [ENDPOINTS.TRANSACTIONS],
+      });
     },
   });
 };
