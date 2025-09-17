@@ -100,7 +100,7 @@ exports[`LoginForm should match snapshot when loading 1`] = `
       <Image
         source={
           {
-            "uri": "illustration",
+            "testUri": "../../../assets/images/Illustration.png",
           }
         }
         style={
@@ -586,7 +586,7 @@ exports[`LoginForm should match snapshot with default props 1`] = `
       <Image
         source={
           {
-            "uri": "illustration",
+            "testUri": "../../../assets/images/Illustration.png",
           }
         }
         style={

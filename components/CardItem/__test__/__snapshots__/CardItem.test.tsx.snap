@@ -64,7 +64,11 @@ exports[`CardItem renders title and icon 1`] = `
   >
     <Image
       contentFit="contain"
-      source="wallet"
+      source={
+        {
+          "testUri": "../../../assets/images/wallet.png",
+        }
+      }
       style={
         {
           "height": 25,

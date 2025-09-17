@@ -170,7 +170,11 @@ exports[`CardList renders correctly with image and store name 1`] = `
             >
               <Image
                 contentFit="contain"
-                source="wallet"
+                source={
+                  {
+                    "testUri": "../../../assets/images/wallet.png",
+                  }
+                }
                 style={
                   {
                     "height": 25,
@@ -274,7 +278,11 @@ exports[`CardList renders correctly with image and store name 1`] = `
             >
               <Image
                 contentFit="contain"
-                source="transfer"
+                source={
+                  {
+                    "testUri": "../../../assets/images/transfer.png",
+                  }
+                }
                 style={
                   {
                     "height": 25,
@@ -378,7 +386,11 @@ exports[`CardList renders correctly with image and store name 1`] = `
             >
               <Image
                 contentFit="contain"
-                source="transaction"
+                source={
+                  {
+                    "testUri": "../../../assets/images/transaction.png",
+                  }
+                }
                 style={
                   {
                     "height": 25,
@@ -504,7 +516,11 @@ exports[`CardList renders correctly with image and store name 1`] = `
             >
               <Image
                 contentFit="contain"
-                source="credit"
+                source={
+                  {
+                    "testUri": "../../../assets/images/credit.png",
+                  }
+                }
                 style={
                   {
                     "height": 25,
@@ -608,7 +624,11 @@ exports[`CardList renders correctly with image and store name 1`] = `
             >
               <Image
                 contentFit="contain"
-                source="withdraw"
+                source={
+                  {
+                    "testUri": "../../../assets/images/withdraw.png",
+                  }
+                }
                 style={
                   {
                     "height": 25,
@@ -712,7 +732,11 @@ exports[`CardList renders correctly with image and store name 1`] = `
             >
               <Image
                 contentFit="contain"
-                source="save"
+                source={
+                  {
+                    "testUri": "../../../assets/images/save.png",
+                  }
+                }
                 style={
                   {
                     "height": 25,
@@ -838,7 +862,11 @@ exports[`CardList renders correctly with image and store name 1`] = `
             >
               <Image
                 contentFit="contain"
-                source="mobile"
+                source={
+                  {
+                    "testUri": "../../../assets/images/mobile.png",
+                  }
+                }
                 style={
                   {
                     "height": 25,
@@ -942,7 +970,11 @@ exports[`CardList renders correctly with image and store name 1`] = `
             >
               <Image
                 contentFit="contain"
-                source="beneficiary"
+                source={
+                  {
+                    "testUri": "../../../assets/images/beneficiary.png",
+                  }
+                }
                 style={
                   {
                     "height": 25,
@@ -1046,7 +1078,11 @@ exports[`CardList renders correctly with image and store name 1`] = `
             >
               <Image
                 contentFit="contain"
-                source="bill"
+                source={
+                  {
+                    "testUri": "../../../assets/images/bill.png",
+                  }
+                }
                 style={
                   {
                     "height": 25,

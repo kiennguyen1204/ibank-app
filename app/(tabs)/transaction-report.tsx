@@ -1,4 +1,4 @@
-import { View, StyleSheet, ActivityIndicator } from 'react-native';
+import { View, StyleSheet } from 'react-native';
 import { router } from 'expo-router';
 
 // Hooks
@@ -23,6 +23,7 @@ import {
   GroupedTransactionList,
   LayoutScreen,
   VirtualCard,
+  Skeleton,
 } from '@/components';
 
 const TransactionReportScreen: React.FC = () => {
@@ -66,10 +67,13 @@ const TransactionReportScreen: React.FC = () => {
 
       <View style={styles.panel}>
         {isLoading ? (
-          <View style={styles.loadingContainer}>
-            <TextCustom color={colors.text.label} fontFamily="medium">
-              <ActivityIndicator size="small" color={colors.primary} />
-            </TextCustom>
+          <View style={styles.skeletonWrapper}>
+            {[...Array(4)].map((_, index) => (
+              <View key={index} style={styles.rowSkeleton}>
+                <Skeleton style={styles.largeSkeleton} />
+                <Skeleton style={styles.smallSkeleton} />
+              </View>
+            ))}
           </View>
         ) : (
           <>
@@ -133,6 +137,25 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     paddingTop: 40,
+  },
+
+  skeletonWrapper: {
+    gap: 20,
+  },
+
+  rowSkeleton: {
+    justifyContent: 'space-between',
+    flexDirection: 'row',
+  },
+
+  largeSkeleton: {
+    width: 170,
+    height: 40,
+  },
+
+  smallSkeleton: {
+    width: 40,
+    height: 40,
   },
 });
 
