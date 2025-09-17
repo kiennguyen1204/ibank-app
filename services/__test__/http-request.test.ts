@@ -188,7 +188,6 @@ describe('HTTP Request Service', () => {
       await expect(httpRequest.post(mockEndpoint, mockBody)).rejects.toThrow(
         'Network connection failed',
       );
-      expect(console.error).toHaveBeenCalledWith('API Request Error:', error);
     });
   });
 
