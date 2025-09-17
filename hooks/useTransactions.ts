@@ -22,7 +22,7 @@ export const useGetTransactions = () => {
 
 export const useGetTransactionsByCardId = (cardId: number) => {
   return useQuery({
-    queryKey: [ENDPOINTS.TRANSACTIONS, cardId],
+    queryKey: [ENDPOINTS.TRANSACTIONS],
     queryFn: async (): Promise<ITransaction[]> => {
       return await get(`${ENDPOINTS.TRANSACTIONS}?cardId=${cardId}`);
     },
