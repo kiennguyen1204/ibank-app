@@ -16,6 +16,38 @@ describe('Error Utilities', () => {
       expect(result).toBe('Custom error message');
     });
 
+    it('should extract API error message from SSL wrapper', () => {
+      const error = new Error(
+        'SSL Request Error: HTTP Error: 401 Unauthorized',
+      );
+      const result = getErrorMessageFromApi(error);
+      expect(result).toBe('Unauthorized');
+    });
+
+    it('should extract inner message from SSL wrapper if not SSL-related', () => {
+      const error = new Error(
+        'SSL Request Error: Invalid credentials provided',
+      );
+      const result = getErrorMessageFromApi(error);
+      expect(result).toBe('Invalid credentials provided');
+    });
+
+    it('should prioritize response data over SSL wrapper', () => {
+      const mockResponse = {
+        status: 401,
+        statusText: 'Unauthorized',
+        data: { message: 'Invalid email or password' },
+      } as any;
+
+      const error = new Error(
+        'SSL Request Error: HTTP Error: 401 Unauthorized',
+      );
+      (error as any).response = mockResponse;
+
+      const result = getErrorMessageFromApi(error);
+      expect(result).toBe('Invalid email or password');
+    });
+
     it('should return HTTP error message from response object', () => {
       const mockResponse = {
         status: 404,
@@ -68,7 +100,7 @@ describe('Error Utilities', () => {
 
       const error = { response: mockResponse };
       const result = getErrorMessageFromApi(error);
-      expect(result).toBe('HTTP 400: ');
+      expect(result).toBe('HTTP 400: Unknown Error');
     });
 
     it('should handle response object with only response property', () => {

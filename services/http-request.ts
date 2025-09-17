@@ -33,9 +33,6 @@ const fetchApi = async <T>(
 
     return data;
   } catch (error) {
-    // Log the original error for debugging
-    console.error('API Request Error:', error);
-
     const errorMessage: string = getErrorMessageFromApi(error);
     throw new Error(errorMessage);
   }

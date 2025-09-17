@@ -44,10 +44,9 @@ class SSLPinningService {
         ...options,
       });
 
+      // For HTTP errors, try to extract API error message from response body
       if (!response.ok) {
-        throw new Error(
-          `HTTP Error: ${response.status} ${response.statusText}`,
-        );
+        return this.handleErrorResponse(response);
       }
 
       const data = await response.json();
@@ -57,10 +56,101 @@ class SSLPinningService {
         status: response.status,
       };
     } catch (error) {
+      // Only wrap SSL-related errors, preserve API errors as-is
       if (error instanceof Error) {
-        throw new Error(`SSL Request Error: ${error.message}`);
+        const errorMessage = error.message.toLowerCase();
+        if (
+          errorMessage.includes('ssl') ||
+          errorMessage.includes('certificate') ||
+          errorMessage.includes('pinning') ||
+          errorMessage.includes('network request failed')
+        ) {
+          throw new Error(`SSL Request Error: ${error.message}`);
+        }
       }
+      // Re-throw original error to preserve API error messages
       throw error;
+    }
+  }
+
+  /**
+   * Create API error with response structure
+   */
+  private createApiError(
+    message: string,
+    response: Response,
+    data?: any,
+  ): Error {
+    const apiError = new Error(message);
+    (apiError as any).response = {
+      status: response.status,
+      statusText: response.statusText,
+      data: data || { message },
+    };
+    return apiError;
+  }
+
+  /**
+   * Clean quoted text
+   */
+  private cleanQuotedText(text: string): string {
+    const trimmed = text.trim();
+    if (
+      (trimmed.startsWith('"') && trimmed.endsWith('"')) ||
+      (trimmed.startsWith("'") && trimmed.endsWith("'"))
+    ) {
+      return trimmed.slice(1, -1);
+    }
+    return trimmed;
+  }
+
+  /**
+   * Handle error response by extracting API error message
+   */
+  private async handleErrorResponse(response: Response): Promise<never> {
+    console.log(
+      `🔍 Handling error response - Status: ${response.status}, StatusText: "${response.statusText}"`,
+    );
+
+    try {
+      const errorText = await response.text();
+
+      if (!errorText?.trim()) {
+        const statusText = response.statusText || 'Bad Request';
+        throw new Error(`HTTP Error: ${response.status} ${statusText}`);
+      }
+
+      // Try JSON parsing first
+      try {
+        const errorData = JSON.parse(errorText);
+
+        if (errorData?.message) {
+          throw this.createApiError(errorData.message, response, errorData);
+        }
+
+        if (errorData?.error) {
+          throw this.createApiError(errorData.error, response, errorData);
+        }
+
+        const fallbackMessage = JSON.stringify(errorData);
+        throw this.createApiError(fallbackMessage, response, errorData);
+      } catch (jsonError) {
+        const cleanedText = this.cleanQuotedText(errorText);
+        throw this.createApiError(cleanedText, response);
+      }
+    } catch (error) {
+      // If it's one of our custom API errors, re-throw it
+      if (error instanceof Error && (error as any).response) {
+        throw error;
+      }
+
+      // If it's our HTTP Error, re-throw it
+      if (error instanceof Error && error.message.includes('HTTP Error:')) {
+        throw error;
+      }
+
+      const statusText = response.statusText || 'Bad Request';
+      throw new Error(`HTTP Error: ${response.status} ${statusText}`);
     }
   }
 
