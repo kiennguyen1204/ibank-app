@@ -1,15 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
-import { Animated, View, StyleSheet, Image } from 'react-native';
+import { Animated, View, Image } from 'react-native';
 import * as ScreenCapture from 'expo-screen-capture';
 
 // Hooks
 import { useAppState } from '@/hooks';
 
-// Themes
-import { colors } from '@/themes';
-
 // Constants
 import { IMAGES } from '@/constants';
+import { styles } from './styles';
 
 const AppOverlay = () => {
   const { isActive } = useAppState();
@@ -73,23 +71,3 @@ const AppOverlay = () => {
 };
 
 export default AppOverlay;
-
-export const styles = StyleSheet.create({
-  cover: {
-    position: 'absolute',
-    top: 0,
-    right: 0,
-    bottom: 0,
-    left: 0,
-    backgroundColor: colors.light,
-    alignItems: 'center',
-    justifyContent: 'center',
-    zIndex: 9999,
-    elevation: 9999,
-  },
-
-  logo: {
-    width: 130,
-    height: 130,
-  },
-});
