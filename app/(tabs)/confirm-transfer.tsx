@@ -1,4 +1,4 @@
-import { View, StyleSheet } from 'react-native';
+import { StyleSheet, ScrollView } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 
 // Themes
@@ -30,7 +30,7 @@ import {
 } from '@/utils';
 
 // Components
-import { LayoutScreen, SubHeader } from '@/components';
+import { LayoutScreen, SubHeader, ScreenCaptureHandler } from '@/components';
 import ConfirmForm from '@/components/ConfirmForm';
 
 type CardInfo = {
@@ -109,25 +109,28 @@ const ConfirmScreen = () => {
   const handleBack = () => router.back();
 
   return (
-    <LayoutScreen
-      accessibilityLabel="Confirm Screen"
-      safeAreaStyle={styles.container}>
-      <View style={styles.headerSection}>
-        <SubHeader title="Transfer" onBackPress={handleBack} />
-      </View>
-
-      <ConfirmForm
-        onConfirm={handleConfirm}
-        onSentOTP={handleSentOTP}
-        from={from}
-        isLoading={isLoading || isPendingCard || isPendingCreateTransaction}
-        error={error}
-        cardNumber={cardNumber}
-        amount={amount.toString()}
-        content={content}
-        name={name}
-        transactionFee={TRANSACTION_FEE}
+    <LayoutScreen accessibilityLabel="Confirm Screen" scrollable={false}>
+      <SubHeader
+        title="Transfer"
+        onBackPress={handleBack}
+        style={styles.subHeader}
       />
+      <ScreenCaptureHandler style={{ flex: 1 }}>
+        <ScrollView contentContainerStyle={styles.container}>
+          <ConfirmForm
+            onConfirm={handleConfirm}
+            onSentOTP={handleSentOTP}
+            from={from}
+            isLoading={isLoading || isPendingCard || isPendingCreateTransaction}
+            error={error}
+            cardNumber={cardNumber}
+            amount={amount.toString()}
+            content={content}
+            name={name}
+            transactionFee={TRANSACTION_FEE}
+          />
+        </ScrollView>
+      </ScreenCaptureHandler>
     </LayoutScreen>
   );
 };
@@ -160,6 +163,11 @@ const styles = StyleSheet.create({
 
   cardText: {
     marginTop: 10,
+  },
+
+  subHeader: {
+    paddingTop: 60,
+    paddingHorizontal: 24,
   },
 });
 

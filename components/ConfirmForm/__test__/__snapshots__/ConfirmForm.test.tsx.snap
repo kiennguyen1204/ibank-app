@@ -576,8 +576,10 @@ exports[`ConfirmForm matches snapshot when loading 1`] = `
               keyboardType="number-pad"
               maxLength={6}
               onChangeText={[Function]}
+              onSubmitEditing={[Function]}
               placeholder=""
               placeholderTextColor="#CACACA"
+              returnKeyType="done"
               style={
                 [
                   {
@@ -1335,8 +1337,10 @@ exports[`ConfirmForm matches snapshot with default props 1`] = `
               keyboardType="number-pad"
               maxLength={6}
               onChangeText={[Function]}
+              onSubmitEditing={[Function]}
               placeholder=""
               placeholderTextColor="#CACACA"
+              returnKeyType="done"
               style={
                 [
                   {

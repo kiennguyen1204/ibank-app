@@ -1,6 +1,6 @@
 import { Link } from 'expo-router';
 import { useRef, useState, useEffect } from 'react';
-import { View, Image } from 'react-native';
+import { View, Image, ScrollView, TextInput } from 'react-native';
 import { useForm, Controller } from 'react-hook-form';
 import Toast from 'react-native-toast-message';
 
@@ -120,7 +120,8 @@ const LoginForm = ({
 
   const isDisableSubmit = !enableButton;
 
-  const emailInputRef = useRef(null);
+  const emailInputRef = useRef<TextInput>(null);
+  const passwordInputRef = useRef<TextInput>(null);
 
   const handleBiometricSuccess = () => {
     if (onBiometricSuccess) {
@@ -142,121 +143,122 @@ const LoginForm = ({
   };
 
   return (
-    <View style={styles.container}>
-      <View style={styles.headerSection}>
-        <TextCustom style={styles.subHeader}>Sign in</TextCustom>
+    <ScrollView contentContainerStyle={styles.container}>
+      <View style={styles.headerContainer}>
+        <TextCustom fontFamily="semiBold" size="lg" style={styles.welcome}>
+          Welcome Back
+        </TextCustom>
+        <TextCustom fontFamily="medium" size="sm">
+          Hello there, sign in to continue
+        </TextCustom>
       </View>
 
-      <View style={styles.card}>
-        <View style={styles.headerContainer}>
-          <TextCustom fontFamily="semiBold" size="lg" style={styles.welcome}>
-            Welcome Back
-          </TextCustom>
-          <TextCustom fontFamily="medium" size="sm">
-            Hello there, sign in to continue
-          </TextCustom>
-        </View>
-        <View style={styles.lockContainer}>
-          <Image source={IMAGES.ILLUSTRATION} style={styles.lockIcon} />
-        </View>
-        <View style={styles.inputContainer}>
-          <Controller
-            name="email"
-            control={control}
-            rules={SIGN_IN_VALIDATION_RULES.email}
-            render={({
-              field: { onChange, value, ...rest },
-              fieldState: { error },
-            }) => (
-              <Input
-                {...rest}
-                onChangeText={(value: string) => {
-                  handleOnChange('email');
-                  onChange(value);
-                }}
-                placeholder="Email"
-                aria-label="Email"
-                value={value}
-                ref={emailInputRef}
-                autoCapitalize="none"
-                error={error?.message}
-                editable
-                focusable
-              />
-            )}
-          />
+      <View style={styles.lockContainer}>
+        <Image source={IMAGES.ILLUSTRATION} style={styles.lockIcon} />
+      </View>
 
-          {/* Password Input */}
-          <View style={styles.passwordContainer}>
-            <Controller
-              name="password"
-              control={control}
-              rules={SIGN_IN_VALIDATION_RULES.password}
-              render={({
-                field: { onChange, onBlur, value, ...rest },
-                fieldState: { error },
-              }) => (
-                <View>
-                  <Input
-                    {...rest}
-                    placeholder="Password"
-                    aria-label="Password"
-                    secureTextEntry={!passwordVisible}
-                    onBlur={onBlur}
-                    onChangeText={onChange}
-                    value={value}
-                    autoCapitalize="none"
-                    error={error?.message}
-                    rightIcon={
-                      passwordVisible ? (
-                        <HideIcon color={colors.icon} />
-                      ) : (
-                        <ShowIcon color={colors.icon} />
-                      )
-                    }
-                    onPressIcon={handleTogglePassword}
-                  />
-                </View>
-              )}
-            />
-          </View>
-        </View>
-        <Link href={ROUTES.FORGOT_PASSWORD} style={styles.forgotText}>
-          Forgot your password ?
-        </Link>
-        <Button
-          style={styles.signInBtn}
-          onPress={handleSubmit(onSubmit)}
-          title="Sign in"
-          isLoading={isLoading}
-          disabled={isDisableSubmit}
-          textStyle={styles.signInText}
-        />
-        <View style={styles.fingerprintContainer}>
-          {capabilities.isAvailable && isBiometricEnabled ? (
-            <Biometric
-              autoDetectMode={true}
-              onAuthSuccess={handleBiometricSuccess}
-              onAuthError={handleBiometricError}
-              size={64}
-            />
-          ) : (
-            <BiometricSetupPrompt
-              hasHardware={capabilities.hasHardware}
-              isEnrolled={capabilities.isEnrolled}
+      <View style={styles.inputContainer}>
+        <Controller
+          name="email"
+          control={control}
+          rules={SIGN_IN_VALIDATION_RULES.email}
+          render={({
+            field: { onChange, value, ...rest },
+            fieldState: { error },
+          }) => (
+            <Input
+              {...rest}
+              onChangeText={(value: string) => {
+                handleOnChange('email');
+                onChange(value);
+              }}
+              placeholder="Email"
+              aria-label="Email"
+              value={value}
+              ref={emailInputRef}
+              autoCapitalize="none"
+              error={error?.message}
+              editable
+              focusable
+              returnKeyType="next"
+              onSubmitEditing={() => passwordInputRef.current?.focus()}
             />
           )}
-        </View>
-        <View style={styles.signupContainer}>
-          <TextCustom size="sm" fontFamily="medium">
-            Don't have an account?
-          </TextCustom>
-          <Link href={ROUTES.REGISTER} style={styles.signupLink}>
-            Sign Up
-          </Link>
+        />
+
+        {/* Password Input */}
+        <View style={styles.passwordContainer}>
+          <Controller
+            name="password"
+            control={control}
+            rules={SIGN_IN_VALIDATION_RULES.password}
+            render={({
+              field: { onChange, onBlur, value, ...rest },
+              fieldState: { error },
+            }) => (
+              <View>
+                <Input
+                  {...rest}
+                  placeholder="Password"
+                  aria-label="Password"
+                  secureTextEntry={!passwordVisible}
+                  onBlur={onBlur}
+                  onChangeText={onChange}
+                  value={value}
+                  autoCapitalize="none"
+                  error={error?.message}
+                  ref={passwordInputRef}
+                  returnKeyType="done"
+                  onSubmitEditing={handleSubmit(onSubmit)}
+                  rightIcon={
+                    passwordVisible ? (
+                      <HideIcon color={colors.icon} />
+                    ) : (
+                      <ShowIcon color={colors.icon} />
+                    )
+                  }
+                  onPressIcon={handleTogglePassword}
+                />
+              </View>
+            )}
+          />
         </View>
       </View>
-    </View>
+      <Link href={ROUTES.FORGOT_PASSWORD} style={styles.forgotText}>
+        Forgot your password ?
+      </Link>
+      <Button
+        style={styles.signInBtn}
+        onPress={handleSubmit(onSubmit)}
+        title="Sign in"
+        isLoading={isLoading}
+        disabled={isDisableSubmit}
+        textStyle={styles.signInText}
+      />
+      <View style={styles.fingerprintContainer}>
+        {capabilities.isAvailable && isBiometricEnabled ? (
+          <Biometric
+            autoDetectMode={true}
+            onAuthSuccess={handleBiometricSuccess}
+            onAuthError={handleBiometricError}
+            size={64}
+          />
+        ) : (
+          <BiometricSetupPrompt
+            hasHardware={capabilities.hasHardware}
+            isEnrolled={capabilities.isEnrolled}
+          />
+        )}
+      </View>
+      <View style={styles.signupContainer}>
+        <TextCustom size="sm" fontFamily="medium">
+          Don't have an account?
+        </TextCustom>
+        <Link href={ROUTES.REGISTER} style={styles.signupLink}>
+          Sign Up
+        </Link>
+      </View>
+    </ScrollView>
   );
 };
 

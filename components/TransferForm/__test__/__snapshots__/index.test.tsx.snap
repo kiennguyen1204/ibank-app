@@ -82,8 +82,10 @@ exports[`TransferForm matches snapshot when loading 1`] = `
           name="cardNumber"
           onBlur={[Function]}
           onChangeText={[Function]}
+          onSubmitEditing={[Function]}
           placeholder="Card number"
           placeholderTextColor="#CACACA"
+          returnKeyType="next"
           style={
             [
               {
@@ -168,8 +170,10 @@ exports[`TransferForm matches snapshot when loading 1`] = `
           name="amount"
           onBlur={[Function]}
           onChangeText={[Function]}
+          onSubmitEditing={[Function]}
           placeholder="$0.00"
           placeholderTextColor="#CACACA"
+          returnKeyType="next"
           style={
             [
               {
@@ -253,8 +257,10 @@ exports[`TransferForm matches snapshot when loading 1`] = `
           name="content"
           onBlur={[Function]}
           onChangeText={[Function]}
+          onSubmitEditing={[Function]}
           placeholder="Content"
           placeholderTextColor="#CACACA"
+          returnKeyType="done"
           style={
             [
               {
@@ -420,8 +426,10 @@ exports[`TransferForm matches snapshot with default props 1`] = `
           name="cardNumber"
           onBlur={[Function]}
           onChangeText={[Function]}
+          onSubmitEditing={[Function]}
           placeholder="Card number"
           placeholderTextColor="#CACACA"
+          returnKeyType="next"
           style={
             [
               {
@@ -506,8 +514,10 @@ exports[`TransferForm matches snapshot with default props 1`] = `
           name="amount"
           onBlur={[Function]}
           onChangeText={[Function]}
+          onSubmitEditing={[Function]}
           placeholder="$0.00"
           placeholderTextColor="#CACACA"
+          returnKeyType="next"
           style={
             [
               {
@@ -591,8 +601,10 @@ exports[`TransferForm matches snapshot with default props 1`] = `
           name="content"
           onBlur={[Function]}
           onChangeText={[Function]}
+          onSubmitEditing={[Function]}
           placeholder="Content"
           placeholderTextColor="#CACACA"
+          returnKeyType="done"
           style={
             [
               {

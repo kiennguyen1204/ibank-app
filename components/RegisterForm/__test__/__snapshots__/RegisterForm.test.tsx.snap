@@ -1,166 +1,21 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`RegisterForm should match snapshot when loading 1`] = `
-<View
-  style={
+<RCTScrollView
+  contentContainerStyle={
     {
       "backgroundColor": "#FFFFFF",
-      "flex": 1,
+      "borderTopLeftRadius": 30,
+      "borderTopRightRadius": 30,
+      "flexGrow": 1,
+      "marginTop": 24,
+      "paddingBottom": 20,
+      "paddingHorizontal": 24,
+      "paddingTop": 32,
     }
   }
 >
-  <View
-    style={
-      {
-        "backgroundColor": "#3629B7",
-        "paddingBottom": 45,
-      }
-    }
-  >
-    <View
-      style={
-        [
-          {
-            "alignItems": "center",
-            "flexDirection": "row",
-            "paddingTop": 25,
-            "textAlign": "center",
-          },
-          {
-            "paddingHorizontal": 24,
-            "paddingTop": 60,
-          },
-        ]
-      }
-    >
-      <View
-        accessibilityState={
-          {
-            "busy": undefined,
-            "checked": undefined,
-            "disabled": undefined,
-            "expanded": undefined,
-            "selected": undefined,
-          }
-        }
-        accessibilityValue={
-          {
-            "max": undefined,
-            "min": undefined,
-            "now": undefined,
-            "text": undefined,
-          }
-        }
-        accessible={true}
-        collapsable={false}
-        focusable={true}
-        onClick={[Function]}
-        onResponderGrant={[Function]}
-        onResponderMove={[Function]}
-        onResponderRelease={[Function]}
-        onResponderTerminate={[Function]}
-        onResponderTerminationRequest={[Function]}
-        onStartShouldSetResponder={[Function]}
-        style={
-          {
-            "opacity": 1,
-          }
-        }
-        testID="subheader-back-button"
-      >
-        <RNSVGSvgView
-          align="xMidYMid"
-          bbHeight={16}
-          bbWidth={16}
-          fill="none"
-          focusable={false}
-          height={16}
-          meetOrSlice={0}
-          minX={0}
-          minY={0}
-          style={
-            [
-              {
-                "backgroundColor": "transparent",
-                "borderWidth": 0,
-              },
-              {
-                "flex": 0,
-                "height": 16,
-                "width": 16,
-              },
-            ]
-          }
-          vbHeight={16}
-          vbWidth={16}
-          width={16}
-        >
-          <RNSVGGroup
-            fill={null}
-            propList={
-              [
-                "fill",
-              ]
-            }
-          >
-            <RNSVGPath
-              d="M3.34305 7.99725C3.34305 7.71059 3.44691 7.42397 3.65421 7.20542L10.1806 0.328115C10.5958 -0.109372 11.2689 -0.109372 11.6839 0.328115C12.0989 0.765425 12.0989 1.47459 11.6839 1.91212L5.90895 7.99725L11.6837 14.0824C12.0987 14.5199 12.0987 15.229 11.6837 15.6663C11.2687 16.104 10.5956 16.104 10.1804 15.6663L3.65401 8.78907C3.44668 8.57042 3.34305 8.2838 3.34305 7.99725Z"
-              fill={
-                {
-                  "payload": 4294967295,
-                  "type": 0,
-                }
-              }
-              propList={
-                [
-                  "fill",
-                ]
-              }
-            />
-          </RNSVGGroup>
-        </RNSVGSvgView>
-      </View>
-      <Text
-        style={
-          [
-            {
-              "color": "#343434",
-              "fontFamily": "Poppins-Regular",
-              "fontSize": 20,
-            },
-            [
-              {
-                "color": "#343434",
-                "flex": 1,
-                "fontFamily": "Poppins-SemiBold",
-                "fontSize": 24,
-                "fontWeight": "600",
-                "marginLeft": 16,
-              },
-              {
-                "color": "#FFFFFF",
-              },
-            ],
-          ]
-        }
-      >
-        Sign up
-      </Text>
-    </View>
-  </View>
-  <View
-    style={
-      {
-        "backgroundColor": "#FFFFFF",
-        "borderTopLeftRadius": 30,
-        "borderTopRightRadius": 30,
-        "flex": 1,
-        "marginTop": -30,
-        "paddingHorizontal": 24,
-        "paddingTop": 32,
-      }
-    }
-  >
+  <View>
     <View
       style={
         {
@@ -292,8 +147,10 @@ exports[`RegisterForm should match snapshot when loading 1`] = `
               name="email"
               onBlur={[Function]}
               onChangeText={[Function]}
+              onSubmitEditing={[Function]}
               placeholder="Email"
               placeholderTextColor="#CACACA"
+              returnKeyType="next"
               style={
                 [
                   {
@@ -377,8 +234,10 @@ exports[`RegisterForm should match snapshot when loading 1`] = `
               name="name"
               onBlur={[Function]}
               onChangeText={[Function]}
+              onSubmitEditing={[Function]}
               placeholder="Your name"
               placeholderTextColor="#CACACA"
+              returnKeyType="next"
               style={
                 [
                   {
@@ -464,8 +323,10 @@ exports[`RegisterForm should match snapshot when loading 1`] = `
               name="phone"
               onBlur={[Function]}
               onChangeText={[Function]}
+              onSubmitEditing={[Function]}
               placeholder="Phone number"
               placeholderTextColor="#CACACA"
+              returnKeyType="next"
               style={
                 [
                   {
@@ -550,8 +411,10 @@ exports[`RegisterForm should match snapshot when loading 1`] = `
               name="password"
               onBlur={[Function]}
               onChangeText={[Function]}
+              onSubmitEditing={[Function]}
               placeholder="Password"
               placeholderTextColor="#CACACA"
+              returnKeyType="done"
               secureTextEntry={true}
               style={
                 [
@@ -709,9 +572,10 @@ exports[`RegisterForm should match snapshot when loading 1`] = `
     <View
       style={
         {
+          "alignItems": "flex-start",
           "flexDirection": "row",
-          "flexWrap": "wrap",
           "marginVertical": 12,
+          "paddingRight": 24,
         }
       }
     >
@@ -757,7 +621,12 @@ exports[`RegisterForm should match snapshot when loading 1`] = `
             },
             {
               "borderRadius": 4,
-              "marginTop": 4,
+              "marginTop": 2,
+              "transform": [
+                {
+                  "scale": 0.9,
+                },
+              ],
             },
             false,
             {
@@ -772,6 +641,8 @@ exports[`RegisterForm should match snapshot when loading 1`] = `
       <View
         style={
           {
+            "flex": 1,
+            "flexShrink": 1,
             "marginLeft": 12,
           }
         }
@@ -870,170 +741,25 @@ exports[`RegisterForm should match snapshot when loading 1`] = `
       Sign In
     </View>
   </View>
-</View>
+</RCTScrollView>
 `;
 
 exports[`RegisterForm should match snapshot with default props 1`] = `
-<View
-  style={
+<RCTScrollView
+  contentContainerStyle={
     {
       "backgroundColor": "#FFFFFF",
-      "flex": 1,
+      "borderTopLeftRadius": 30,
+      "borderTopRightRadius": 30,
+      "flexGrow": 1,
+      "marginTop": 24,
+      "paddingBottom": 20,
+      "paddingHorizontal": 24,
+      "paddingTop": 32,
     }
   }
 >
-  <View
-    style={
-      {
-        "backgroundColor": "#3629B7",
-        "paddingBottom": 45,
-      }
-    }
-  >
-    <View
-      style={
-        [
-          {
-            "alignItems": "center",
-            "flexDirection": "row",
-            "paddingTop": 25,
-            "textAlign": "center",
-          },
-          {
-            "paddingHorizontal": 24,
-            "paddingTop": 60,
-          },
-        ]
-      }
-    >
-      <View
-        accessibilityState={
-          {
-            "busy": undefined,
-            "checked": undefined,
-            "disabled": undefined,
-            "expanded": undefined,
-            "selected": undefined,
-          }
-        }
-        accessibilityValue={
-          {
-            "max": undefined,
-            "min": undefined,
-            "now": undefined,
-            "text": undefined,
-          }
-        }
-        accessible={true}
-        collapsable={false}
-        focusable={true}
-        onClick={[Function]}
-        onResponderGrant={[Function]}
-        onResponderMove={[Function]}
-        onResponderRelease={[Function]}
-        onResponderTerminate={[Function]}
-        onResponderTerminationRequest={[Function]}
-        onStartShouldSetResponder={[Function]}
-        style={
-          {
-            "opacity": 1,
-          }
-        }
-        testID="subheader-back-button"
-      >
-        <RNSVGSvgView
-          align="xMidYMid"
-          bbHeight={16}
-          bbWidth={16}
-          fill="none"
-          focusable={false}
-          height={16}
-          meetOrSlice={0}
-          minX={0}
-          minY={0}
-          style={
-            [
-              {
-                "backgroundColor": "transparent",
-                "borderWidth": 0,
-              },
-              {
-                "flex": 0,
-                "height": 16,
-                "width": 16,
-              },
-            ]
-          }
-          vbHeight={16}
-          vbWidth={16}
-          width={16}
-        >
-          <RNSVGGroup
-            fill={null}
-            propList={
-              [
-                "fill",
-              ]
-            }
-          >
-            <RNSVGPath
-              d="M3.34305 7.99725C3.34305 7.71059 3.44691 7.42397 3.65421 7.20542L10.1806 0.328115C10.5958 -0.109372 11.2689 -0.109372 11.6839 0.328115C12.0989 0.765425 12.0989 1.47459 11.6839 1.91212L5.90895 7.99725L11.6837 14.0824C12.0987 14.5199 12.0987 15.229 11.6837 15.6663C11.2687 16.104 10.5956 16.104 10.1804 15.6663L3.65401 8.78907C3.44668 8.57042 3.34305 8.2838 3.34305 7.99725Z"
-              fill={
-                {
-                  "payload": 4294967295,
-                  "type": 0,
-                }
-              }
-              propList={
-                [
-                  "fill",
-                ]
-              }
-            />
-          </RNSVGGroup>
-        </RNSVGSvgView>
-      </View>
-      <Text
-        style={
-          [
-            {
-              "color": "#343434",
-              "fontFamily": "Poppins-Regular",
-              "fontSize": 20,
-            },
-            [
-              {
-                "color": "#343434",
-                "flex": 1,
-                "fontFamily": "Poppins-SemiBold",
-                "fontSize": 24,
-                "fontWeight": "600",
-                "marginLeft": 16,
-              },
-              {
-                "color": "#FFFFFF",
-              },
-            ],
-          ]
-        }
-      >
-        Sign up
-      </Text>
-    </View>
-  </View>
-  <View
-    style={
-      {
-        "backgroundColor": "#FFFFFF",
-        "borderTopLeftRadius": 30,
-        "borderTopRightRadius": 30,
-        "flex": 1,
-        "marginTop": -30,
-        "paddingHorizontal": 24,
-        "paddingTop": 32,
-      }
-    }
-  >
+  <View>
     <View
       style={
         {
@@ -1165,8 +891,10 @@ exports[`RegisterForm should match snapshot with default props 1`] = `
               name="email"
               onBlur={[Function]}
               onChangeText={[Function]}
+              onSubmitEditing={[Function]}
               placeholder="Email"
               placeholderTextColor="#CACACA"
+              returnKeyType="next"
               style={
                 [
                   {
@@ -1250,8 +978,10 @@ exports[`RegisterForm should match snapshot with default props 1`] = `
               name="name"
               onBlur={[Function]}
               onChangeText={[Function]}
+              onSubmitEditing={[Function]}
               placeholder="Your name"
               placeholderTextColor="#CACACA"
+              returnKeyType="next"
               style={
                 [
                   {
@@ -1337,8 +1067,10 @@ exports[`RegisterForm should match snapshot with default props 1`] = `
               name="phone"
               onBlur={[Function]}
               onChangeText={[Function]}
+              onSubmitEditing={[Function]}
               placeholder="Phone number"
               placeholderTextColor="#CACACA"
+              returnKeyType="next"
               style={
                 [
                   {
@@ -1423,8 +1155,10 @@ exports[`RegisterForm should match snapshot with default props 1`] = `
               name="password"
               onBlur={[Function]}
               onChangeText={[Function]}
+              onSubmitEditing={[Function]}
               placeholder="Password"
               placeholderTextColor="#CACACA"
+              returnKeyType="done"
               secureTextEntry={true}
               style={
                 [
@@ -1582,9 +1316,10 @@ exports[`RegisterForm should match snapshot with default props 1`] = `
     <View
       style={
         {
+          "alignItems": "flex-start",
           "flexDirection": "row",
-          "flexWrap": "wrap",
           "marginVertical": 12,
+          "paddingRight": 24,
         }
       }
     >
@@ -1630,7 +1365,12 @@ exports[`RegisterForm should match snapshot with default props 1`] = `
             },
             {
               "borderRadius": 4,
-              "marginTop": 4,
+              "marginTop": 2,
+              "transform": [
+                {
+                  "scale": 0.9,
+                },
+              ],
             },
             false,
             {
@@ -1645,6 +1385,8 @@ exports[`RegisterForm should match snapshot with default props 1`] = `
       <View
         style={
           {
+            "flex": 1,
+            "flexShrink": 1,
             "marginLeft": 12,
           }
         }
@@ -1769,5 +1511,5 @@ exports[`RegisterForm should match snapshot with default props 1`] = `
       Sign In
     </View>
   </View>
-</View>
+</RCTScrollView>
 `;

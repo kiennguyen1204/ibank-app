@@ -24,6 +24,8 @@ interface OTPVerificationTriggerProps {
   value: string;
   disabledResend?: boolean;
   isResending?: boolean;
+  returnKeyType?: 'done' | 'next' | 'go' | 'search' | 'send';
+  onSubmitEditing?: () => void;
   onResend: () => void;
   onChangeText: (v: string) => void;
 }
@@ -37,6 +39,8 @@ const OTPVerificationTrigger = ({
   value,
   disabledResend = false,
   isResending = false,
+  returnKeyType,
+  onSubmitEditing,
   onResend,
   onChangeText,
 }: OTPVerificationTriggerProps) => {
@@ -54,6 +58,8 @@ const OTPVerificationTrigger = ({
             textContentType="oneTimeCode"
             autoComplete="one-time-code"
             testID="otp-input"
+            returnKeyType={returnKeyType}
+            onSubmitEditing={onSubmitEditing}
           />
         </View>
 

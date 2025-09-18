@@ -1,6 +1,6 @@
-import { Link, router } from 'expo-router';
+import { Link } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
-import { View, Image } from 'react-native';
+import { View, Image, ScrollView, TextInput } from 'react-native';
 import CheckBox from 'expo-checkbox';
 import { useForm, Controller } from 'react-hook-form';
 
@@ -11,7 +11,6 @@ import { colors } from '@/themes';
 import Button from '@/components/Button';
 import { HideIcon } from '@/components/icons/HideIcon';
 import Input from '@/components/Input';
-import SubHeader from '@/components/SubHeader';
 import { ShowIcon } from '@/components/icons/ShowIcon';
 
 import TextCustom from '@/components/Text';
@@ -158,202 +157,203 @@ const RegisterForm = ({ onSubmit, isLoading }: RegisterFormProps) => {
 
   const isDisableSubmit = !enableButton || isLoading;
 
-  const nameInputRef = useRef(null);
-
-  const handleBack = () => router.back();
+  const nameInputRef = useRef<TextInput>(null);
+  const emailInputRef = useRef<TextInput>(null);
+  const phoneInputRef = useRef<TextInput>(null);
+  const passwordInputRef = useRef<TextInput>(null);
 
   return (
-    <View style={styles.container}>
-      <View style={styles.headerSection}>
-        <SubHeader
-          title="Sign up"
-          onBackPress={handleBack}
-          style={styles.subHeader}
-          titleColor={colors.light}
-        />
+    <ScrollView contentContainerStyle={styles.container}>
+      <View style={styles.headerContainer}>
+        <TextCustom fontFamily="semiBold" size="lg" style={styles.welcome}>
+          Welcome to iBank,
+        </TextCustom>
+        <TextCustom fontFamily="medium" size="sm">
+          Hello there, create New account
+        </TextCustom>
       </View>
 
-      <View style={styles.card}>
-        <View style={styles.headerContainer}>
-          <TextCustom fontFamily="semiBold" size="lg" style={styles.welcome}>
-            Welcome to iBank,
-          </TextCustom>
-          <TextCustom fontFamily="medium" size="sm">
-            Hello there, create New account
-          </TextCustom>
-        </View>
+      <View style={styles.lockContainer}>
+        <Image source={IMAGES.ILLUSTRATION_MOBILE} style={styles.lockIcon} />
+      </View>
 
-        <View style={styles.lockContainer}>
-          <Image source={IMAGES.ILLUSTRATION_MOBILE} style={styles.lockIcon} />
-        </View>
-
-        <View style={styles.inputContainer}>
-          <View style={styles.inputWrapper}>
-            <Controller
-              name="email"
-              control={control}
-              rules={SIGN_UP_VALIDATION_RULES.email}
-              render={({
-                field: { onChange, value, ...rest },
-                fieldState: { error },
-              }) => (
-                <Input
-                  {...rest}
-                  onChangeText={(val: string) => {
-                    handleOnChange('email');
-                    onChange(val);
-                  }}
-                  label="Email"
-                  placeholder="Email"
-                  aria-label="Email"
-                  value={value}
-                  autoCapitalize="none"
-                  error={error?.message}
-                  editable
-                  focusable
-                />
-              )}
-            />
-          </View>
-
-          <View style={styles.inputWrapper}>
-            <Controller
-              name="name"
-              control={control}
-              rules={SIGN_UP_VALIDATION_RULES.name}
-              render={({
-                field: { onChange, value, ...rest },
-                fieldState: { error },
-              }) => (
-                <Input
-                  {...rest}
-                  onChangeText={(val: string) => {
-                    handleOnChange('name');
-                    onChange(val);
-                  }}
-                  label="Your name"
-                  placeholder="Your name"
-                  aria-label="Your name"
-                  value={value}
-                  ref={nameInputRef}
-                  error={error?.message}
-                />
-              )}
-            />
-          </View>
-
-          <View style={styles.inputWrapper}>
-            <Controller
-              name="phone"
-              control={control}
-              rules={SIGN_UP_VALIDATION_RULES.phone}
-              render={({
-                field: { onChange, value, ...rest },
-                fieldState: { error },
-              }) => (
-                <Input
-                  {...rest}
-                  onChangeText={(v: string) => {
-                    const formattedValue = formatVNPhoneDisplay(v);
-                    onChange(formattedValue);
-                    handlePhoneChange(formattedValue);
-                  }}
-                  onBlur={() => {
-                    if (!phoneExists) {
-                      rest.onBlur?.();
-                    }
-                  }}
-                  label="Phone number"
-                  maxLength={MAX_PHONE_NUMBER}
-                  placeholder="Phone number"
-                  aria-label="Phone number"
-                  value={value}
-                  keyboardType="phone-pad"
-                  error={error?.message}
-                />
-              )}
-            />
-          </View>
-
-          <View style={styles.inputWrapper}>
-            <Controller
-              name="password"
-              control={control}
-              rules={SIGN_UP_VALIDATION_RULES.password}
-              render={({
-                field: { onChange, onBlur, value, ...rest },
-                fieldState: { error },
-              }) => (
-                <Input
-                  {...rest}
-                  label="Password"
-                  placeholder="Password"
-                  aria-label="Password"
-                  secureTextEntry={!passwordVisible}
-                  onBlur={onBlur}
-                  onChangeText={onChange}
-                  value={value}
-                  autoCapitalize="none"
-                  error={error?.message}
-                  rightIcon={
-                    passwordVisible ? (
-                      <HideIcon color={colors.icon} />
-                    ) : (
-                      <ShowIcon color={colors.icon} />
-                    )
-                  }
-                  onPressIcon={handleTogglePassword}
-                />
-              )}
-            />
-          </View>
-        </View>
-
-        <View style={styles.termsRow}>
+      <View style={styles.inputContainer}>
+        <View style={styles.inputWrapper}>
           <Controller
-            name="agreeTerms"
+            name="email"
             control={control}
-            render={({ field: { onChange, value } }) => (
-              <CheckBox
-                style={styles.termsCheckbox}
-                value={value}
-                onValueChange={val => {
-                  handleOnChange('agreeTerms');
+            rules={SIGN_UP_VALIDATION_RULES.email}
+            render={({
+              field: { onChange, value, ...rest },
+              fieldState: { error },
+            }) => (
+              <Input
+                {...rest}
+                onChangeText={(val: string) => {
+                  handleOnChange('email');
                   onChange(val);
                 }}
-                color={value ? colors.primary : colors.border.input}
+                label="Email"
+                placeholder="Email"
+                aria-label="Email"
+                value={value}
+                autoCapitalize="none"
+                error={error?.message}
+                editable
+                focusable
+                ref={emailInputRef}
+                returnKeyType="next"
+                onSubmitEditing={() => nameInputRef.current?.focus()}
               />
             )}
           />
-          <View style={styles.termsInner}>
-            <TextCustom size="sm" style={styles.termsText}>
-              By creating an account your aggree to our{' '}
-            </TextCustom>
-            <Link href={ROUTES.ONBOARDING} style={styles.termsLink}>
-              Term and Conditions
-            </Link>
-          </View>
         </View>
 
-        <Button
-          style={styles.signUpBtn}
-          onPress={handleSubmit(onSubmit)}
-          title="Sign up"
-          isLoading={isLoading}
-          disabled={isDisableSubmit}
-          textStyle={styles.signInText}
-        />
+        <View style={styles.inputWrapper}>
+          <Controller
+            name="name"
+            control={control}
+            rules={SIGN_UP_VALIDATION_RULES.name}
+            render={({
+              field: { onChange, value, ...rest },
+              fieldState: { error },
+            }) => (
+              <Input
+                {...rest}
+                onChangeText={(val: string) => {
+                  handleOnChange('name');
+                  onChange(val);
+                }}
+                label="Your name"
+                placeholder="Your name"
+                aria-label="Your name"
+                value={value}
+                ref={nameInputRef}
+                error={error?.message}
+                returnKeyType="next"
+                onSubmitEditing={() => phoneInputRef.current?.focus()}
+              />
+            )}
+          />
+        </View>
 
-        <View style={styles.signupContainer}>
-          <TextCustom size="sm" fontFamily="medium">
-            Have an account?
+        <View style={styles.inputWrapper}>
+          <Controller
+            name="phone"
+            control={control}
+            rules={SIGN_UP_VALIDATION_RULES.phone}
+            render={({
+              field: { onChange, value, ...rest },
+              fieldState: { error },
+            }) => (
+              <Input
+                {...rest}
+                onChangeText={(v: string) => {
+                  const formattedValue = formatVNPhoneDisplay(v);
+                  onChange(formattedValue);
+                  handlePhoneChange(formattedValue);
+                }}
+                onBlur={() => {
+                  if (!phoneExists) {
+                    rest.onBlur?.();
+                  }
+                }}
+                label="Phone number"
+                maxLength={MAX_PHONE_NUMBER}
+                placeholder="Phone number"
+                aria-label="Phone number"
+                value={value}
+                keyboardType="phone-pad"
+                error={error?.message}
+                ref={phoneInputRef}
+                returnKeyType="next"
+                onSubmitEditing={() => passwordInputRef.current?.focus()}
+              />
+            )}
+          />
+        </View>
+
+        <View style={styles.inputWrapper}>
+          <Controller
+            name="password"
+            control={control}
+            rules={SIGN_UP_VALIDATION_RULES.password}
+            render={({
+              field: { onChange, onBlur, value, ...rest },
+              fieldState: { error },
+            }) => (
+              <Input
+                {...rest}
+                label="Password"
+                placeholder="Password"
+                aria-label="Password"
+                secureTextEntry={!passwordVisible}
+                onBlur={onBlur}
+                onChangeText={onChange}
+                value={value}
+                autoCapitalize="none"
+                error={error?.message}
+                ref={passwordInputRef}
+                returnKeyType="done"
+                onSubmitEditing={handleSubmit(onSubmit)}
+                rightIcon={
+                  passwordVisible ? (
+                    <HideIcon color={colors.icon} />
+                  ) : (
+                    <ShowIcon color={colors.icon} />
+                  )
+                }
+                onPressIcon={handleTogglePassword}
+              />
+            )}
+          />
+        </View>
+      </View>
+
+      <View style={styles.termsRow}>
+        <Controller
+          name="agreeTerms"
+          control={control}
+          render={({ field: { onChange, value } }) => (
+            <CheckBox
+              style={styles.termsCheckbox}
+              value={value}
+              onValueChange={val => {
+                handleOnChange('agreeTerms');
+                onChange(val);
+              }}
+              color={value ? colors.primary : colors.border.input}
+            />
+          )}
+        />
+        <View style={styles.termsInner}>
+          <TextCustom size="sm" style={styles.termsText}>
+            By creating an account your aggree to our{' '}
           </TextCustom>
-          <Link href={ROUTES.LOGIN} style={styles.signupLink}>
-            Sign In
+          <Link href={ROUTES.ONBOARDING} style={styles.termsLink}>
+            Term and Conditions
           </Link>
         </View>
       </View>
-    </View>
+
+      <Button
+        style={styles.signUpBtn}
+        onPress={handleSubmit(onSubmit)}
+        title="Sign up"
+        isLoading={isLoading}
+        disabled={isDisableSubmit}
+        textStyle={styles.signInText}
+      />
+
+      <View style={styles.signupContainer}>
+        <TextCustom size="sm" fontFamily="medium">
+          Have an account?
+        </TextCustom>
+        <Link href={ROUTES.LOGIN} style={styles.signupLink}>
+          Sign In
+        </Link>
+      </View>
+    </ScrollView>
   );
 };
 

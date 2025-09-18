@@ -93,6 +93,8 @@ const ConfirmForm = ({
           onResend={onSentOTP}
           onChangeText={setCode}
           disabledResend={sending}
+          returnKeyType="done"
+          onSubmitEditing={handleConfirm}
         />
         {!!error && (
           <TextCustom size="xs" style={styles.error}>

@@ -70,40 +70,32 @@ const LayoutScreen = ({
       )}
     </KeyboardAvoidingView>
   ) : (
-    <TouchableWithoutFeedback
-      onPress={() => {
-        Keyboard.dismiss();
-        onDismiss?.();
-      }}
-      accessible={false}
-      accessibilityLabel="Dismiss keyboard">
-      <SafeAreaView style={[styles.safeArea, safeAreaStyle]}>
-        <KeyboardAvoidingView
-          style={[styles.container, keyboardAvoidingStyle]}
-          behavior={behavior}
-          keyboardVerticalOffset={kvOffset}
-          accessible
-          accessibilityLabel={accessibilityLabel}>
-          {scrollable ? (
-            <ScrollView
-              contentContainerStyle={[styles.flexGrow, contentContainerStyle]}
-              keyboardShouldPersistTaps="handled"
-              showsVerticalScrollIndicator={false}
-              style={[styles.scroll, scrollViewStyle]}
-              accessible
-              accessibilityLabel={
-                accessibilityLabel
-                  ? `${accessibilityLabel} container`
-                  : 'content container'
-              }>
-              {children}
-            </ScrollView>
-          ) : (
-            children
-          )}
-        </KeyboardAvoidingView>
-      </SafeAreaView>
-    </TouchableWithoutFeedback>
+    <SafeAreaView style={[styles.safeArea, safeAreaStyle]}>
+      <KeyboardAvoidingView
+        style={[styles.container, keyboardAvoidingStyle]}
+        behavior={behavior}
+        keyboardVerticalOffset={kvOffset}
+        accessible
+        accessibilityLabel={accessibilityLabel}>
+        {scrollable ? (
+          <ScrollView
+            contentContainerStyle={[styles.flexGrow, contentContainerStyle]}
+            keyboardShouldPersistTaps="handled"
+            showsVerticalScrollIndicator={false}
+            style={[styles.scroll, scrollViewStyle]}
+            accessible
+            accessibilityLabel={
+              accessibilityLabel
+                ? `${accessibilityLabel} container`
+                : 'content container'
+            }>
+            {children}
+          </ScrollView>
+        ) : (
+          children
+        )}
+      </KeyboardAvoidingView>
+    </SafeAreaView>
   );
 };
 

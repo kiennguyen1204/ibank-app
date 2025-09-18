@@ -1,5 +1,6 @@
 import { useRouter } from 'expo-router';
 import Toast from 'react-native-toast-message';
+import { StyleSheet } from 'react-native';
 
 // Interfaces
 import { SignInPayload } from '@/interfaces';
@@ -23,6 +24,8 @@ import { useAuthSignIn } from '@/hooks/useAuth';
 
 // Stores
 import { useAuthStore } from '@/stores';
+import { colors } from '@/themes';
+import { SubHeader } from '@/components';
 
 const SignInScreen = () => {
   const { mutate: login, isPending } = useAuthSignIn();
@@ -90,8 +93,14 @@ const SignInScreen = () => {
   };
 
   return (
-    <LayoutScreen accessibilityLabel="Login screen">
-      <ScreenCaptureHandler>
+    <LayoutScreen accessibilityLabel="Login screen" scrollable={false}>
+      <SubHeader
+        title="Sign in"
+        style={styles.subHeader}
+        titleColor={colors.light}
+      />
+      <ScreenCaptureHandler
+        style={{ flex: 1, backgroundColor: colors.primary }}>
         <LoginForm
           onSubmit={handleSubmit}
           isLoading={isPending}
@@ -101,5 +110,13 @@ const SignInScreen = () => {
     </LayoutScreen>
   );
 };
+
+const styles = StyleSheet.create({
+  subHeader: {
+    paddingTop: 60,
+    backgroundColor: colors.primary,
+    paddingHorizontal: 24,
+  },
+});
 
 export default SignInScreen;

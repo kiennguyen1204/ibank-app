@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, View, ScrollView } from 'react-native';
 
 // Themes
 import { colors, fontFamilies } from '@/themes';
@@ -57,48 +57,52 @@ const TransferScreen = () => {
   const handleBack = () => router.back();
 
   return (
-    <LayoutScreen accessibilityLabel="Transfer Screen">
-      <ScreenCaptureHandler style={{ flex: 1, paddingHorizontal: 24 }}>
-        <View style={styles.headerSection}>
-          <SubHeader title="Transfer" onBackPress={handleBack} />
-        </View>
-        <View style={styles.accountSection}>
-          <Input
-            value={formattedCardNumber}
-            editable={false}
-            label="Account"
-            isDisable
-          />
-          <TextCustom size="xs" style={styles.balance}>
-            Available balance: {balance}$
-          </TextCustom>
-        </View>
-        <View style={styles.transactionTypeSection}>
-          <TextCustom
-            color={colors.text.label}
-            size="xs"
-            fontFamily="semiBold"
-            style={styles.sectionTitle}>
-            Type transaction
-          </TextCustom>
-          <View style={styles.transferTypeCard}>
-            <CreditCardIcon />
-            <TextCustom
-              color={colors.light}
-              fontFamily="semiBold"
-              size="xs"
-              style={styles.cardText}
-              numberOfLines={2}>
-              Transfer via{'\n'}card number
+    <LayoutScreen accessibilityLabel="Transfer Screen" scrollable={false}>
+      <SubHeader
+        title="Transfer"
+        onBackPress={handleBack}
+        style={styles.subHeader}
+      />
+      <ScreenCaptureHandler style={{ flex: 1 }}>
+        <ScrollView contentContainerStyle={{ paddingHorizontal: 24 }}>
+          <View style={styles.accountSection}>
+            <Input
+              value={formattedCardNumber}
+              editable={false}
+              label="Account"
+              isDisable
+            />
+            <TextCustom size="xs" style={styles.balance}>
+              Available balance: {balance}$
             </TextCustom>
           </View>
-        </View>
-        <TransferForm
-          onSubmit={handleSubmit}
-          balance={balance}
-          isLoading={isLoading}
-          isResetOnMount={isFocused}
-        />
+          <View style={styles.transactionTypeSection}>
+            <TextCustom
+              color={colors.text.label}
+              size="xs"
+              fontFamily="semiBold"
+              style={styles.sectionTitle}>
+              Type transaction
+            </TextCustom>
+            <View style={styles.transferTypeCard}>
+              <CreditCardIcon />
+              <TextCustom
+                color={colors.light}
+                fontFamily="semiBold"
+                size="xs"
+                style={styles.cardText}
+                numberOfLines={2}>
+                Transfer via{'\n'}card number
+              </TextCustom>
+            </View>
+          </View>
+          <TransferForm
+            onSubmit={handleSubmit}
+            balance={balance}
+            isLoading={isLoading}
+            isResetOnMount={isFocused}
+          />
+        </ScrollView>
       </ScreenCaptureHandler>
     </LayoutScreen>
   );
@@ -148,6 +152,11 @@ const styles = StyleSheet.create({
 
   cardText: {
     marginTop: 10,
+  },
+
+  subHeader: {
+    paddingTop: 60,
+    paddingHorizontal: 24,
   },
 });
 
