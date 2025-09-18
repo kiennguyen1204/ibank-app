@@ -1,10 +1,10 @@
 import NetInfo from '@react-native-community/netinfo';
 import { onlineManager } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 
-// Themes
-import { colors } from '@/themes';
+// Styles
+import { styles } from './styles';
 
 // Components
 import TextCustom from '@/components/Text';
@@ -33,22 +33,3 @@ const NetworkStatusBanner = () => {
 };
 
 export default NetworkStatusBanner;
-
-const styles = StyleSheet.create({
-  container: {
-    position: 'absolute',
-    top: 50,
-    left: 0,
-    right: 0,
-    width: '100%',
-    height: 60,
-    backgroundColor: colors.error,
-    justifyContent: 'center',
-    alignItems: 'center',
-    zIndex: 999999,
-  },
-
-  text: {
-    color: colors.light,
-  },
-});
