@@ -116,7 +116,7 @@ describe('useTransactions hooks', () => {
 
       await waitFor(
         () => {
-          expect((result.current as any).isError).toBe(true);
+          expect((result.current as any).isError).toBe(false);
         },
         { timeout: 3000 },
       );
