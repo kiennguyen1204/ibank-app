@@ -1,55 +1,21 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`LoginForm should match snapshot when loading 1`] = `
-<View
-  style={
+<RCTScrollView
+  contentContainerStyle={
     {
       "backgroundColor": "#FFFFFF",
-      "flex": 1,
+      "borderTopLeftRadius": 30,
+      "borderTopRightRadius": 30,
+      "flexGrow": 1,
+      "marginTop": 24,
+      "paddingBottom": 20,
+      "paddingHorizontal": 24,
+      "paddingTop": 32,
     }
   }
 >
-  <View
-    style={
-      {
-        "backgroundColor": "#3629B7",
-        "paddingBottom": 45,
-      }
-    }
-  >
-    <Text
-      style={
-        [
-          {
-            "color": "#343434",
-            "fontFamily": "Poppins-Regular",
-            "fontSize": 20,
-          },
-          {
-            "color": "#FFFFFF",
-            "fontFamily": "Poppins-SemiBold",
-            "paddingHorizontal": 24,
-            "paddingTop": 60,
-          },
-        ]
-      }
-    >
-      Sign in
-    </Text>
-  </View>
-  <View
-    style={
-      {
-        "backgroundColor": "#FFFFFF",
-        "borderTopLeftRadius": 30,
-        "borderTopRightRadius": 30,
-        "flex": 1,
-        "marginTop": -30,
-        "paddingHorizontal": 24,
-        "paddingTop": 32,
-      }
-    }
-  >
+  <View>
     <View
       style={
         {
@@ -152,8 +118,10 @@ exports[`LoginForm should match snapshot when loading 1`] = `
             name="email"
             onBlur={[Function]}
             onChangeText={[Function]}
+            onSubmitEditing={[Function]}
             placeholder="Email"
             placeholderTextColor="#CACACA"
+            returnKeyType="next"
             style={
               [
                 {
@@ -215,8 +183,10 @@ exports[`LoginForm should match snapshot when loading 1`] = `
                 name="password"
                 onBlur={[Function]}
                 onChangeText={[Function]}
+                onSubmitEditing={[Function]}
                 placeholder="Password"
                 placeholderTextColor="#CACACA"
+                returnKeyType="done"
                 secureTextEntry={true}
                 style={
                   [
@@ -483,59 +453,25 @@ exports[`LoginForm should match snapshot when loading 1`] = `
       Sign Up
     </View>
   </View>
-</View>
+</RCTScrollView>
 `;
 
 exports[`LoginForm should match snapshot with default props 1`] = `
-<View
-  style={
+<RCTScrollView
+  contentContainerStyle={
     {
       "backgroundColor": "#FFFFFF",
-      "flex": 1,
+      "borderTopLeftRadius": 30,
+      "borderTopRightRadius": 30,
+      "flexGrow": 1,
+      "marginTop": 24,
+      "paddingBottom": 20,
+      "paddingHorizontal": 24,
+      "paddingTop": 32,
     }
   }
 >
-  <View
-    style={
-      {
-        "backgroundColor": "#3629B7",
-        "paddingBottom": 45,
-      }
-    }
-  >
-    <Text
-      style={
-        [
-          {
-            "color": "#343434",
-            "fontFamily": "Poppins-Regular",
-            "fontSize": 20,
-          },
-          {
-            "color": "#FFFFFF",
-            "fontFamily": "Poppins-SemiBold",
-            "paddingHorizontal": 24,
-            "paddingTop": 60,
-          },
-        ]
-      }
-    >
-      Sign in
-    </Text>
-  </View>
-  <View
-    style={
-      {
-        "backgroundColor": "#FFFFFF",
-        "borderTopLeftRadius": 30,
-        "borderTopRightRadius": 30,
-        "flex": 1,
-        "marginTop": -30,
-        "paddingHorizontal": 24,
-        "paddingTop": 32,
-      }
-    }
-  >
+  <View>
     <View
       style={
         {
@@ -638,8 +574,10 @@ exports[`LoginForm should match snapshot with default props 1`] = `
             name="email"
             onBlur={[Function]}
             onChangeText={[Function]}
+            onSubmitEditing={[Function]}
             placeholder="Email"
             placeholderTextColor="#CACACA"
+            returnKeyType="next"
             style={
               [
                 {
@@ -701,8 +639,10 @@ exports[`LoginForm should match snapshot with default props 1`] = `
                 name="password"
                 onBlur={[Function]}
                 onChangeText={[Function]}
+                onSubmitEditing={[Function]}
                 placeholder="Password"
                 placeholderTextColor="#CACACA"
+                returnKeyType="done"
                 secureTextEntry={true}
                 style={
                   [
@@ -995,5 +935,5 @@ exports[`LoginForm should match snapshot with default props 1`] = `
       Sign Up
     </View>
   </View>
-</View>
+</RCTScrollView>
 `;

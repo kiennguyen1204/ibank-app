@@ -1,6 +1,7 @@
 import { View } from 'react-native';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, useRef } from 'react';
 import { useForm, Controller } from 'react-hook-form';
+import { TextInput } from 'react-native';
 
 // Styles
 import { styles } from './styles';
@@ -64,6 +65,10 @@ const TransferForm = ({
   }, [isResetOnMount]);
 
   const [cardNameExist, setNameCardExits] = useState<string>('');
+
+  const cardNumberInputRef = useRef<TextInput>(null);
+  const amountInputRef = useRef<TextInput>(null);
+  const contentInputRef = useRef<TextInput>(null);
 
   const { mutateAsync: getCardByCardNumber, isPending } =
     useGetCardByCardNumber();
@@ -145,7 +150,7 @@ const TransferForm = ({
                 onChange(validateCardNumber(val));
               }}
               onBlur={() => {
-                onBlur;
+                onBlur();
                 handleChangeCardNumber(value);
               }}
               label="Card number"
@@ -154,6 +159,9 @@ const TransferForm = ({
               value={value}
               keyboardType="numeric"
               error={error?.message}
+              ref={cardNumberInputRef}
+              returnKeyType="next"
+              onSubmitEditing={() => amountInputRef.current?.focus()}
             />
           )}
         />
@@ -193,6 +201,9 @@ const TransferForm = ({
               value={value ? `$${value}` : ''}
               keyboardType="numeric"
               error={error?.message}
+              ref={amountInputRef}
+              returnKeyType="next"
+              onSubmitEditing={() => contentInputRef.current?.focus()}
             />
           )}
         />
@@ -218,6 +229,9 @@ const TransferForm = ({
               aria-label="Content"
               value={value}
               error={error?.message}
+              ref={contentInputRef}
+              returnKeyType="done"
+              onSubmitEditing={handleSubmit(onConfirmTransfer)}
             />
           )}
         />

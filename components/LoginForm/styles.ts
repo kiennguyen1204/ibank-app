@@ -4,32 +4,25 @@ import { colors, fontFamilies } from '@/themes';
 
 export const styles = StyleSheet.create({
   container: {
-    flex: 1,
+    flexGrow: 1,
     backgroundColor: colors.light,
+    borderTopLeftRadius: 30,
+    borderTopRightRadius: 30,
+    paddingHorizontal: 24,
+    paddingTop: 32,
+    marginTop: 24,
+    paddingBottom: 20,
   },
   headerSection: {
     backgroundColor: colors.primary,
     paddingBottom: 45,
   },
-  subHeader: {
-    color: colors.light,
-    paddingTop: 60,
-    fontFamily: fontFamilies.semiBold,
-    paddingHorizontal: 24,
-  },
+
   headerContainer: {
     alignItems: 'flex-start',
     marginBottom: 24,
   },
-  card: {
-    flex: 1,
-    backgroundColor: colors.light,
-    borderTopLeftRadius: 30,
-    borderTopRightRadius: 30,
-    marginTop: -30,
-    paddingHorizontal: 24,
-    paddingTop: 32,
-  },
+
   welcome: {
     color: colors.primary,
     marginBottom: 6,

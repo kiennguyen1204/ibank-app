@@ -1,8 +1,17 @@
 import { router } from 'expo-router';
 import Toast from 'react-native-toast-message';
+import { StyleSheet } from 'react-native';
+
+// Themes
+import { colors } from '@/themes';
 
 // Components
-import { RegisterForm, LayoutScreen, ScreenCaptureHandler } from '@/components';
+import {
+  RegisterForm,
+  LayoutScreen,
+  ScreenCaptureHandler,
+  SubHeader,
+} from '@/components';
 
 // Interfaces
 import { ISignUpFormData, SignUpPayload } from '@/interfaces';
@@ -74,13 +83,33 @@ const RegisterScreen = () => {
     }
   };
 
+  const handleBack = () => router.back();
+
   return (
-    <LayoutScreen accessibilityLabel="Register screen">
-      <ScreenCaptureHandler style={{ flex: 1 }}>
+    <LayoutScreen accessibilityLabel="Register screen" scrollable={false}>
+      <SubHeader
+        title="Sign up"
+        onBackPress={handleBack}
+        style={styles.subHeader}
+        titleColor={colors.light}
+      />
+      <ScreenCaptureHandler style={styles.container}>
         <RegisterForm onSubmit={handleSubmit} isLoading={isPending} />
       </ScreenCaptureHandler>
     </LayoutScreen>
   );
 };
+
+const styles = StyleSheet.create({
+  subHeader: {
+    paddingTop: 60,
+    backgroundColor: colors.primary,
+    paddingHorizontal: 24,
+  },
+  container: {
+    flex: 1,
+    backgroundColor: colors.primary,
+  },
+});
 
 export default RegisterScreen;
