@@ -1,4 +1,4 @@
-# Grocery App
+# Ibank App
 
 ## Overview
 
@@ -11,6 +11,15 @@
 ### Editor
 
 - Visual Studio Code
+
+### Technical stack
+
+- React Native
+- Typescript
+- React Query
+- Storybook
+- Jest
+- Testing-library/react-native
 
 ## Target
 
