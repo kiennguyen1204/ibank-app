@@ -1,5 +1,4 @@
-import Svg, { Text } from 'react-native-svg';
-import VirtualCardBackgroundIcon from '../icons/VirtualCardBackgroundIcon';
+import VirtualCardIcon from '../icons/VirtualCardIcon';
 
 // Interfaces
 import { ICard } from '@/interfaces';
@@ -23,51 +22,14 @@ const VirtualCard = ({ data }: VirtualCardProps) => {
   const cardHeight = cardWidth / (375 / 281);
 
   return (
-    <Svg
+    <VirtualCardIcon
       width={cardWidth}
       height={cardHeight}
-      viewBox="0 0 375 281"
-      fill="none">
-      <VirtualCardBackgroundIcon width={cardWidth} height={cardHeight} />
-      {/* Dynamic texts based on props */}
-      <Text
-        x="50"
-        y="73"
-        fill="white"
-        fontSize="24"
-        fontFamily="Poppins-Bold"
-        fontWeight="bold">
-        {name}
-      </Text>
-      <Text
-        x="44"
-        y="139"
-        fill="white"
-        fontSize="16"
-        fontFamily="Poppins-Medium">
-        {cardType}
-      </Text>
-      <Text
-        x="45"
-        y="166"
-        fill="white"
-        fontSize="16"
-        fontFamily="Poppins-Medium">
-        {formattedCardNumber}
-      </Text>
-      <Text
-        x="45"
-        y="197"
-        fill="white"
-        fontSize="20"
-        fontFamily="Poppins-SemiBold">
-        $
-        {balance.toLocaleString('en-US', {
-          minimumFractionDigits: 2,
-          maximumFractionDigits: 2,
-        })}
-      </Text>
-    </Svg>
+      name={name}
+      cardType={cardType}
+      cardNumber={formattedCardNumber}
+      balance={balance}
+    />
   );
 };
 

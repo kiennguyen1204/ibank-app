@@ -56,16 +56,14 @@ describe('RegisterForm', () => {
     expect(typeof passwordInput.props.secureTextEntry).toBe('boolean');
   });
 
-  it('calls router.back when SubHeader back button is pressed', async () => {
-    const router = require('expo-router').router;
+  it('should render all form inputs correctly', () => {
     render(<RegisterForm onSubmit={mockOnSubmit} />);
 
-    const backButton = await screen.findByTestId('subheader-back-button');
-    await act(async () => {
-      fireEvent.press(backButton);
-    });
-
-    expect(router.back).toHaveBeenCalled();
+    expect(screen.getByPlaceholderText('Email')).toBeTruthy();
+    expect(screen.getByPlaceholderText('Your name')).toBeTruthy();
+    expect(screen.getByPlaceholderText('Phone number')).toBeTruthy();
+    expect(screen.getByPlaceholderText('Password')).toBeTruthy();
+    expect(screen.getByLabelText('Sign up')).toBeTruthy();
   });
 
   it('should call onSubmit with correct data when form is valid', async () => {

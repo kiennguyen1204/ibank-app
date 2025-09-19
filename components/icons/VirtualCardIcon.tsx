@@ -1,7 +1,23 @@
 import React from 'react';
-import Svg, { G, Rect, Path, Mask, Defs } from 'react-native-svg';
+import Svg, { G, Rect, Path, Mask, Text, Defs } from 'react-native-svg';
 
-const VirtualCardBackgroundIcon = ({ width = 375, height = 281 }) => (
+interface VirtualCardIconProps {
+  width?: number;
+  height?: number;
+  name?: string;
+  cardType?: string;
+  cardNumber?: string;
+  balance?: number;
+}
+
+const VirtualCardIcon = ({
+  width = 375,
+  height = 281,
+  name = '',
+  cardType = '',
+  cardNumber = '',
+  balance = 0,
+}: VirtualCardIconProps) => (
   <Svg width={width} height={height} viewBox="0 0 375 281" fill="none">
     <G>
       <Rect x="57" y="83" width="261" height="164" rx="10" fill="#5655B9" />
@@ -47,6 +63,34 @@ const VirtualCardBackgroundIcon = ({ width = 375, height = 281 }) => (
         />
       </G>
     </G>
+    {/* Dynamic texts based on props */}
+    <Text
+      x="50"
+      y="73"
+      fill="white"
+      fontSize="24"
+      fontFamily="Poppins-Bold"
+      fontWeight="bold">
+      {name}
+    </Text>
+    <Text x="44" y="139" fill="white" fontSize="16" fontFamily="Poppins-Medium">
+      {cardType}
+    </Text>
+    <Text x="45" y="166" fill="white" fontSize="16" fontFamily="Poppins-Medium">
+      {cardNumber}
+    </Text>
+    <Text
+      x="45"
+      y="197"
+      fill="white"
+      fontSize="20"
+      fontFamily="Poppins-SemiBold">
+      $
+      {balance.toLocaleString('en-US', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      })}
+    </Text>
     <Defs>
       <Mask
         id="mask0_386_2465"
@@ -64,4 +108,4 @@ const VirtualCardBackgroundIcon = ({ width = 375, height = 281 }) => (
   </Svg>
 );
 
-export default VirtualCardBackgroundIcon;
+export default VirtualCardIcon;

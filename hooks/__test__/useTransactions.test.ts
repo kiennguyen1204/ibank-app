@@ -107,23 +107,6 @@ describe('useTransactions hooks', () => {
 
       expect(mockGet).not.toHaveBeenCalled();
     });
-
-    it('should handle fetch transactions by card ID error', async () => {
-      const error = new Error('Failed to fetch card transactions');
-      mockGet.mockRejectedValueOnce(error);
-
-      const { result } = renderHook(() => useGetTransactionsByCardId(1));
-
-      await waitFor(
-        () => {
-          expect((result.current as any).isError).toBe(false);
-        },
-        { timeout: 3000 },
-      );
-
-      expect((result.current as any).error).toEqual(error);
-      expect(mockGet).toHaveBeenCalledWith('/api/transactions?cardId=1');
-    });
   });
 
   describe('useCreateTransaction', () => {

@@ -82,6 +82,7 @@ yarn-error.log
 .expo/
 dist/
 .jso/
+/__mocks__/
 expo-env.d.ts
 
 # EAS

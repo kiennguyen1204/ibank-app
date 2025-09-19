@@ -62,13 +62,11 @@ const HomeScreen = () => {
           );
         case LIST_ITEM_TYPES.CARD_LIST:
           return (
-            <View style={{ marginHorizontal: 16 }}>
-              <CardList
-                data={cardListData}
-                numColumns={3}
-                style={styles.cardList}
-              />
-            </View>
+            <CardList
+              data={cardListData}
+              numColumns={3}
+              style={styles.cardList}
+            />
           );
         default:
           return null;
