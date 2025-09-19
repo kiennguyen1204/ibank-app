@@ -239,3 +239,6 @@
 }
 
 # Add any project specific keep options here:
+
+# Allow obfuscation of MainActivity (remove this if app breaks)
+# -keep class com.ibank.app.MainActivity { *; }

@@ -89,6 +89,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
       edgeToEdgeEnabled: true,
       package: 'com.ibank.app',
       googleServicesFile: './google-services.json',
+      // jsEngine: 'jsc',
       permissions: [
         'android.permission.CAMERA',
         'android.permission.RECORD_AUDIO',
