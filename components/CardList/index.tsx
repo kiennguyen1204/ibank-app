@@ -1,7 +1,13 @@
-import { View, FlatList, ListRenderItemInfo } from 'react-native';
+import React from 'react';
+import { View, StyleSheet, StyleProp, ViewStyle } from 'react-native';
 import styles from './styles';
 import CardItem from '../CardItem';
 import { Href } from 'expo-router';
+import {
+  FlashList,
+  ListRenderItemInfo,
+  FlashListProps,
+} from '@shopify/flash-list';
 
 export interface CardListItem {
   key: string;
@@ -14,7 +20,7 @@ export interface CardListItem {
 interface CardListProps {
   data: CardListItem[];
   numColumns?: number;
-  style?: object;
+  style?: StyleProp<ViewStyle>;
 }
 
 const CardList = ({ data, numColumns = 3, style }: CardListProps) => {
@@ -24,15 +30,21 @@ const CardList = ({ data, numColumns = 3, style }: CardListProps) => {
     </View>
   );
 
+  // FlashList's contentContainerStyle expects a single object, not an array
+  const contentStyle = StyleSheet.flatten([
+    styles.container,
+    style,
+  ]) as NonNullable<FlashListProps<CardListItem>['contentContainerStyle']>;
+
   return (
-    <FlatList
+    <FlashList<CardListItem>
       data={data}
       renderItem={renderItem}
       keyExtractor={item => item.key}
       numColumns={numColumns}
-      contentContainerStyle={[styles.container, style]}
-      columnWrapperStyle={styles.row}
+      contentContainerStyle={contentStyle}
       showsVerticalScrollIndicator={false}
+      estimatedItemSize={100} // helps performance; tweak to your card height
     />
   );
 };

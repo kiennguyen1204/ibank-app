@@ -37,5 +37,5 @@ module.exports = {
     '!utils/index.ts',
   ],
   setupFilesAfterEnv: ['./jest-setup.ts'],
-  setupFiles: ['./__mocks__/react-native-svg.js'],
+  // setupFiles: ['./__mocks__/react-native-svg.js'],
 };
