@@ -1,1121 +1,319 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`CardList renders correctly with image and store name 1`] = `
-<RCTScrollView
-  contentContainerStyle={
-    [
-      {
-        "paddingHorizontal": 4,
-        "paddingVertical": 8,
-      },
-      undefined,
-    ]
+<View
+  style={
+    {
+      "flex": 1,
+      "overflow": "hidden",
+    }
   }
-  data={
-    [
-      {
-        "icon": "wallet",
-        "key": "account",
-        "title": "Account and Card",
-      },
-      {
-        "icon": "transfer",
-        "key": "transfer",
-        "title": "Transfer",
-      },
-      {
-        "icon": "transaction",
-        "key": "transaction",
-        "title": "Transaction Report",
-      },
-      {
-        "icon": "credit",
-        "key": "credit",
-        "title": "Credit card",
-      },
-      {
-        "icon": "withdraw",
-        "key": "withdraw",
-        "title": "Withdraw",
-      },
-      {
-        "icon": "save",
-        "key": "save",
-        "title": "Save online",
-      },
-      {
-        "icon": "mobile",
-        "key": "mobile-pay",
-        "title": "Mobile Prepaid",
-      },
-      {
-        "icon": "beneficiary",
-        "key": "beneficiary",
-        "title": "Beneficiary",
-      },
-      {
-        "icon": "bill",
-        "key": "bill",
-        "title": "Bill",
-      },
-    ]
-  }
-  getItem={[Function]}
-  getItemCount={[Function]}
-  keyExtractor={[Function]}
-  onContentSizeChange={[Function]}
-  onLayout={[Function]}
-  onMomentumScrollBegin={[Function]}
-  onMomentumScrollEnd={[Function]}
-  onScroll={[Function]}
-  onScrollBeginDrag={[Function]}
-  onScrollEndDrag={[Function]}
-  removeClippedSubviews={false}
-  renderItem={[Function]}
-  scrollEventThrottle={0.0001}
-  showsVerticalScrollIndicator={false}
-  stickyHeaderIndices={[]}
-  viewabilityConfigCallbackPairs={[]}
 >
-  <View>
-    <View
-      onFocusCapture={[Function]}
-      onLayout={[Function]}
-      style={null}
-    >
+  <RCTScrollView
+    applyWindowCorrection={[Function]}
+    canChangeSize={true}
+    contentContainerStyle={
+      {
+        "backgroundColor": undefined,
+        "minHeight": 1,
+        "minWidth": 1,
+        "paddingLeft": 4,
+        "paddingRight": 4,
+      }
+    }
+    contentHeight={0}
+    contentWidth={0}
+    data={
+      [
+        {
+          "icon": "wallet",
+          "key": "account",
+          "title": "Account and Card",
+        },
+        {
+          "icon": "transfer",
+          "key": "transfer",
+          "title": "Transfer",
+        },
+        {
+          "icon": "transaction",
+          "key": "transaction",
+          "title": "Transaction Report",
+        },
+        {
+          "icon": "credit",
+          "key": "credit",
+          "title": "Credit card",
+        },
+        {
+          "icon": "withdraw",
+          "key": "withdraw",
+          "title": "Withdraw",
+        },
+        {
+          "icon": "save",
+          "key": "save",
+          "title": "Save online",
+        },
+        {
+          "icon": "mobile",
+          "key": "mobile-pay",
+          "title": "Mobile Prepaid",
+        },
+        {
+          "icon": "beneficiary",
+          "key": "beneficiary",
+          "title": "Beneficiary",
+        },
+        {
+          "icon": "bill",
+          "key": "bill",
+          "title": "Bill",
+        },
+      ]
+    }
+    dataProvider={
+      DataProvider {
+        "_data": [
+          {
+            "icon": "wallet",
+            "key": "account",
+            "title": "Account and Card",
+          },
+          {
+            "icon": "transfer",
+            "key": "transfer",
+            "title": "Transfer",
+          },
+          {
+            "icon": "transaction",
+            "key": "transaction",
+            "title": "Transaction Report",
+          },
+          {
+            "icon": "credit",
+            "key": "credit",
+            "title": "Credit card",
+          },
+          {
+            "icon": "withdraw",
+            "key": "withdraw",
+            "title": "Withdraw",
+          },
+          {
+            "icon": "save",
+            "key": "save",
+            "title": "Save online",
+          },
+          {
+            "icon": "mobile",
+            "key": "mobile-pay",
+            "title": "Mobile Prepaid",
+          },
+          {
+            "icon": "beneficiary",
+            "key": "beneficiary",
+            "title": "Beneficiary",
+          },
+          {
+            "icon": "bill",
+            "key": "bill",
+            "title": "Bill",
+          },
+        ],
+        "_firstIndexToProcess": 0,
+        "_hasStableIds": true,
+        "_requiresDataChangeHandling": false,
+        "_size": 9,
+        "getStableId": [Function],
+        "rowHasChanged": [Function],
+      }
+    }
+    disableRecycling={false}
+    estimatedItemSize={100}
+    extendedState={{}}
+    externalScrollView={[Function]}
+    finalRenderAheadOffset={250}
+    forceNonDeterministicRendering={true}
+    horizontal={false}
+    initialOffset={0}
+    initialRenderIndex={0}
+    isHorizontal={false}
+    keyExtractor={[Function]}
+    layoutProvider={
+      GridLayoutProviderWithProps {
+        "_acceptableRelayoutDelta": 1,
+        "_getHeightOrWidth": [Function],
+        "_getLayoutTypeForIndex": [Function],
+        "_getSpan": [Function],
+        "_hasExpired": false,
+        "_maxSpan": 3,
+        "_setLayoutForType": [Function],
+        "_tempDim": {
+          "height": 0,
+          "width": 0,
+        },
+        "averageWindow": AverageWindow {
+          "currentAverage": 100,
+          "currentCount": 1,
+          "inputValues": [
+            100,
+          ],
+          "nextIndex": 1,
+        },
+        "defaultEstimatedItemSize": 100,
+        "layoutObject": {
+          "size": undefined,
+          "span": undefined,
+        },
+        "props": {
+          "contentContainerStyle": {
+            "paddingHorizontal": 4,
+            "paddingVertical": 8,
+          },
+          "data": [
+            {
+              "icon": "wallet",
+              "key": "account",
+              "title": "Account and Card",
+            },
+            {
+              "icon": "transfer",
+              "key": "transfer",
+              "title": "Transfer",
+            },
+            {
+              "icon": "transaction",
+              "key": "transaction",
+              "title": "Transaction Report",
+            },
+            {
+              "icon": "credit",
+              "key": "credit",
+              "title": "Credit card",
+            },
+            {
+              "icon": "withdraw",
+              "key": "withdraw",
+              "title": "Withdraw",
+            },
+            {
+              "icon": "save",
+              "key": "save",
+              "title": "Save online",
+            },
+            {
+              "icon": "mobile",
+              "key": "mobile-pay",
+              "title": "Mobile Prepaid",
+            },
+            {
+              "icon": "beneficiary",
+              "key": "beneficiary",
+              "title": "Beneficiary",
+            },
+            {
+              "icon": "bill",
+              "key": "bill",
+              "title": "Bill",
+            },
+          ],
+          "estimatedItemSize": 100,
+          "keyExtractor": [Function],
+          "numColumns": 3,
+          "renderItem": [Function],
+          "showsVerticalScrollIndicator": false,
+        },
+        "renderWindowInsets": {
+          "height": 0,
+          "width": -8,
+        },
+        "shouldRefreshWithAnchoring": true,
+      }
+    }
+    maxRenderAhead={750}
+    numColumns={3}
+    onEndReached={[Function]}
+    onEndReachedThreshold={0}
+    onEndReachedThresholdRelative={0}
+    onItemLayout={[Function]}
+    onLayout={[Function]}
+    onScroll={[Function]}
+    onScrollBeginDrag={[Function]}
+    onSizeChanged={[Function]}
+    onVisibleIndicesChanged={[Function]}
+    removeClippedSubviews={false}
+    renderAheadOffset={0}
+    renderAheadStep={250}
+    renderContentContainer={[Function]}
+    renderItem={[Function]}
+    renderItemContainer={[Function]}
+    rowRenderer={[Function]}
+    scrollEventThrottle={16}
+    scrollThrottle={16}
+    scrollViewProps={
+      {
+        "contentContainerStyle": {
+          "backgroundColor": undefined,
+          "minHeight": 1,
+          "minWidth": 1,
+          "paddingLeft": 4,
+          "paddingRight": 4,
+        },
+        "onLayout": [Function],
+        "onScrollBeginDrag": [Function],
+        "refreshControl": undefined,
+        "style": {
+          "minHeight": 1,
+          "minWidth": 1,
+        },
+      }
+    }
+    showsVerticalScrollIndicator={false}
+    style={
+      {
+        "minHeight": 1,
+        "minWidth": 1,
+      }
+    }
+    suppressBoundedSizeException={true}
+    windowCorrectionConfig={
+      {
+        "applyToInitialOffset": true,
+        "applyToItemScroll": true,
+        "value": {
+          "endCorrection": 0,
+          "startCorrection": 0,
+          "windowShift": -0,
+        },
+      }
+    }
+  >
+    <View>
       <View
         style={
-          [
-            {
-              "flexDirection": "row",
-            },
-            {
-              "flex": 1,
-              "gap": 0,
-              "justifyContent": "space-between",
-              "marginBottom": 18,
-            },
-          ]
+          {
+            "flexDirection": "column",
+          }
         }
       >
-        <View
+        <AutoLayoutView
+          enableInstrumentation={false}
+          horizontal={false}
+          onBlankAreaEvent={[Function]}
+          onLayout={[Function]}
+          renderAheadOffset={0}
+          scrollOffset={0}
           style={
             {
-              "alignItems": "center",
-              "flex": 1,
-              "marginHorizontal": 6,
+              "height": 0,
+              "width": 0,
             }
           }
-        >
-          <View
-            accessibilityHint="Tap to Account and Card"
-            accessibilityLabel="Account and Card"
-            accessibilityRole="button"
-            accessibilityState={
-              {
-                "busy": undefined,
-                "checked": undefined,
-                "disabled": undefined,
-                "expanded": undefined,
-                "selected": undefined,
-              }
-            }
-            accessibilityValue={
-              {
-                "max": undefined,
-                "min": undefined,
-                "now": undefined,
-                "text": undefined,
-              }
-            }
-            accessible={true}
-            collapsable={false}
-            focusable={false}
-            onClick={[Function]}
-            onResponderGrant={[Function]}
-            onResponderMove={[Function]}
-            onResponderRelease={[Function]}
-            onResponderTerminate={[Function]}
-            onResponderTerminationRequest={[Function]}
-            onStartShouldSetResponder={[Function]}
-            style={
-              {
-                "alignItems": "center",
-                "backgroundColor": "#FFFFFF",
-                "borderRadius": 15,
-                "elevation": 2,
-                "height": 215.33333333333334,
-                "justifyContent": "center",
-                "marginHorizontal": 2,
-                "marginVertical": 4,
-                "opacity": 1,
-                "shadowColor": "#343434",
-                "shadowOffset": {
-                  "height": 2,
-                  "width": 0,
-                },
-                "shadowOpacity": 0.07,
-                "shadowRadius": 8,
-                "width": 215.33333333333334,
-              }
-            }
-          >
-            <View
-              style={
-                {
-                  "alignItems": "center",
-                  "marginBottom": 10,
-                }
-              }
-            >
-              <Image
-                contentFit="contain"
-                source={
-                  {
-                    "testUri": "../../../assets/images/wallet.png",
-                  }
-                }
-                style={
-                  {
-                    "height": 25,
-                    "resizeMode": "contain",
-                    "width": 25,
-                  }
-                }
-              />
-            </View>
-            <Text
-              style={
-                [
-                  {
-                    "color": "#979797",
-                    "fontFamily": "Poppins-Medium",
-                    "fontSize": 20,
-                  },
-                  {
-                    "flexWrap": "wrap",
-                    "fontSize": 12,
-                    "marginTop": 2,
-                    "textAlign": "center",
-                    "width": "90%",
-                  },
-                ]
-              }
-            >
-              Account and Card
-            </Text>
-          </View>
-        </View>
-        <View
-          style={
-            {
-              "alignItems": "center",
-              "flex": 1,
-              "marginHorizontal": 6,
-            }
-          }
-        >
-          <View
-            accessibilityHint="Tap to Transfer"
-            accessibilityLabel="Transfer"
-            accessibilityRole="button"
-            accessibilityState={
-              {
-                "busy": undefined,
-                "checked": undefined,
-                "disabled": undefined,
-                "expanded": undefined,
-                "selected": undefined,
-              }
-            }
-            accessibilityValue={
-              {
-                "max": undefined,
-                "min": undefined,
-                "now": undefined,
-                "text": undefined,
-              }
-            }
-            accessible={true}
-            collapsable={false}
-            focusable={false}
-            onClick={[Function]}
-            onResponderGrant={[Function]}
-            onResponderMove={[Function]}
-            onResponderRelease={[Function]}
-            onResponderTerminate={[Function]}
-            onResponderTerminationRequest={[Function]}
-            onStartShouldSetResponder={[Function]}
-            style={
-              {
-                "alignItems": "center",
-                "backgroundColor": "#FFFFFF",
-                "borderRadius": 15,
-                "elevation": 2,
-                "height": 215.33333333333334,
-                "justifyContent": "center",
-                "marginHorizontal": 2,
-                "marginVertical": 4,
-                "opacity": 1,
-                "shadowColor": "#343434",
-                "shadowOffset": {
-                  "height": 2,
-                  "width": 0,
-                },
-                "shadowOpacity": 0.07,
-                "shadowRadius": 8,
-                "width": 215.33333333333334,
-              }
-            }
-          >
-            <View
-              style={
-                {
-                  "alignItems": "center",
-                  "marginBottom": 10,
-                }
-              }
-            >
-              <Image
-                contentFit="contain"
-                source={
-                  {
-                    "testUri": "../../../assets/images/transfer.png",
-                  }
-                }
-                style={
-                  {
-                    "height": 25,
-                    "resizeMode": "contain",
-                    "width": 25,
-                  }
-                }
-              />
-            </View>
-            <Text
-              style={
-                [
-                  {
-                    "color": "#979797",
-                    "fontFamily": "Poppins-Medium",
-                    "fontSize": 20,
-                  },
-                  {
-                    "flexWrap": "wrap",
-                    "fontSize": 12,
-                    "marginTop": 2,
-                    "textAlign": "center",
-                    "width": "90%",
-                  },
-                ]
-              }
-            >
-              Transfer
-            </Text>
-          </View>
-        </View>
-        <View
-          style={
-            {
-              "alignItems": "center",
-              "flex": 1,
-              "marginHorizontal": 6,
-            }
-          }
-        >
-          <View
-            accessibilityHint="Tap to Transaction Report"
-            accessibilityLabel="Transaction Report"
-            accessibilityRole="button"
-            accessibilityState={
-              {
-                "busy": undefined,
-                "checked": undefined,
-                "disabled": undefined,
-                "expanded": undefined,
-                "selected": undefined,
-              }
-            }
-            accessibilityValue={
-              {
-                "max": undefined,
-                "min": undefined,
-                "now": undefined,
-                "text": undefined,
-              }
-            }
-            accessible={true}
-            collapsable={false}
-            focusable={false}
-            onClick={[Function]}
-            onResponderGrant={[Function]}
-            onResponderMove={[Function]}
-            onResponderRelease={[Function]}
-            onResponderTerminate={[Function]}
-            onResponderTerminationRequest={[Function]}
-            onStartShouldSetResponder={[Function]}
-            style={
-              {
-                "alignItems": "center",
-                "backgroundColor": "#FFFFFF",
-                "borderRadius": 15,
-                "elevation": 2,
-                "height": 215.33333333333334,
-                "justifyContent": "center",
-                "marginHorizontal": 2,
-                "marginVertical": 4,
-                "opacity": 1,
-                "shadowColor": "#343434",
-                "shadowOffset": {
-                  "height": 2,
-                  "width": 0,
-                },
-                "shadowOpacity": 0.07,
-                "shadowRadius": 8,
-                "width": 215.33333333333334,
-              }
-            }
-          >
-            <View
-              style={
-                {
-                  "alignItems": "center",
-                  "marginBottom": 10,
-                }
-              }
-            >
-              <Image
-                contentFit="contain"
-                source={
-                  {
-                    "testUri": "../../../assets/images/transaction.png",
-                  }
-                }
-                style={
-                  {
-                    "height": 25,
-                    "resizeMode": "contain",
-                    "width": 25,
-                  }
-                }
-              />
-            </View>
-            <Text
-              style={
-                [
-                  {
-                    "color": "#979797",
-                    "fontFamily": "Poppins-Medium",
-                    "fontSize": 20,
-                  },
-                  {
-                    "flexWrap": "wrap",
-                    "fontSize": 12,
-                    "marginTop": 2,
-                    "textAlign": "center",
-                    "width": "90%",
-                  },
-                ]
-              }
-            >
-              Transaction Report
-            </Text>
-          </View>
-        </View>
+          windowSize={0}
+        />
       </View>
     </View>
-    <View
-      onFocusCapture={[Function]}
-      onLayout={[Function]}
-      style={null}
-    >
-      <View
-        style={
-          [
-            {
-              "flexDirection": "row",
-            },
-            {
-              "flex": 1,
-              "gap": 0,
-              "justifyContent": "space-between",
-              "marginBottom": 18,
-            },
-          ]
-        }
-      >
-        <View
-          style={
-            {
-              "alignItems": "center",
-              "flex": 1,
-              "marginHorizontal": 6,
-            }
-          }
-        >
-          <View
-            accessibilityHint="Tap to Credit card"
-            accessibilityLabel="Credit card"
-            accessibilityRole="button"
-            accessibilityState={
-              {
-                "busy": undefined,
-                "checked": undefined,
-                "disabled": undefined,
-                "expanded": undefined,
-                "selected": undefined,
-              }
-            }
-            accessibilityValue={
-              {
-                "max": undefined,
-                "min": undefined,
-                "now": undefined,
-                "text": undefined,
-              }
-            }
-            accessible={true}
-            collapsable={false}
-            focusable={false}
-            onClick={[Function]}
-            onResponderGrant={[Function]}
-            onResponderMove={[Function]}
-            onResponderRelease={[Function]}
-            onResponderTerminate={[Function]}
-            onResponderTerminationRequest={[Function]}
-            onStartShouldSetResponder={[Function]}
-            style={
-              {
-                "alignItems": "center",
-                "backgroundColor": "#FFFFFF",
-                "borderRadius": 15,
-                "elevation": 2,
-                "height": 215.33333333333334,
-                "justifyContent": "center",
-                "marginHorizontal": 2,
-                "marginVertical": 4,
-                "opacity": 1,
-                "shadowColor": "#343434",
-                "shadowOffset": {
-                  "height": 2,
-                  "width": 0,
-                },
-                "shadowOpacity": 0.07,
-                "shadowRadius": 8,
-                "width": 215.33333333333334,
-              }
-            }
-          >
-            <View
-              style={
-                {
-                  "alignItems": "center",
-                  "marginBottom": 10,
-                }
-              }
-            >
-              <Image
-                contentFit="contain"
-                source={
-                  {
-                    "testUri": "../../../assets/images/credit.png",
-                  }
-                }
-                style={
-                  {
-                    "height": 25,
-                    "resizeMode": "contain",
-                    "width": 25,
-                  }
-                }
-              />
-            </View>
-            <Text
-              style={
-                [
-                  {
-                    "color": "#979797",
-                    "fontFamily": "Poppins-Medium",
-                    "fontSize": 20,
-                  },
-                  {
-                    "flexWrap": "wrap",
-                    "fontSize": 12,
-                    "marginTop": 2,
-                    "textAlign": "center",
-                    "width": "90%",
-                  },
-                ]
-              }
-            >
-              Credit card
-            </Text>
-          </View>
-        </View>
-        <View
-          style={
-            {
-              "alignItems": "center",
-              "flex": 1,
-              "marginHorizontal": 6,
-            }
-          }
-        >
-          <View
-            accessibilityHint="Tap to Withdraw"
-            accessibilityLabel="Withdraw"
-            accessibilityRole="button"
-            accessibilityState={
-              {
-                "busy": undefined,
-                "checked": undefined,
-                "disabled": undefined,
-                "expanded": undefined,
-                "selected": undefined,
-              }
-            }
-            accessibilityValue={
-              {
-                "max": undefined,
-                "min": undefined,
-                "now": undefined,
-                "text": undefined,
-              }
-            }
-            accessible={true}
-            collapsable={false}
-            focusable={false}
-            onClick={[Function]}
-            onResponderGrant={[Function]}
-            onResponderMove={[Function]}
-            onResponderRelease={[Function]}
-            onResponderTerminate={[Function]}
-            onResponderTerminationRequest={[Function]}
-            onStartShouldSetResponder={[Function]}
-            style={
-              {
-                "alignItems": "center",
-                "backgroundColor": "#FFFFFF",
-                "borderRadius": 15,
-                "elevation": 2,
-                "height": 215.33333333333334,
-                "justifyContent": "center",
-                "marginHorizontal": 2,
-                "marginVertical": 4,
-                "opacity": 1,
-                "shadowColor": "#343434",
-                "shadowOffset": {
-                  "height": 2,
-                  "width": 0,
-                },
-                "shadowOpacity": 0.07,
-                "shadowRadius": 8,
-                "width": 215.33333333333334,
-              }
-            }
-          >
-            <View
-              style={
-                {
-                  "alignItems": "center",
-                  "marginBottom": 10,
-                }
-              }
-            >
-              <Image
-                contentFit="contain"
-                source={
-                  {
-                    "testUri": "../../../assets/images/withdraw.png",
-                  }
-                }
-                style={
-                  {
-                    "height": 25,
-                    "resizeMode": "contain",
-                    "width": 25,
-                  }
-                }
-              />
-            </View>
-            <Text
-              style={
-                [
-                  {
-                    "color": "#979797",
-                    "fontFamily": "Poppins-Medium",
-                    "fontSize": 20,
-                  },
-                  {
-                    "flexWrap": "wrap",
-                    "fontSize": 12,
-                    "marginTop": 2,
-                    "textAlign": "center",
-                    "width": "90%",
-                  },
-                ]
-              }
-            >
-              Withdraw
-            </Text>
-          </View>
-        </View>
-        <View
-          style={
-            {
-              "alignItems": "center",
-              "flex": 1,
-              "marginHorizontal": 6,
-            }
-          }
-        >
-          <View
-            accessibilityHint="Tap to Save online"
-            accessibilityLabel="Save online"
-            accessibilityRole="button"
-            accessibilityState={
-              {
-                "busy": undefined,
-                "checked": undefined,
-                "disabled": undefined,
-                "expanded": undefined,
-                "selected": undefined,
-              }
-            }
-            accessibilityValue={
-              {
-                "max": undefined,
-                "min": undefined,
-                "now": undefined,
-                "text": undefined,
-              }
-            }
-            accessible={true}
-            collapsable={false}
-            focusable={false}
-            onClick={[Function]}
-            onResponderGrant={[Function]}
-            onResponderMove={[Function]}
-            onResponderRelease={[Function]}
-            onResponderTerminate={[Function]}
-            onResponderTerminationRequest={[Function]}
-            onStartShouldSetResponder={[Function]}
-            style={
-              {
-                "alignItems": "center",
-                "backgroundColor": "#FFFFFF",
-                "borderRadius": 15,
-                "elevation": 2,
-                "height": 215.33333333333334,
-                "justifyContent": "center",
-                "marginHorizontal": 2,
-                "marginVertical": 4,
-                "opacity": 1,
-                "shadowColor": "#343434",
-                "shadowOffset": {
-                  "height": 2,
-                  "width": 0,
-                },
-                "shadowOpacity": 0.07,
-                "shadowRadius": 8,
-                "width": 215.33333333333334,
-              }
-            }
-          >
-            <View
-              style={
-                {
-                  "alignItems": "center",
-                  "marginBottom": 10,
-                }
-              }
-            >
-              <Image
-                contentFit="contain"
-                source={
-                  {
-                    "testUri": "../../../assets/images/save.png",
-                  }
-                }
-                style={
-                  {
-                    "height": 25,
-                    "resizeMode": "contain",
-                    "width": 25,
-                  }
-                }
-              />
-            </View>
-            <Text
-              style={
-                [
-                  {
-                    "color": "#979797",
-                    "fontFamily": "Poppins-Medium",
-                    "fontSize": 20,
-                  },
-                  {
-                    "flexWrap": "wrap",
-                    "fontSize": 12,
-                    "marginTop": 2,
-                    "textAlign": "center",
-                    "width": "90%",
-                  },
-                ]
-              }
-            >
-              Save online
-            </Text>
-          </View>
-        </View>
-      </View>
-    </View>
-    <View
-      onFocusCapture={[Function]}
-      onLayout={[Function]}
-      style={null}
-    >
-      <View
-        style={
-          [
-            {
-              "flexDirection": "row",
-            },
-            {
-              "flex": 1,
-              "gap": 0,
-              "justifyContent": "space-between",
-              "marginBottom": 18,
-            },
-          ]
-        }
-      >
-        <View
-          style={
-            {
-              "alignItems": "center",
-              "flex": 1,
-              "marginHorizontal": 6,
-            }
-          }
-        >
-          <View
-            accessibilityHint="Tap to Mobile Prepaid"
-            accessibilityLabel="Mobile Prepaid"
-            accessibilityRole="button"
-            accessibilityState={
-              {
-                "busy": undefined,
-                "checked": undefined,
-                "disabled": undefined,
-                "expanded": undefined,
-                "selected": undefined,
-              }
-            }
-            accessibilityValue={
-              {
-                "max": undefined,
-                "min": undefined,
-                "now": undefined,
-                "text": undefined,
-              }
-            }
-            accessible={true}
-            collapsable={false}
-            focusable={false}
-            onClick={[Function]}
-            onResponderGrant={[Function]}
-            onResponderMove={[Function]}
-            onResponderRelease={[Function]}
-            onResponderTerminate={[Function]}
-            onResponderTerminationRequest={[Function]}
-            onStartShouldSetResponder={[Function]}
-            style={
-              {
-                "alignItems": "center",
-                "backgroundColor": "#FFFFFF",
-                "borderRadius": 15,
-                "elevation": 2,
-                "height": 215.33333333333334,
-                "justifyContent": "center",
-                "marginHorizontal": 2,
-                "marginVertical": 4,
-                "opacity": 1,
-                "shadowColor": "#343434",
-                "shadowOffset": {
-                  "height": 2,
-                  "width": 0,
-                },
-                "shadowOpacity": 0.07,
-                "shadowRadius": 8,
-                "width": 215.33333333333334,
-              }
-            }
-          >
-            <View
-              style={
-                {
-                  "alignItems": "center",
-                  "marginBottom": 10,
-                }
-              }
-            >
-              <Image
-                contentFit="contain"
-                source={
-                  {
-                    "testUri": "../../../assets/images/mobile.png",
-                  }
-                }
-                style={
-                  {
-                    "height": 25,
-                    "resizeMode": "contain",
-                    "width": 25,
-                  }
-                }
-              />
-            </View>
-            <Text
-              style={
-                [
-                  {
-                    "color": "#979797",
-                    "fontFamily": "Poppins-Medium",
-                    "fontSize": 20,
-                  },
-                  {
-                    "flexWrap": "wrap",
-                    "fontSize": 12,
-                    "marginTop": 2,
-                    "textAlign": "center",
-                    "width": "90%",
-                  },
-                ]
-              }
-            >
-              Mobile Prepaid
-            </Text>
-          </View>
-        </View>
-        <View
-          style={
-            {
-              "alignItems": "center",
-              "flex": 1,
-              "marginHorizontal": 6,
-            }
-          }
-        >
-          <View
-            accessibilityHint="Tap to Beneficiary"
-            accessibilityLabel="Beneficiary"
-            accessibilityRole="button"
-            accessibilityState={
-              {
-                "busy": undefined,
-                "checked": undefined,
-                "disabled": undefined,
-                "expanded": undefined,
-                "selected": undefined,
-              }
-            }
-            accessibilityValue={
-              {
-                "max": undefined,
-                "min": undefined,
-                "now": undefined,
-                "text": undefined,
-              }
-            }
-            accessible={true}
-            collapsable={false}
-            focusable={false}
-            onClick={[Function]}
-            onResponderGrant={[Function]}
-            onResponderMove={[Function]}
-            onResponderRelease={[Function]}
-            onResponderTerminate={[Function]}
-            onResponderTerminationRequest={[Function]}
-            onStartShouldSetResponder={[Function]}
-            style={
-              {
-                "alignItems": "center",
-                "backgroundColor": "#FFFFFF",
-                "borderRadius": 15,
-                "elevation": 2,
-                "height": 215.33333333333334,
-                "justifyContent": "center",
-                "marginHorizontal": 2,
-                "marginVertical": 4,
-                "opacity": 1,
-                "shadowColor": "#343434",
-                "shadowOffset": {
-                  "height": 2,
-                  "width": 0,
-                },
-                "shadowOpacity": 0.07,
-                "shadowRadius": 8,
-                "width": 215.33333333333334,
-              }
-            }
-          >
-            <View
-              style={
-                {
-                  "alignItems": "center",
-                  "marginBottom": 10,
-                }
-              }
-            >
-              <Image
-                contentFit="contain"
-                source={
-                  {
-                    "testUri": "../../../assets/images/beneficiary.png",
-                  }
-                }
-                style={
-                  {
-                    "height": 25,
-                    "resizeMode": "contain",
-                    "width": 25,
-                  }
-                }
-              />
-            </View>
-            <Text
-              style={
-                [
-                  {
-                    "color": "#979797",
-                    "fontFamily": "Poppins-Medium",
-                    "fontSize": 20,
-                  },
-                  {
-                    "flexWrap": "wrap",
-                    "fontSize": 12,
-                    "marginTop": 2,
-                    "textAlign": "center",
-                    "width": "90%",
-                  },
-                ]
-              }
-            >
-              Beneficiary
-            </Text>
-          </View>
-        </View>
-        <View
-          style={
-            {
-              "alignItems": "center",
-              "flex": 1,
-              "marginHorizontal": 6,
-            }
-          }
-        >
-          <View
-            accessibilityHint="Tap to Bill"
-            accessibilityLabel="Bill"
-            accessibilityRole="button"
-            accessibilityState={
-              {
-                "busy": undefined,
-                "checked": undefined,
-                "disabled": undefined,
-                "expanded": undefined,
-                "selected": undefined,
-              }
-            }
-            accessibilityValue={
-              {
-                "max": undefined,
-                "min": undefined,
-                "now": undefined,
-                "text": undefined,
-              }
-            }
-            accessible={true}
-            collapsable={false}
-            focusable={false}
-            onClick={[Function]}
-            onResponderGrant={[Function]}
-            onResponderMove={[Function]}
-            onResponderRelease={[Function]}
-            onResponderTerminate={[Function]}
-            onResponderTerminationRequest={[Function]}
-            onStartShouldSetResponder={[Function]}
-            style={
-              {
-                "alignItems": "center",
-                "backgroundColor": "#FFFFFF",
-                "borderRadius": 15,
-                "elevation": 2,
-                "height": 215.33333333333334,
-                "justifyContent": "center",
-                "marginHorizontal": 2,
-                "marginVertical": 4,
-                "opacity": 1,
-                "shadowColor": "#343434",
-                "shadowOffset": {
-                  "height": 2,
-                  "width": 0,
-                },
-                "shadowOpacity": 0.07,
-                "shadowRadius": 8,
-                "width": 215.33333333333334,
-              }
-            }
-          >
-            <View
-              style={
-                {
-                  "alignItems": "center",
-                  "marginBottom": 10,
-                }
-              }
-            >
-              <Image
-                contentFit="contain"
-                source={
-                  {
-                    "testUri": "../../../assets/images/bill.png",
-                  }
-                }
-                style={
-                  {
-                    "height": 25,
-                    "resizeMode": "contain",
-                    "width": 25,
-                  }
-                }
-              />
-            </View>
-            <Text
-              style={
-                [
-                  {
-                    "color": "#979797",
-                    "fontFamily": "Poppins-Medium",
-                    "fontSize": 20,
-                  },
-                  {
-                    "flexWrap": "wrap",
-                    "fontSize": 12,
-                    "marginTop": 2,
-                    "textAlign": "center",
-                    "width": "90%",
-                  },
-                ]
-              }
-            >
-              Bill
-            </Text>
-          </View>
-        </View>
-      </View>
-    </View>
-  </View>
-</RCTScrollView>
+  </RCTScrollView>
+</View>
 `;

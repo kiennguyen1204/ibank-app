@@ -1,6 +1,7 @@
-import { View, StyleSheet, TouchableOpacity, FlatList } from 'react-native';
+import { View, StyleSheet, TouchableOpacity } from 'react-native';
 import { useMemo, useCallback } from 'react';
 import { router } from 'expo-router';
+import { FlashList } from '@shopify/flash-list';
 
 // Themes
 import { colors } from '@/themes';
@@ -111,7 +112,7 @@ const HomeScreen = () => {
             </View>
           </View>
         ) : (
-          <FlatList
+          <FlashList
             data={MENU_OPTIONS}
             renderItem={renderItem}
             keyExtractor={keyExtractor}
@@ -119,9 +120,6 @@ const HomeScreen = () => {
             contentContainerStyle={styles.scrollContent}
             showsVerticalScrollIndicator={false}
             removeClippedSubviews={true}
-            maxToRenderPerBatch={10}
-            windowSize={10}
-            initialNumToRender={2}
           />
         )}
       </View>
