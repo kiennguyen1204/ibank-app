@@ -100,3 +100,104 @@ exports[`CardItem renders title and icon 1`] = `
   </Text>
 </View>
 `;
+
+exports[`CardItem renders with unknown icon (fallback) 1`] = `
+<View
+  accessibilityHint="Tap to Unknown Item"
+  accessibilityLabel="Unknown Item"
+  accessibilityRole="button"
+  accessibilityState={
+    {
+      "busy": undefined,
+      "checked": undefined,
+      "disabled": undefined,
+      "expanded": undefined,
+      "selected": undefined,
+    }
+  }
+  accessibilityValue={
+    {
+      "max": undefined,
+      "min": undefined,
+      "now": undefined,
+      "text": undefined,
+    }
+  }
+  accessible={true}
+  collapsable={false}
+  focusable={false}
+  onClick={[Function]}
+  onResponderGrant={[Function]}
+  onResponderMove={[Function]}
+  onResponderRelease={[Function]}
+  onResponderTerminate={[Function]}
+  onResponderTerminationRequest={[Function]}
+  onStartShouldSetResponder={[Function]}
+  style={
+    {
+      "alignItems": "center",
+      "backgroundColor": "#FFFFFF",
+      "borderRadius": 15,
+      "elevation": 2,
+      "height": 215.33333333333334,
+      "justifyContent": "center",
+      "marginHorizontal": 2,
+      "marginVertical": 4,
+      "opacity": 1,
+      "shadowColor": "#343434",
+      "shadowOffset": {
+        "height": 2,
+        "width": 0,
+      },
+      "shadowOpacity": 0.07,
+      "shadowRadius": 8,
+      "width": 215.33333333333334,
+    }
+  }
+>
+  <View
+    style={
+      {
+        "alignItems": "center",
+        "marginBottom": 10,
+      }
+    }
+  >
+    <Image
+      contentFit="contain"
+      source={
+        {
+          "testUri": "../../../assets/images/wallet.png",
+        }
+      }
+      style={
+        {
+          "height": 25,
+          "resizeMode": "contain",
+          "width": 25,
+        }
+      }
+    />
+  </View>
+  <Text
+    style={
+      [
+        {
+          "color": "#979797",
+          "fontFamily": "Poppins-Medium",
+          "fontSize": 20,
+        },
+        {
+          "flexWrap": "wrap",
+          "fontSize": 12,
+          "marginTop": 2,
+          "textAlign": "center",
+          "width": "90%",
+        },
+      ]
+    }
+  >
+    Unknown Item
+  </Text>
+</View>
+`;

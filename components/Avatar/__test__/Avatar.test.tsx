@@ -34,4 +34,9 @@ describe('Avatar Component', () => {
     const image = screen.getByTestId('avatar-image');
     expect(image).toBeTruthy();
   });
+
+  it('renders correctly without avatarUrl', () => {
+    const tree = render(<Avatar />).toJSON();
+    expect(tree).toMatchSnapshot();
+  });
 });

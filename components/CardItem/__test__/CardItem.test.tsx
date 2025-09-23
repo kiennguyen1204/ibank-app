@@ -21,4 +21,9 @@ describe('CardItem', () => {
     fireEvent.press(getByRole('button'));
     expect(onPress).toHaveBeenCalled();
   });
+
+  it('renders with unknown icon (fallback)', () => {
+    const container = render(<CardItem icon="unknown" title="Unknown Item" />);
+    expect(container).toMatchSnapshot();
+  });
 });

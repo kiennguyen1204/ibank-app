@@ -626,7 +626,7 @@ exports[`ConfirmForm matches snapshot when loading 1`] = `
         }
         accessible={true}
         collapsable={false}
-        focusable={false}
+        focusable={true}
         onClick={[Function]}
         onResponderGrant={[Function]}
         onResponderMove={[Function]}
@@ -1387,7 +1387,7 @@ exports[`ConfirmForm matches snapshot with default props 1`] = `
         }
         accessible={true}
         collapsable={false}
-        focusable={false}
+        focusable={true}
         onClick={[Function]}
         onResponderGrant={[Function]}
         onResponderMove={[Function]}
@@ -1438,6 +1438,784 @@ exports[`ConfirmForm matches snapshot with default props 1`] = `
         </View>
       </View>
     </View>
+  </View>
+  <View
+    style={
+      {
+        "marginTop": 32,
+        "paddingBottom": 16,
+      }
+    }
+  >
+    <View
+      accessibilityHint="Tap to confirm"
+      accessibilityLabel="Confirm"
+      accessibilityRole="button"
+      accessibilityState={
+        {
+          "busy": false,
+          "checked": undefined,
+          "disabled": false,
+          "expanded": undefined,
+          "selected": undefined,
+        }
+      }
+      accessibilityValue={
+        {
+          "max": undefined,
+          "min": undefined,
+          "now": undefined,
+          "text": undefined,
+        }
+      }
+      accessible={true}
+      collapsable={false}
+      focusable={true}
+      onClick={[Function]}
+      onResponderGrant={[Function]}
+      onResponderMove={[Function]}
+      onResponderRelease={[Function]}
+      onResponderTerminate={[Function]}
+      onResponderTerminationRequest={[Function]}
+      onStartShouldSetResponder={[Function]}
+      style={
+        {
+          "alignItems": "center",
+          "backgroundColor": "#3629B7",
+          "borderRadius": 16,
+          "justifyContent": "center",
+          "minHeight": 44,
+          "opacity": 1,
+          "width": "100%",
+        }
+      }
+    >
+      <View
+        style={
+          {
+            "alignItems": "center",
+            "flexDirection": "row",
+          }
+        }
+      >
+        <Text
+          style={
+            [
+              {
+                "color": "#FFFFFF",
+                "fontFamily": "Poppins-Medium",
+                "fontWeight": "500",
+              },
+              {
+                "fontSize": 16,
+                "lineHeight": 24,
+              },
+              undefined,
+            ]
+          }
+        >
+          Confirm
+        </Text>
+      </View>
+    </View>
+  </View>
+</View>
+`;
+
+exports[`ConfirmForm matches snapshot with error 1`] = `
+<View
+  style={
+    {
+      "backgroundColor": "#FFFFFF",
+      "padding": 16,
+    }
+  }
+>
+  <Text
+    style={
+      [
+        {
+          "color": "#979797",
+          "fontFamily": "Poppins-SemiBold",
+          "fontSize": 14,
+        },
+        {
+          "marginBottom": 16,
+        },
+      ]
+    }
+  >
+    Confirm transaction information
+  </Text>
+  <View
+    style={
+      {
+        "marginBottom": 16,
+      }
+    }
+  >
+    <Text
+      style={
+        [
+          {
+            "color": "#343434",
+            "fontFamily": "Poppins-Regular",
+            "fontSize": 20,
+          },
+          [
+            {
+              "color": "#979797",
+              "fontFamily": "Poppins-SemiBold",
+              "fontSize": 12,
+              "paddingBottom": 8,
+            },
+            undefined,
+          ],
+        ]
+      }
+      testID="input-label"
+    >
+      From
+    </Text>
+    <View
+      style={
+        [
+          {
+            "alignItems": "center",
+            "borderColor": "#CACACA",
+            "borderRadius": 16,
+            "borderWidth": 1,
+            "flexDirection": "row",
+            "justifyContent": "space-between",
+            "paddingRight": 14,
+          },
+          "",
+          undefined,
+        ]
+      }
+    >
+      <View
+        style={
+          {
+            "alignItems": "center",
+            "flexDirection": "row",
+          }
+        }
+      >
+        <TextInput
+          editable={false}
+          placeholderTextColor="#CACACA"
+          style={
+            [
+              {
+                "alignItems": "center",
+                "color": "#343434",
+                "flex": 1,
+                "fontSize": 14,
+                "fontWeight": 500,
+                "paddingLeft": 12,
+                "paddingVertical": 12,
+              },
+              {
+                "color": "#CACACA",
+              },
+            ]
+          }
+          testID="text-input"
+          value="1223****2333"
+        />
+      </View>
+    </View>
+  </View>
+  <View
+    style={
+      {
+        "marginBottom": 16,
+      }
+    }
+  >
+    <Text
+      style={
+        [
+          {
+            "color": "#343434",
+            "fontFamily": "Poppins-Regular",
+            "fontSize": 20,
+          },
+          [
+            {
+              "color": "#979797",
+              "fontFamily": "Poppins-SemiBold",
+              "fontSize": 12,
+              "paddingBottom": 8,
+            },
+            undefined,
+          ],
+        ]
+      }
+      testID="input-label"
+    >
+      To
+    </Text>
+    <View
+      style={
+        [
+          {
+            "alignItems": "center",
+            "borderColor": "#CACACA",
+            "borderRadius": 16,
+            "borderWidth": 1,
+            "flexDirection": "row",
+            "justifyContent": "space-between",
+            "paddingRight": 14,
+          },
+          "",
+          undefined,
+        ]
+      }
+    >
+      <View
+        style={
+          {
+            "alignItems": "center",
+            "flexDirection": "row",
+          }
+        }
+      >
+        <TextInput
+          editable={false}
+          placeholderTextColor="#CACACA"
+          style={
+            [
+              {
+                "alignItems": "center",
+                "color": "#343434",
+                "flex": 1,
+                "fontSize": 14,
+                "fontWeight": 500,
+                "paddingLeft": 12,
+                "paddingVertical": 12,
+              },
+              {
+                "color": "#CACACA",
+              },
+            ]
+          }
+          testID="text-input"
+          value="La Lisa"
+        />
+      </View>
+    </View>
+  </View>
+  <View
+    style={
+      {
+        "marginBottom": 16,
+      }
+    }
+  >
+    <Text
+      style={
+        [
+          {
+            "color": "#343434",
+            "fontFamily": "Poppins-Regular",
+            "fontSize": 20,
+          },
+          [
+            {
+              "color": "#979797",
+              "fontFamily": "Poppins-SemiBold",
+              "fontSize": 12,
+              "paddingBottom": 8,
+            },
+            undefined,
+          ],
+        ]
+      }
+      testID="input-label"
+    >
+      Card number
+    </Text>
+    <View
+      style={
+        [
+          {
+            "alignItems": "center",
+            "borderColor": "#CACACA",
+            "borderRadius": 16,
+            "borderWidth": 1,
+            "flexDirection": "row",
+            "justifyContent": "space-between",
+            "paddingRight": 14,
+          },
+          "",
+          undefined,
+        ]
+      }
+    >
+      <View
+        style={
+          {
+            "alignItems": "center",
+            "flexDirection": "row",
+          }
+        }
+      >
+        <TextInput
+          editable={false}
+          placeholderTextColor="#CACACA"
+          style={
+            [
+              {
+                "alignItems": "center",
+                "color": "#343434",
+                "flex": 1,
+                "fontSize": 14,
+                "fontWeight": 500,
+                "paddingLeft": 12,
+                "paddingVertical": 12,
+              },
+              {
+                "color": "#CACACA",
+              },
+            ]
+          }
+          testID="text-input"
+          value="1234567891234567"
+        />
+      </View>
+    </View>
+  </View>
+  <View
+    style={
+      {
+        "marginBottom": 16,
+      }
+    }
+  >
+    <Text
+      style={
+        [
+          {
+            "color": "#343434",
+            "fontFamily": "Poppins-Regular",
+            "fontSize": 20,
+          },
+          [
+            {
+              "color": "#979797",
+              "fontFamily": "Poppins-SemiBold",
+              "fontSize": 12,
+              "paddingBottom": 8,
+            },
+            undefined,
+          ],
+        ]
+      }
+      testID="input-label"
+    >
+      Transaction fee
+    </Text>
+    <View
+      style={
+        [
+          {
+            "alignItems": "center",
+            "borderColor": "#CACACA",
+            "borderRadius": 16,
+            "borderWidth": 1,
+            "flexDirection": "row",
+            "justifyContent": "space-between",
+            "paddingRight": 14,
+          },
+          "",
+          undefined,
+        ]
+      }
+    >
+      <View
+        style={
+          {
+            "alignItems": "center",
+            "flexDirection": "row",
+          }
+        }
+      >
+        <TextInput
+          editable={false}
+          placeholderTextColor="#CACACA"
+          style={
+            [
+              {
+                "alignItems": "center",
+                "color": "#343434",
+                "flex": 1,
+                "fontSize": 14,
+                "fontWeight": 500,
+                "paddingLeft": 12,
+                "paddingVertical": 12,
+              },
+              {
+                "color": "#CACACA",
+              },
+            ]
+          }
+          testID="text-input"
+          value="$0.3"
+        />
+      </View>
+    </View>
+  </View>
+  <View
+    style={
+      {
+        "marginBottom": 16,
+      }
+    }
+  >
+    <Text
+      style={
+        [
+          {
+            "color": "#343434",
+            "fontFamily": "Poppins-Regular",
+            "fontSize": 20,
+          },
+          [
+            {
+              "color": "#979797",
+              "fontFamily": "Poppins-SemiBold",
+              "fontSize": 12,
+              "paddingBottom": 8,
+            },
+            undefined,
+          ],
+        ]
+      }
+      testID="input-label"
+    >
+      Content
+    </Text>
+    <View
+      style={
+        [
+          {
+            "alignItems": "center",
+            "borderColor": "#CACACA",
+            "borderRadius": 16,
+            "borderWidth": 1,
+            "flexDirection": "row",
+            "justifyContent": "space-between",
+            "paddingRight": 14,
+          },
+          "",
+          undefined,
+        ]
+      }
+    >
+      <View
+        style={
+          {
+            "alignItems": "center",
+            "flexDirection": "row",
+          }
+        }
+      >
+        <TextInput
+          editable={false}
+          placeholderTextColor="#CACACA"
+          style={
+            [
+              {
+                "alignItems": "center",
+                "color": "#343434",
+                "flex": 1,
+                "fontSize": 14,
+                "fontWeight": 500,
+                "paddingLeft": 12,
+                "paddingVertical": 12,
+              },
+              {
+                "color": "#CACACA",
+              },
+            ]
+          }
+          testID="text-input"
+          value="La Lisa transfer"
+        />
+      </View>
+    </View>
+  </View>
+  <View
+    style={
+      {
+        "marginBottom": 16,
+      }
+    }
+  >
+    <Text
+      style={
+        [
+          {
+            "color": "#343434",
+            "fontFamily": "Poppins-Regular",
+            "fontSize": 20,
+          },
+          [
+            {
+              "color": "#979797",
+              "fontFamily": "Poppins-SemiBold",
+              "fontSize": 12,
+              "paddingBottom": 8,
+            },
+            undefined,
+          ],
+        ]
+      }
+      testID="input-label"
+    >
+      Amount
+    </Text>
+    <View
+      style={
+        [
+          {
+            "alignItems": "center",
+            "borderColor": "#CACACA",
+            "borderRadius": 16,
+            "borderWidth": 1,
+            "flexDirection": "row",
+            "justifyContent": "space-between",
+            "paddingRight": 14,
+          },
+          "",
+          undefined,
+        ]
+      }
+    >
+      <View
+        style={
+          {
+            "alignItems": "center",
+            "flexDirection": "row",
+          }
+        }
+      >
+        <TextInput
+          editable={false}
+          placeholderTextColor="#CACACA"
+          style={
+            [
+              {
+                "alignItems": "center",
+                "color": "#343434",
+                "flex": 1,
+                "fontSize": 14,
+                "fontWeight": 500,
+                "paddingLeft": 12,
+                "paddingVertical": 12,
+              },
+              {
+                "color": "#CACACA",
+              },
+            ]
+          }
+          testID="text-input"
+          value="1"
+        />
+      </View>
+    </View>
+  </View>
+  <View>
+    <View
+      style={
+        {
+          "alignItems": "flex-end",
+          "flexDirection": "row",
+          "gap": 13,
+        }
+      }
+    >
+      <View
+        style={
+          {
+            "flex": 1,
+          }
+        }
+      >
+        <Text
+          style={
+            [
+              {
+                "color": "#343434",
+                "fontFamily": "Poppins-Regular",
+                "fontSize": 20,
+              },
+              [
+                {
+                  "color": "#979797",
+                  "fontFamily": "Poppins-SemiBold",
+                  "fontSize": 12,
+                  "paddingBottom": 8,
+                },
+                undefined,
+              ],
+            ]
+          }
+          testID="input-label"
+        >
+          Get OTP to verify transaction
+        </Text>
+        <View
+          style={
+            [
+              {
+                "alignItems": "center",
+                "borderColor": "#CACACA",
+                "borderRadius": 16,
+                "borderWidth": 1,
+                "flexDirection": "row",
+                "justifyContent": "space-between",
+                "paddingRight": 14,
+              },
+              "",
+              undefined,
+            ]
+          }
+        >
+          <View
+            style={
+              {
+                "alignItems": "center",
+                "flexDirection": "row",
+              }
+            }
+          >
+            <TextInput
+              autoComplete="one-time-code"
+              editable={true}
+              keyboardType="number-pad"
+              maxLength={6}
+              onChangeText={[Function]}
+              onSubmitEditing={[Function]}
+              placeholder=""
+              placeholderTextColor="#CACACA"
+              returnKeyType="done"
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "color": "#343434",
+                    "flex": 1,
+                    "fontSize": 14,
+                    "fontWeight": 500,
+                    "paddingLeft": 12,
+                    "paddingVertical": 12,
+                  },
+                  {
+                    "color": "#343434",
+                  },
+                ]
+              }
+              testID="otp-input"
+              textContentType="oneTimeCode"
+              value=""
+            />
+          </View>
+        </View>
+      </View>
+      <View
+        accessibilityHint="Tap to get otp"
+        accessibilityLabel="Get OTP"
+        accessibilityRole="button"
+        accessibilityState={
+          {
+            "busy": false,
+            "checked": undefined,
+            "disabled": false,
+            "expanded": undefined,
+            "selected": undefined,
+          }
+        }
+        accessibilityValue={
+          {
+            "max": undefined,
+            "min": undefined,
+            "now": undefined,
+            "text": undefined,
+          }
+        }
+        accessible={true}
+        collapsable={false}
+        focusable={true}
+        onClick={[Function]}
+        onResponderGrant={[Function]}
+        onResponderMove={[Function]}
+        onResponderRelease={[Function]}
+        onResponderTerminate={[Function]}
+        onResponderTerminationRequest={[Function]}
+        onStartShouldSetResponder={[Function]}
+        style={
+          {
+            "alignItems": "center",
+            "backgroundColor": "#3629B7",
+            "borderRadius": 16,
+            "height": 46,
+            "justifyContent": "center",
+            "minHeight": 44,
+            "opacity": 1,
+            "paddingHorizontal": 18,
+          }
+        }
+        testID="otp-resend"
+      >
+        <View
+          style={
+            {
+              "alignItems": "center",
+              "flexDirection": "row",
+            }
+          }
+        >
+          <Text
+            style={
+              [
+                {
+                  "color": "#FFFFFF",
+                  "fontFamily": "Poppins-Medium",
+                  "fontWeight": "500",
+                },
+                {
+                  "fontSize": 16,
+                  "lineHeight": 24,
+                },
+                undefined,
+              ]
+            }
+          >
+            Get OTP
+          </Text>
+        </View>
+      </View>
+    </View>
+    <Text
+      style={
+        [
+          {
+            "color": "#343434",
+            "fontFamily": "Poppins-Regular",
+            "fontSize": 12,
+          },
+          {
+            "color": "#C82424",
+            "marginTop": 12,
+          },
+        ]
+      }
+    >
+      Invalid code
+    </Text>
   </View>
   <View
     style={

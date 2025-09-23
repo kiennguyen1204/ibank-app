@@ -1,4 +1,4 @@
-import { render } from '@testing-library/react-native';
+import { render, fireEvent } from '@testing-library/react-native';
 import Biometric from '../index';
 
 // Mock the useBiometric hook
@@ -73,6 +73,78 @@ describe('Biometric', () => {
         <Biometric onAuthSuccess={onAuthSuccess} autoDetectMode={false} />,
       );
       expect(getByTestId('biometric-touchable')).toBeTruthy();
+    });
+
+    it('calls onPress when provided and does not authenticate', async () => {
+      const onPress = jest.fn();
+      const { getByTestId } = render(
+        <Biometric onPress={onPress} autoDetectMode={false} />,
+      );
+
+      const touchable = getByTestId('biometric-touchable');
+      fireEvent.press(touchable);
+
+      expect(onPress).toHaveBeenCalled();
+      expect(mockUseBiometric.authenticate).not.toHaveBeenCalled();
+    });
+
+    it('calls onAuthSuccess when authentication succeeds', async () => {
+      const onAuthSuccess = jest.fn();
+      mockUseBiometric.authenticate.mockResolvedValue({ success: true });
+
+      const { getByTestId } = render(
+        <Biometric onAuthSuccess={onAuthSuccess} autoDetectMode={false} />,
+      );
+
+      const touchable = getByTestId('biometric-touchable');
+      fireEvent.press(touchable);
+
+      // Wait for the async operation to complete
+      await new Promise(resolve => setTimeout(resolve, 10));
+
+      expect(onAuthSuccess).toHaveBeenCalled();
+    });
+
+    it('calls onAuthError when authentication fails', async () => {
+      const onAuthError = jest.fn();
+      mockUseBiometric.authenticate.mockResolvedValue({
+        success: false,
+        error: 'Authentication failed',
+      });
+
+      const { getByTestId } = render(
+        <Biometric onAuthError={onAuthError} autoDetectMode={false} />,
+      );
+
+      const touchable = getByTestId('biometric-touchable');
+      fireEvent.press(touchable);
+
+      // Wait for the async operation to complete
+      await new Promise(resolve => setTimeout(resolve, 10));
+
+      expect(onAuthError).toHaveBeenCalledWith('Authentication failed');
+    });
+
+    it('is disabled when biometric is not available', () => {
+      mockUseBiometric.capabilities.isAvailable = false;
+
+      const onPress = jest.fn();
+      const { getByTestId } = render(
+        <Biometric onPress={onPress} autoDetectMode={false} />,
+      );
+
+      const touchable = getByTestId('biometric-touchable');
+      expect(touchable.props.accessibilityState?.disabled).toBe(true);
+    });
+
+    it('is disabled when disabled prop is true', () => {
+      const onPress = jest.fn();
+      const { getByTestId } = render(
+        <Biometric onPress={onPress} disabled={true} autoDetectMode={false} />,
+      );
+
+      const touchable = getByTestId('biometric-touchable');
+      expect(touchable.props.accessibilityState?.disabled).toBe(true);
     });
   });
 });

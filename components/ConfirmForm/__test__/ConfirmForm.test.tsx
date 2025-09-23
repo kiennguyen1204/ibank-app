@@ -12,6 +12,8 @@ const props = {
   content: 'La Lisa transfer',
   name: 'La Lisa',
   transactionFee: 0.3,
+  error: null,
+  onSentOTP: jest.fn(),
 };
 
 jest.mock('@react-native-firebase/auth', () => ({
@@ -45,6 +47,13 @@ describe('ConfirmForm', () => {
 
   it('matches snapshot when loading', () => {
     const tree = render(<ConfirmForm {...props} />).toJSON();
+    expect(tree).toMatchSnapshot();
+  });
+
+  it('matches snapshot with error', () => {
+    const tree = render(
+      <ConfirmForm {...props} error="Invalid code" />,
+    ).toJSON();
     expect(tree).toMatchSnapshot();
   });
 
