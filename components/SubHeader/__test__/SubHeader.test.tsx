@@ -8,4 +8,12 @@ describe('SubHeader Component', () => {
     const tree = render(<SubHeader title="My Title" />).toJSON();
     expect(tree).toMatchSnapshot();
   });
+
+  it('matches snapshot with onBackPress', () => {
+    const mockOnBackPress = jest.fn();
+    const tree = render(
+      <SubHeader title="My Title" onBackPress={mockOnBackPress} />,
+    ).toJSON();
+    expect(tree).toMatchSnapshot();
+  });
 });

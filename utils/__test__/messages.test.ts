@@ -113,6 +113,24 @@ describe('Error Utilities', () => {
       const result = getErrorMessageFromApi(error);
       expect(result).toBe('HTTP 403: Forbidden');
     });
+
+    it('should return error from response.data.error', () => {
+      const mockResponse = {
+        status: 400,
+        statusText: 'Bad Request',
+        data: { error: 'Validation failed' },
+      } as any;
+
+      const error = { response: mockResponse };
+      const result = getErrorMessageFromApi(error);
+      expect(result).toBe('Validation failed');
+    });
+
+    it('should return error from direct data.message', () => {
+      const error = { data: { message: 'Direct data message' } };
+      const result = getErrorMessageFromApi(error);
+      expect(result).toBe('Direct data message');
+    });
   });
 
   describe('cleanFirebaseError', () => {

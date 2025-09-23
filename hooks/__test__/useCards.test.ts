@@ -3,6 +3,7 @@ import { renderHook, waitFor } from '@/test-utils';
 import {
   useCreateCard,
   useGetCardsByUserId,
+  useGetCardById,
   useGetCardByCardNumber,
 } from '../useCards';
 import * as httpRequest from '@/services/http-request';
@@ -265,6 +266,50 @@ describe('useCards hooks', () => {
       expect(hook.isIdle).toBe(true);
       expect(hook.data).toBeUndefined();
       expect(hook.error).toBeNull();
+    });
+  });
+
+  describe('useGetCardById', () => {
+    it('should fetch card by id successfully', async () => {
+      const mockCard = {
+        id: 1,
+        cardNumber: '1234567890123456',
+        name: 'John Doe',
+        userId: 1,
+        balance: 1000,
+        cardType: 'credit',
+      };
+
+      mockGet.mockResolvedValue(mockCard);
+
+      const { result } = renderHook(() => useGetCardById('1'));
+
+      await waitFor(() => {
+        const hook = result.current as any;
+        expect(hook.isSuccess).toBe(true);
+      });
+
+      const hook = result.current as any;
+      expect(hook.data).toEqual(mockCard);
+      expect(mockGet).toHaveBeenCalledWith('/api/cards/1');
+    });
+
+    it('should not fetch when id is empty', async () => {
+      const { result } = renderHook(() => useGetCardById(''));
+
+      await waitFor(() => {
+        expect((result.current as any).isPending).toBe(true);
+      });
+      expect(mockGet).not.toHaveBeenCalled();
+    });
+
+    it('should not fetch when enabled is false', async () => {
+      const { result } = renderHook(() => useGetCardById('1', false));
+
+      await waitFor(() => {
+        expect((result.current as any).isPending).toBe(true);
+      });
+      expect(mockGet).not.toHaveBeenCalled();
     });
   });
 });

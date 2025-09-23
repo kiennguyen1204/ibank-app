@@ -1,4 +1,4 @@
-import { renderHook } from '@testing-library/react-native';
+import { renderHook, act } from '@testing-library/react-native';
 import { useNavigation } from 'expo-router';
 import { useScreenFocus } from '../useScreenFocus';
 
@@ -68,5 +68,33 @@ describe('useScreenFocus', () => {
       'blur',
       expect.any(Function),
     );
+  });
+
+  it('should set isFocused to true when focus event is triggered', () => {
+    const { result } = renderHook(() => useScreenFocus());
+
+    const focusListener = mockNavigation.addListener.mock.calls.find(
+      (call: any[]) => call[0] === 'focus',
+    )[1];
+
+    act(() => {
+      focusListener({ type: 'focus' });
+    });
+
+    expect(result.current).toBe(true);
+  });
+
+  it('should set isFocused to false when blur event is triggered', () => {
+    const { result } = renderHook(() => useScreenFocus());
+
+    const blurListener = mockNavigation.addListener.mock.calls.find(
+      (call: any[]) => call[0] === 'blur',
+    )[1];
+
+    act(() => {
+      blurListener({ type: 'blur' });
+    });
+
+    expect(result.current).toBe(false);
   });
 });

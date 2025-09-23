@@ -264,4 +264,93 @@ describe('LoginForm', () => {
     const loginButton = screen.getByLabelText('Sign in');
     expect(loginButton.props.accessibilityState?.disabled).toBe(true);
   });
+
+  describe('Biometric rendering', () => {
+    it('should render Biometric component when biometric is available and enabled', async () => {
+      const useBiometricMock = require('@/hooks/useBiometric').useBiometric;
+      const biometricAuthServiceMock =
+        require('@/services/biometricAuth').biometricAuthService;
+
+      useBiometricMock.mockReturnValue({
+        capabilities: {
+          isAvailable: true,
+          isEnrolled: true,
+          hasHardware: true,
+        },
+        isBiometricEnabled: true,
+        loading: false,
+        checkCapabilities: jest.fn(),
+      });
+
+      biometricAuthServiceMock.isBiometricEnabled.mockResolvedValue(true);
+
+      render(<LoginForm onSubmit={mockOnSubmit} />);
+
+      // Wait for useEffect to complete
+      await new Promise(resolve => setTimeout(resolve, 0));
+
+      // Should render Biometric component, not BiometricSetupPrompt
+      expect(screen.getByTestId('biometric-touchable')).toBeTruthy();
+    });
+
+    it('should render BiometricSetupPrompt when biometric is available but not enabled', async () => {
+      const useBiometricMock = require('@/hooks/useBiometric').useBiometric;
+      const biometricAuthServiceMock =
+        require('@/services/biometricAuth').biometricAuthService;
+
+      useBiometricMock.mockReturnValue({
+        capabilities: {
+          isAvailable: true,
+          isEnrolled: false,
+          hasHardware: true,
+        },
+        isBiometricEnabled: false,
+        loading: false,
+        checkCapabilities: jest.fn(),
+      });
+
+      biometricAuthServiceMock.isBiometricEnabled.mockResolvedValue(false);
+
+      render(<LoginForm onSubmit={mockOnSubmit} />);
+
+      // Wait for useEffect to complete
+      await new Promise(resolve => setTimeout(resolve, 0));
+
+      // Should render BiometricSetupPrompt
+      expect(
+        screen.getByText('Setup Fingerprint/Face Unlock for Quick Login'),
+      ).toBeTruthy();
+    });
+
+    it('should render BiometricSetupPrompt when biometric hardware is not available', async () => {
+      const useBiometricMock = require('@/hooks/useBiometric').useBiometric;
+      const biometricAuthServiceMock =
+        require('@/services/biometricAuth').biometricAuthService;
+
+      useBiometricMock.mockReturnValue({
+        capabilities: {
+          isAvailable: false,
+          isEnrolled: false,
+          hasHardware: false,
+        },
+        isBiometricEnabled: false,
+        loading: false,
+        checkCapabilities: jest.fn(),
+      });
+
+      biometricAuthServiceMock.isBiometricEnabled.mockResolvedValue(false);
+
+      render(<LoginForm onSubmit={mockOnSubmit} />);
+
+      // Wait for useEffect to complete
+      await new Promise(resolve => setTimeout(resolve, 0));
+
+      // Should render BiometricSetupPrompt
+      expect(
+        screen.getByText(
+          'Biometric authentication not supported on this device',
+        ),
+      ).toBeTruthy();
+    });
+  });
 });
