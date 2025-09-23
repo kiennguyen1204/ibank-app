@@ -56,6 +56,9 @@ const HomeScreen = () => {
             <View style={styles.cardWrapper}>
               <TouchableOpacity
                 activeOpacity={0.9}
+                accessibilityLabel="Virtual Card"
+                accessibilityRole="button"
+                accessibilityHint="Go to Card Detail"
                 onPress={() => router.push(ROUTES.ACCOUNT_AND_CARD)}>
                 <VirtualCard data={card} />
               </TouchableOpacity>

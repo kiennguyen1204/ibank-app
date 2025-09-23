@@ -133,7 +133,10 @@ const AccountAndCard = () => {
           {cards.length > 0 ? (
             <TouchableOpacity
               onPress={() => handlePressCard(String(cards[0].id))}
-              activeOpacity={0.8}>
+              activeOpacity={0.8}
+              accessibilityLabel="Virtual Card"
+              accessibilityRole="button"
+              accessibilityHint="Go to Card Detail">
               <VirtualCard data={cards[0]} />
             </TouchableOpacity>
           ) : (

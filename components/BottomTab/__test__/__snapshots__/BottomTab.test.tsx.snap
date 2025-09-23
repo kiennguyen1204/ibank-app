@@ -9,6 +9,7 @@ exports[`BottomTabCustom Edge Cases matches snapshot 1`] = `
   }
 >
   <View
+    accessibilityLabel="Home"
     accessibilityRole="button"
     accessibilityState={
       {
@@ -62,6 +63,7 @@ exports[`BottomTabCustom Edge Cases matches snapshot 1`] = `
     </View>
   </View>
   <View
+    accessibilityLabel="Search"
     accessibilityRole="button"
     accessibilityState={
       {
@@ -103,6 +105,7 @@ exports[`BottomTabCustom Edge Cases matches snapshot 1`] = `
     />
   </View>
   <View
+    accessibilityLabel="Messages"
     accessibilityRole="button"
     accessibilityState={
       {
@@ -144,6 +147,7 @@ exports[`BottomTabCustom Edge Cases matches snapshot 1`] = `
     />
   </View>
   <View
+    accessibilityLabel="Settings"
     accessibilityRole="button"
     accessibilityState={
       {
