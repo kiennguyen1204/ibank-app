@@ -18,6 +18,9 @@ import AppOverlay from '@/components/AppOverlay';
 // Services
 import { SSLPinningService } from '@/services';
 
+// Hooks
+import { useAppLinking } from '@/hooks';
+
 // Utils
 import { isIOS } from '@/utils';
 
@@ -40,6 +43,9 @@ export default function RootLayout() {
   const [appIsReady, setAppIsReady] = useState(false);
   const [showStorybook, setShowStorybook] = useState(false);
   const [authReady, setAuthReady] = useState(false);
+
+  // Initialize app linking
+  useAppLinking();
 
   useEffect(() => {
     if (__DEV__) {
