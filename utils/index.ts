@@ -7,4 +7,3 @@ export * from './transactions';
 export * from './validators';
 export * from './platform';
 export * from './notification';
-export * from './appLinks';

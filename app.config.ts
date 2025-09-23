@@ -109,10 +109,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
           action: 'VIEW',
           category: ['BROWSABLE', 'DEFAULT'],
           autoVerify: true,
-          data: [
-            { scheme: 'https', host: APP_LINK_HOST, pathPrefix: '/' },
-            { scheme: 'https', host: `www.${APP_LINK_HOST}`, pathPrefix: '/' },
-          ],
+          data: [{ scheme: 'https', host: APP_LINK_HOST, pathPrefix: '/' }],
         },
       ],
     },

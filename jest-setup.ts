@@ -151,17 +151,3 @@ jest.mock('expo-notifications', () => ({
   AndroidNotificationVisibility: { SECRET: -1, PRIVATE: 0, PUBLIC: 1 },
   // Add any other exports you use
 }));
-
-jest.mock('expo-constants', () => ({
-  __esModule: true,
-  default: {
-    expoConfig: {
-      extra: {
-        appLinkHost: 'ibank.com',
-        appScheme: 'com.ibank.app',
-      },
-    },
-    appOwnership: 'expo',
-    executionEnvironment: 'standalone',
-  },
-}));
