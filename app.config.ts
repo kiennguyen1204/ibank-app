@@ -2,6 +2,10 @@ import { ExpoConfig, ConfigContext } from '@expo/config';
 
 const isExpoGo = process.env.EXPO_PUBLIC_EXPO_GO === 'true';
 
+const APP_LINK_HOST = 'ibank.com';
+
+const APP_SCHEME = 'com.ibank.app';
+
 export default ({ config }: ConfigContext): ExpoConfig => {
   const basePlugins: any[] = [
     'expo-router',
@@ -51,7 +55,6 @@ export default ({ config }: ConfigContext): ExpoConfig => {
     ],
   ];
 
-  // Add Firebase plugins only for development builds and production
   const firebasePlugins: any[] = isExpoGo
     ? []
     : ['@react-native-firebase/app', '@react-native-firebase/auth'];
@@ -63,7 +66,9 @@ export default ({ config }: ConfigContext): ExpoConfig => {
     version: '1.0.0',
     orientation: 'portrait',
     icon: './assets/images/icon.png',
-    scheme: 'com.ibank.app',
+
+    scheme: APP_SCHEME,
+
     userInterfaceStyle: 'automatic',
     newArchEnabled: true,
     runtimeVersion: '1.0.1',
@@ -74,6 +79,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
     ios: {
       supportsTablet: true,
       bundleIdentifier: 'com.ibank.app',
+      associatedDomains: [`applinks:${APP_LINK_HOST}`],
       infoPlist: {
         ITSAppUsesNonExemptEncryption: false,
         NSFaceIDUsageDescription:
@@ -98,7 +104,16 @@ export default ({ config }: ConfigContext): ExpoConfig => {
         'android.permission.USE_BIOMETRIC',
         'android.permission.USE_FINGERPRINT',
       ],
+      intentFilters: [
+        {
+          action: 'VIEW',
+          category: ['BROWSABLE', 'DEFAULT'],
+          autoVerify: true,
+          data: [{ scheme: 'https', host: APP_LINK_HOST, pathPrefix: '/' }],
+        },
+      ],
     },
+
     web: {
       bundler: 'metro',
       output: 'static',
@@ -117,6 +132,9 @@ export default ({ config }: ConfigContext): ExpoConfig => {
       // buildDate is injected at config evaluation time so the app can show "Date of manufacture"
       buildDate: new Date().toISOString(),
       apiUrl: process.env.EXPO_PUBLIC_API_URL,
+
+      appLinkHost: APP_LINK_HOST,
+      appScheme: APP_SCHEME,
     },
   };
 };
