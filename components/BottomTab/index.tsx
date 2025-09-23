@@ -65,7 +65,7 @@ const BottomTabCustom = ({
             onPress={onPress}
             accessibilityRole="button"
             accessibilityState={isFocused ? { selected: true } : {}}
-            accessibilityLabel={options.tabBarAccessibilityLabel}
+            accessibilityLabel={typeof label === 'string' ? label : route.name}
             style={styles.tabItem}>
             {isFocused ? (
               <View style={styles.pill}>

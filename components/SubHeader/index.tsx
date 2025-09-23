@@ -26,6 +26,9 @@ const SubHeader = ({
       {onBackPress && (
         <TouchableOpacity
           onPress={onBackPress}
+          accessibilityLabel="Back"
+          accessibilityRole="button"
+          accessibilityHint="Return to the previous screen."
           activeOpacity={0.7}
           testID="subheader-back-button">
           <ChevronLeftIcon
@@ -36,7 +39,10 @@ const SubHeader = ({
         </TouchableOpacity>
       )}
 
-      <TextCustom size="md" style={[styles.title, { color: titleColor }]}>
+      <TextCustom
+        accessibilityRole="header"
+        size="md"
+        style={[styles.title, { color: titleColor }]}>
         {title}
       </TextCustom>
     </View>
