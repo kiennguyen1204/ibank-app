@@ -95,10 +95,42 @@ const jsoMetroPlugin = require('obfuscator-io-metro-plugin')(
 const config = getDefaultConfig(__dirname);
 
 // Add asset handling configuration
-config.resolver.assetExts.push('png', 'jpg', 'jpeg', 'gif');
+config.resolver.assetExts.push('png', 'jpg', 'jpeg', 'gif', 'webp');
 config.resolver.extraNodeModules = {
   '@': path.resolve(projectRoot),
 };
+
+// Bundle size optimizations
+config.transformer = {
+  ...config.transformer,
+  minifierConfig: {
+    // Enable advanced minification
+    mangle: {
+      keep_fnames: true,
+    },
+    output: {
+      ascii_only: true,
+      comments: false,
+      webkit: true,
+    },
+    sourceMap: false,
+    toplevel: false,
+    warnings: false,
+    parse: {},
+    compress: {
+      drop_console: true, // Remove console.log in production
+      drop_debugger: true,
+      pure_getters: true,
+      unsafe: true,
+      unsafe_comps: true,
+      warnings: false,
+    },
+  },
+};
+
+// Exclude development dependencies from bundle
+config.resolver.blacklistRE =
+  /(.*\/__tests__\/.*|.*\/test\/.*|.*\.test\..*|.*\.spec\..*)/;
 
 module.exports = {
   ...config,
