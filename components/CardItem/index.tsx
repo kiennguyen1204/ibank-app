@@ -1,4 +1,5 @@
 import { Image } from 'expo-image';
+import { memo } from 'react';
 
 import { View, TouchableOpacity } from 'react-native';
 
@@ -66,4 +67,4 @@ const CardItem = ({ icon, title, onPress, style }: CardItemProps) => {
   );
 };
 
-export default CardItem;
+export default memo(CardItem);

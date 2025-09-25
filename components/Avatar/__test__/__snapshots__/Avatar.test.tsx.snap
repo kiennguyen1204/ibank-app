@@ -2,6 +2,8 @@
 
 exports[`Avatar Component renders correctly with default props 1`] = `
 <img
+  cachePolicy="disk"
+  contentFit="cover"
   data-testid="expo-image-mock"
   placeholder={
     {
@@ -21,11 +23,14 @@ exports[`Avatar Component renders correctly with default props 1`] = `
     ]
   }
   testID="avatar-image"
+  transition={200}
 />
 `;
 
 exports[`Avatar Component renders correctly without avatarUrl 1`] = `
 <img
+  cachePolicy="disk"
+  contentFit="cover"
   data-testid="expo-image-mock"
   placeholder={
     {
@@ -44,5 +49,6 @@ exports[`Avatar Component renders correctly without avatarUrl 1`] = `
     ]
   }
   testID="avatar-image"
+  transition={200}
 />
 `;

@@ -1,4 +1,5 @@
 import { ColorValue, Text, TextProps } from 'react-native';
+import { memo } from 'react';
 
 // Themes
 import { colors, fontFamilies, fontSizes } from '@/themes';
@@ -35,4 +36,4 @@ const TextCustom = ({
 
 TextCustom.displayName = 'TextCustom';
 
-export default TextCustom;
+export default memo(TextCustom);

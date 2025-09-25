@@ -285,7 +285,7 @@ describe('BottomTabCustom', () => {
       render(<BottomTab {...props} />);
 
       const homeTab = screen.getAllByRole('button')[0];
-      expect(homeTab.props.accessibilityLabel).toBe('Home Tab Button');
+      expect(homeTab.props.accessibilityLabel).toBe('Home');
     });
   });
 

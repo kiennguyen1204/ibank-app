@@ -123,6 +123,8 @@ const HomeScreen = () => {
             contentContainerStyle={styles.scrollContent}
             showsVerticalScrollIndicator={false}
             removeClippedSubviews={true}
+            estimatedItemSize={300}
+            getItemType={item => item.type}
           />
         )}
       </View>

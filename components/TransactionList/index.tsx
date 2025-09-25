@@ -1,4 +1,5 @@
 import { View } from 'react-native';
+import { useCallback } from 'react';
 import { FlashList } from '@shopify/flash-list';
 import TransactionItem, { TransactionItemProps } from '../TransactionItem';
 
@@ -9,15 +10,22 @@ interface TransactionListProps {
 }
 
 const TransactionList: React.FC<TransactionListProps> = ({ data }) => {
-  const renderItem = ({ item }: { item: TransactionItemProps }) => (
-    <TransactionItem {...item} />
+  const renderItem = useCallback(
+    ({ item }: { item: TransactionItemProps }) => <TransactionItem {...item} />,
+    [],
+  );
+
+  const keyExtractor = useCallback(
+    (item: TransactionItemProps, index: number) =>
+      item.id ? item.id : index.toString(),
+    [],
   );
 
   return (
     <View style={styles.listContainer}>
       <FlashList
         data={data}
-        keyExtractor={(item, index) => (item.id ? item.id : index.toString())}
+        keyExtractor={keyExtractor}
         renderItem={renderItem}
         estimatedItemSize={200}
         showsVerticalScrollIndicator={false}
