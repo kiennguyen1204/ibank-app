@@ -2,6 +2,8 @@
 
 exports[`Image Component renders correctly with default props (Snapshot) 1`] = `
 <img
+  cachePolicy="disk"
+  contentFit="cover"
   data-testid="expo-image-mock"
   placeholder={
     {
@@ -13,5 +15,6 @@ exports[`Image Component renders correctly with default props (Snapshot) 1`] = `
       "uri": "https://example.com/image.jpg",
     }
   }
+  transition={200}
 />
 `;

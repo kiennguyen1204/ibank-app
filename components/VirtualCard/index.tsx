@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import VirtualCardIcon from '../icons/VirtualCardIcon';
 
 // Interfaces
@@ -33,4 +34,4 @@ const VirtualCard = ({ data }: VirtualCardProps) => {
   );
 };
 
-export default VirtualCard;
+export default memo(VirtualCard);

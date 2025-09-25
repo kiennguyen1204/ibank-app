@@ -18,6 +18,9 @@ const ImageComponent = ({
     source={source}
     placeholder={{ blurhash }}
     style={style}
+    cachePolicy="disk"
+    contentFit="cover"
+    transition={200}
     {...props}
   />
 );

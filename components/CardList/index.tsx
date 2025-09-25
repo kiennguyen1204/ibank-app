@@ -1,4 +1,4 @@
-import React from 'react';
+import { useCallback } from 'react';
 import { View, StyleSheet, StyleProp, ViewStyle } from 'react-native';
 import styles from './styles';
 import CardItem from '../CardItem';
@@ -24,11 +24,16 @@ interface CardListProps {
 }
 
 const CardList = ({ data, numColumns = 3, style }: CardListProps) => {
-  const renderItem = ({ item }: ListRenderItemInfo<CardListItem>) => (
-    <View style={styles.itemWrapper}>
-      <CardItem icon={item.icon} title={item.title} onPress={item.onPress} />
-    </View>
+  const renderItem = useCallback(
+    ({ item }: ListRenderItemInfo<CardListItem>) => (
+      <View style={styles.itemWrapper}>
+        <CardItem icon={item.icon} title={item.title} onPress={item.onPress} />
+      </View>
+    ),
+    [],
   );
+
+  const keyExtractor = useCallback((item: CardListItem) => item.key, []);
 
   // FlashList's contentContainerStyle expects a single object, not an array
   const contentStyle = StyleSheet.flatten([
@@ -40,7 +45,7 @@ const CardList = ({ data, numColumns = 3, style }: CardListProps) => {
     <FlashList<CardListItem>
       data={data}
       renderItem={renderItem}
-      keyExtractor={item => item.key}
+      keyExtractor={keyExtractor}
       numColumns={numColumns}
       contentContainerStyle={contentStyle}
       showsVerticalScrollIndicator={false}
