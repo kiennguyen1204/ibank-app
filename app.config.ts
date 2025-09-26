@@ -70,7 +70,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
     scheme: APP_SCHEME,
 
     userInterfaceStyle: 'automatic',
-    newArchEnabled: true,
+    newArchEnabled: false,
     runtimeVersion: '1.0.1',
     updates: {
       url: 'https://u.expo.dev/2a4383e5-a617-46a0-b3e3-e25c1a5542c6',
